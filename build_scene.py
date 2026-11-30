@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Isometric SVG diorama for the 캐시업 AI 오피스 page.
 
-Three ninja-turtle office workers:
-  🥕 당근맨        — orange band
-  💰 머니체크맨    — purple band
-  🥔 포테이토맨총괄 — blue band (leader)
+Four office workers, drawn from the 3D figure renders in assets/:
+  🥕 당근맨        — orange band  (char-carrot-lg.webp)
+  💰 머니체크맨    — purple band  (char-purple-lg.webp)
+  🥔 포테이토맨총괄 — blue band    (char-blue-lg.webp)
+  🐭 신-스프린터사부 — mouse, 신규 광고 등록 담당 (char-splinter-lg.webp)
 """
 import math
+import os
 
 SX, SY = 40.0, 24.0
 CX, CY = 600.0, 95.0
@@ -28,7 +30,15 @@ C = {
     "plastron": "#F6E3B4",
 }
 
-BAND = {"carrot": "#F2793D", "coin": "#8E6BD6", "potato": "#3F7BD6"}
+BAND = {"carrot": "#F2793D", "coin": "#8E6BD6", "potato": "#3F7BD6", "splinter": "#B4551F"}
+
+# 3D figure renders (transparent webp, relative to index.html)
+FIG = {
+    "carrot": {"src": "assets/char-carrot-lg.webp", "aspect": 440 / 560},
+    "purple": {"src": "assets/char-purple-lg.webp", "aspect": 516 / 560},
+    "blue": {"src": "assets/char-blue-lg.webp", "aspect": 472 / 560},
+    "splinter": {"src": "assets/char-splinter-lg.webp", "aspect": 478 / 560},
+}
 
 
 def iso(x, y, z=0.0):
@@ -171,6 +181,16 @@ def coffee_table(x, y, s=1.0):
     return "".join(o)
 
 
+def sign_card(x, y, base, big="7/8", small="신규 광고", w=58):
+    """Small standing card on a desk top, e.g. the ad-registration progress."""
+    cx, cy = iso(x, y, base)
+    return (f'<g transform="translate({cx:.1f},{cy:.1f})">'
+            f'<rect x="-{w/2:.0f}" y="-30" width="{w}" height="30" rx="6" fill="#FFFFFF" stroke="#EFC9A4" stroke-width="1.6" filter="url(#cardShadow)"/>'
+            f'<text x="0" y="-17" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="13" font-weight="800" fill="#B4551F">{big}</text>'
+            f'<text x="0" y="-6" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="8" fill="#9C8770">{small}</text>'
+            f'</g>')
+
+
 def scoreboard(x, y, s=1.0, big="7/24", small="연장 진행"):
     cx, cy = iso(x, y)
     return (f'<g transform="translate({cx:.1f},{cy:.1f}) scale({s})">'
@@ -183,6 +203,19 @@ def scoreboard(x, y, s=1.0, big="7/24", small="연장 진행"):
 
 
 # ------------------------------------------------------------------ turtles
+
+def figure(x, y, h, key, op=0.15):
+    """Place a 3D figure render standing on the iso floor at plan point (x, y)."""
+    cx, cy = iso(x, y)
+    f = FIG[key]
+    w = h * f["aspect"]
+    return "".join([
+        f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="{w*0.40:.1f}" ry="{w*0.16:.1f}" '
+        f'fill="#7A5528" opacity="{op}" filter="url(#soft)"/>',
+        f'<image href="{f["src"]}" x="{cx-w/2:.1f}" y="{cy-h:.1f}" width="{w:.1f}" height="{h:.1f}" '
+        f'preserveAspectRatio="xMidYMax meet"/>',
+    ])
+
 
 def turtle(x, y, s=1.0, band="#F2793D", prop="carrot", badge_label=None, badge_color=None):
     """Cute ninja turtle standing on the iso floor at plan point (x, y)."""
@@ -246,13 +279,21 @@ def turtle(x, y, s=1.0, band="#F2793D", prop="carrot", badge_label=None, badge_c
     return "".join(o)
 
 
-def badge(x, y, emoji, name, color, w=120, h=32, sub=None):
+def badge(x, y, emoji, name, color, w=120, h=32, sub=None, img=None):
     x0, y0 = x - w / 2, y - h
+    cx, cy = x0 + 18, y0 + h / 2
+    if img:
+        cid = "bc" + str(abs(hash((round(x, 1), round(y, 1), name))) % 100000)
+        face = (f'<defs><clipPath id="{cid}"><circle cx="{cx:.1f}" cy="{cy:.1f}" r="11"/></clipPath></defs>'
+                f'<image href="{img}" x="{cx-11:.1f}" y="{cy-11:.1f}" width="22" height="22" '
+                f'preserveAspectRatio="xMidYMid slice" clip-path="url(#{cid})"/>')
+    else:
+        face = (f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="11" fill="{color}" opacity="0.16"/>'
+                f'<text x="{cx:.1f}" y="{cy+5:.1f}" text-anchor="middle" font-size="13">{emoji}</text>')
     body = (
         f'<g class="scene-badge">'
         f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{w}" height="{h}" rx="{h/2}" fill="#FFFFFF" stroke="{color}" stroke-width="1.8" filter="url(#cardShadow)"/>'
-        f'<circle cx="{x0+18:.1f}" cy="{y0+h/2:.1f}" r="11" fill="{color}" opacity="0.16"/>'
-        f'<text x="{x0+18:.1f}" y="{y0+h/2+5:.1f}" text-anchor="middle" font-size="13">{emoji}</text>'
+        f'{face}'
         f'<text x="{x0+34:.1f}" y="{y0+h/2+4.6:.1f}" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#3A2B1C">{name}</text>'
         f'</g>'
     )
@@ -297,7 +338,7 @@ def build():
     o.append(papers(2.35, 3.78, 0.85, base=55))
     o.append(mug(3.0, 3.62, 0.78, base=55))
     o.append(crate_carrots(0.4, 6.35, 0.85))
-    o.append(turtle(1.9, 5.15, 0.85, band=BAND["carrot"], prop="carrot"))
+    o.append(figure(1.9, 5.15, 124, "carrot"))
 
     # ---------------- 머니체크맨 (right station)
     o.append(chair(4.4, 0.75, 1.0, color="#C3B4E8"))
@@ -306,7 +347,7 @@ def build():
     o.append(coin_stack(5.0, 0.78, 0.72, 3))
     o.append(mug(5.65, 0.62, 0.78, base=55))
     o.append(vault(5.9, 1.45, 0.8))
-    o.append(turtle(4.9, 2.15, 0.85, band=BAND["coin"], prop="coin"))
+    o.append(figure(4.9, 2.15, 124, "purple"))
     o.append(coin_stack(5.9, 2.3, 0.62, 2))
 
     # ---------------- 포테이토맨총괄 (front station)
@@ -318,24 +359,37 @@ def build():
     o.append(papers(6.25, 5.8, 0.9, base=59))
     o.append(mug(7.2, 5.62, 0.85, base=59))
     o.append(parcel(3.6, 6.55, 0.9))
-    o.append(turtle(6.1, 7.2, 0.92, band=BAND["potato"], prop="clip"))
+    o.append(figure(6.1, 7.2, 130, "blue"))
+
+    # ---------------- 신-스프린터사부 (bottom-left station · 신규 광고 등록)
+    o.append(f'<polygon points="{pts([iso(0.45,7.05), iso(3.15,7.05), iso(3.15,8.55), iso(0.45,8.55)])}" fill="#FBEFE0" opacity="0.5"/>')
+    o.append(f'<polygon points="{pts([iso(0.45,7.05), iso(3.15,7.05), iso(3.15,8.55), iso(0.45,8.55)])}" fill="none" stroke="#EFCDA6" stroke-width="2" stroke-dasharray="7 6"/>')
+    o.append(chair(1.8, 6.95, 1.0, color="#E2C6A4"))
+    o.append(desk(0.6, 7.3, 2.4, 1.05, h=48))
+    o.append(laptop(0.95, 7.47, 1.0, screen="#5A3A34", accent="#FFC08A", base=55))
+    o.append(papers(2.2, 7.53, 0.8, base=55))
+    o.append(mug(2.8, 7.4, 0.74, base=55))
+    o.append(figure(1.75, 8.7, 132, "splinter"))
+    o.append(sign_card(3.05, 8.85, 0, "7/8", "신규 광고", w=62))
 
     # ---------------- lounge & decor
     o.append(coffee_table(8.3, 7.6, 0.9))
-    o.append(plant(1.1, 6.7, 0.8))
+    o.append(plant(0.35, 9.7, 0.78))
     o.append(plant(8.7, 4.2, 0.8))
-    o.append(plant(2.6, 8.9, 0.75))
+    o.append(plant(4.35, 9.55, 0.75))
     o.append(plant(9.3, 9.0, 0.7))
     o.append(plant(0.45, 0.45, 0.6))
     o.append(plant(9.55, 0.45, 0.6))
 
     # badges
     bx, by = iso(1.9, 5.15)
-    o.append(badge(bx, by - 118, "🥕", "당근맨", BAND["carrot"], w=116))
+    o.append(badge(bx, by - 132, "🥕", "당근맨", BAND["carrot"], w=116, img="assets/char-carrot-sm.webp"))
     bx, by = iso(4.9, 2.15)
-    o.append(badge(bx, by - 118, "💰", "머니체크맨", BAND["coin"], w=132))
+    o.append(badge(bx, by - 132, "💰", "머니체크맨", BAND["coin"], w=132, img="assets/char-purple-sm.webp"))
     bx, by = iso(6.1, 7.2)
-    o.append(badge(bx, by - 128, "🥔", "포테이토맨총괄", BAND["potato"], w=158))
+    o.append(badge(bx, by - 138, "🥔", "포테이토맨총괄", BAND["potato"], w=158, img="assets/char-blue-sm.webp"))
+    bx, by = iso(1.75, 8.7)
+    o.append(badge(bx, by - 140, "🐭", "신-스프린터사부", BAND["splinter"], w=170, img="assets/char-splinter-sm.webp"))
 
     o.append('</svg>')
     return "".join(o)

@@ -2,9 +2,9 @@
 
 `index.html` 하나로 동작하는 캐시업 운영 대시보드입니다. 외부 라이브러리·이미지·폰트 없이 열리며, 오피스 그림은 페이지 안에 인라인 SVG로 들어 있습니다.
 
-- 라이브 페이지(GitHub Pages) 주소: https://primiermkt11.github.io/-cashup-ai-office/
+- 저장소: https://github.com/primiermkt11/cashup-ai-office (public · `main`)
+- 라이브 페이지(GitHub Pages) 주소: https://primiermkt11.github.io/cashup-ai-office/
   — 아직 Pages가 켜져 있지 않습니다. 저장소 **Settings → Pages → Source: Deploy from a branch → Branch: `main` / (root) → Save** 를 한 번 눌러 주면 1~2분 뒤 위 주소로 열립니다.
-  (저장소 이름을 `cashup-ai-office`로 바꾸면 주소는 https://primiermkt11.github.io/cashup-ai-office/ 가 됩니다.)
 
 ## 여는 방법
 - 웹: 위 라이브 페이지 주소를 열면 됩니다.

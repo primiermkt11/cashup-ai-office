@@ -30,7 +30,7 @@ C = {
     "plastron": "#F6E3B4",
 }
 
-BAND = {"carrot": "#F2793D", "coin": "#8E6BD6", "potato": "#3F7BD6", "splinter": "#B4551F"}
+BAND = {"carrot": "#F2793D", "coin": "#8E6BD6", "potato": "#3F7BD6", "splinter": "#B4551F", "red": "#D5442C"}
 
 # 3D figure renders (transparent webp, relative to index.html)
 FIG = {
@@ -38,6 +38,7 @@ FIG = {
     "purple": {"src": "assets/char-purple-lg.webp", "aspect": 516 / 560},
     "blue": {"src": "assets/char-blue-lg.webp", "aspect": 472 / 560},
     "splinter": {"src": "assets/char-splinter-lg.webp", "aspect": 478 / 560},
+    "red": {"src": "assets/char-red-lg.webp", "aspect": 511 / 560},
 }
 
 
@@ -179,6 +180,19 @@ def coffee_table(x, y, s=1.0):
     o.append(mug(x - 0.1 * s, y - 0.08 * s, 0.66 * s, base=22 * s))
     o.append(mug(x + 0.14 * s, y + 0.1 * s, 0.66 * s, base=22 * s))
     return "".join(o)
+
+
+def phone(x, y, base=55, s=1.0):
+    """Mobile phone standing on a desk, showing a shopping product card."""
+    cx, cy = iso(x, y, base)
+    return (f'<g transform="translate({cx:.1f},{cy:.1f}) scale({s})">'
+            f'<rect x="-11" y="-34" width="22" height="34" rx="4" fill="#3B3630"/>'
+            f'<rect x="-8.5" y="-31" width="17" height="28" rx="2" fill="#FFFFFF"/>'
+            f'<rect x="-6.5" y="-28.6" width="13" height="10" rx="1.5" fill="#F6D9BE"/>'
+            f'<rect x="-6.5" y="-16.6" width="13" height="2.2" rx="1.1" fill="#D8C7AC"/>'
+            f'<rect x="-6.5" y="-12.6" width="9" height="2.2" rx="1.1" fill="#E7DCCB"/>'
+            f'<circle cx="0" cy="-1.6" r="1.3" fill="#8A7660"/>'
+            f'</g>')
 
 
 def sign_card(x, y, base, big="7/8", small="신규 광고", w=58):
@@ -372,6 +386,16 @@ def build():
     o.append(figure(1.75, 8.7, 132, "splinter"))
     o.append(sign_card(3.05, 8.85, 0, "7/8", "신규 광고", w=62))
 
+    # ---------------- 라파엘로커팅맨 (top-right station · 모바일 상품카드 커팅)
+    o.append(f'<polygon points="{pts([iso(7.15,0.95), iso(9.75,0.95), iso(9.75,2.25), iso(7.15,2.25)])}" fill="#FBE9E4" opacity="0.5"/>')
+    o.append(f'<polygon points="{pts([iso(7.15,0.95), iso(9.75,0.95), iso(9.75,2.25), iso(7.15,2.25)])}" fill="none" stroke="#EFC3B4" stroke-width="2" stroke-dasharray="7 6"/>')
+    o.append(chair(8.45, 0.75, 1.0, color="#F2B6AC"))
+    o.append(desk(7.3, 1.1, 2.3, 1.0, h=48))
+    o.append(phone(7.75, 1.3, base=55, s=1.0))
+    o.append(papers(9.0, 1.35, 0.66, base=55))
+    o.append(mug(9.2, 1.8, 0.7, base=55))
+    o.append(figure(8.45, 2.55, 126, "red"))
+
     # ---------------- lounge & decor
     o.append(coffee_table(8.3, 7.6, 0.9))
     o.append(plant(0.35, 9.7, 0.78))
@@ -390,6 +414,8 @@ def build():
     o.append(badge(bx, by - 138, "🥔", "포테이토맨총괄", BAND["potato"], w=158, img="assets/char-blue-sm.webp"))
     bx, by = iso(1.75, 8.7)
     o.append(badge(bx, by - 140, "🐭", "신-스프린터사부", BAND["splinter"], w=170, img="assets/char-splinter-sm.webp"))
+    bx, by = iso(8.45, 2.55)
+    o.append(badge(bx, by - 134, "✂️", "라파엘로커팅맨", BAND["red"], w=186, img="assets/char-red-sm.webp"))
 
     o.append('</svg>')
     return "".join(o)

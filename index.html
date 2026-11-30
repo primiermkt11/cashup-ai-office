@@ -481,6 +481,7 @@
           </div>
         </div>
         <p><b>당근 설정</b> 시트의 <b>AD열 = 업로드필요</b> 행을 찾아 캐시업에 신규·기존 광고로 등록하고 <b>v</b> 체크합니다.</p>
+        <p style="margin-top:8px; font-size:12px; color:var(--muted); line-height:1.6">키워드는 <b>W열 40개</b>에서 12개 — 일반·짧은 키워드부터 채우고, <b>스토어명</b>·<b>최저가/순위/비교</b>·<b>너무 긴</b> 키워드는 후순위로 미룹니다.</p>
         <div class="m-meta">
           <span class="badge ok">7/8 완료</span>
           <span class="badge warn">624 1건 남음</span>
@@ -524,7 +525,7 @@
           <div class="adrow todo"><span class="rno">624</span><span class="nm">청송홈골농원 · 사과</span><span class="st">대기</span></div>
         </div>
         <div style="margin-top:12px; padding:11px 13px; border-radius:12px; background:#FFF6EC; font-size:12.5px; color:#8A5A2B; font-weight:600; line-height:1.6">
-          등록 규칙 · 경우 1 기존 광고 재사용 / 경우 2 신규 등록 → W열 40개 중 <b>12개 키워드 랜덤 배치</b> → 저장 후 목록 재확인 → 시트 <b>AD열 v</b> 체크
+          등록 규칙 · 경우 1 기존 광고 재사용 / 경우 2 신규 등록 → W열 40개에서 <b>키워드 12개 선별 배치</b>(스토어명·최저가/순위/비교·너무 긴 키워드는 후순위) → 저장 후 목록 재확인 → 시트 <b>AD열 v</b> 체크
         </div>
       </div>
     </section>
@@ -659,10 +660,18 @@
             <li><span class="num">1</span><span>시트 <b>당근 설정</b>에서 <b>AD열 = 업로드필요</b>인 행을 위에서부터 확인합니다. (현재 617~623행 완료, <b>624행 남음</b>)</span></li>
             <li><span class="num">2</span><span>캐시업 <b>/ohmyCrud/ad</b> 목록 <b>메모 검색</b>에 G열 상품 링크를 넣어 행을 찾습니다. 없으면 <b>경우 2(신규 등록)</b>, 있으면 <b>경우 1(기존 광고 재사용)</b>로 처리합니다.</span></li>
             <li><span class="num">3</span><span>광고상태·우선순위·메모·일 최대 실행·실행 종료일시(<b>U열 날짜 23:59:59</b>)·시작시간·스토어명 7개 항목을 맞추고 저장합니다.</span></li>
-            <li><span class="num">4</span><span>기존 키워드가 남아 있으면 <b>전부 지우고</b> W열 키워드 중 <b>12개를 랜덤 배치</b>합니다.</span></li>
+            <li><span class="num">4</span><span>기존 키워드가 남아 있으면 <b>전부 지우고</b> W열 40개에서 뽑은 <b>12개를 랜덤 배치</b>합니다. 아래 순서로 골라 12개를 채웁니다.</span></li>
             <li><span class="num">5</span><span>저장 후 목록에서 다시 확인하고, 시트 <b>AD열에 v</b>를 입력합니다.</span></li>
           </ul>
-          <div class="rules">
+          <div class="rules" style="margin-top:12px; padding:11px 13px; border-radius:12px; background:#FFF9F2; border:1px solid #F3E2CC">
+            <div style="font-size:11.5px; font-weight:800; color:#8A4A1D; letter-spacing:.2px">W열 키워드 12개 추출 순서</div>
+            <div class="rule" style="background:#FFFFFF"><span class="k" style="background:#FBEFE0; color:#8A4A1D">먼저 채움</span> 일반·짧은 키워드부터 12개를 먼저 채웁니다.</div>
+            <div class="rule silent"><span class="k">제외 3순위</span> 사람이 타이핑하기에 너무 길다고 여겨지는 키워드</div>
+            <div class="rule silent"><span class="k">제외 2순위</span> <b>최저가</b> · <b>순위</b> · <b>비교</b>가 들어간 키워드</div>
+            <div class="rule silent"><span class="k">제외 1순위</span> <b>스토어명</b>이 들어간 키워드 — 최후순위</div>
+            <div class="rule friday"><span class="k">부족할 때</span> 12개가 안 차면 제외한 키워드를 <b>3순위 → 2순위 → 1순위</b> 순으로 뒤에 채워 12개를 맞춥니다.</div>
+          </div>
+          <div class="rules" style="margin-top:10px">
             <div class="rule"><span class="k" style="background:#FBEFE0; color:#8A4A1D">완료</span> 617 코지웰 선반 · 618 코지웰 행거 · 619 메디테크 · 620 아웃팅21 · 621 빨강리본 · 622 아웃팅21 · 623 닥터팜</div>
             <div class="rule alarm"><span class="k">남음</span> <b>624 청송홈골농원 사과</b> 추가(증량) 500발주 · 종료 2026-12-05</div>
           </div>

@@ -387,7 +387,7 @@ def build():
     o.append(papers(2.2, 7.53, 0.8, base=55))
     o.append(mug(2.8, 7.4, 0.74, base=55))
     o.append(figure(1.75, 8.7, 132, "splinter"))
-    o.append(sign_card(3.05, 8.85, 0, "8/8", "신규 광고", w=62))
+    o.append(sign_card(3.05, 8.85, 0, "9건", "신규 광고", w=62))
 
     # ---------------- 라파엘로커팅맨 (top-right station · 모바일 상품카드 커팅)
     o.append(f'<polygon points="{pts([iso(7.15,0.95), iso(9.75,0.95), iso(9.75,2.25), iso(7.15,2.25)])}" fill="#FBE9E4" opacity="0.5"/>')
@@ -431,7 +431,7 @@ def build():
     bx, by = iso(8.45, 2.55)
     o.append(badge(bx, by - 134, "✂️", "라파엘로커팅맨", BAND["red"], w=186, img="assets/char-red-sm.webp"))
     bx, by = iso(8.3, 5.75)
-    o.append(badge(bx, by - 134, "🟣", "보라색띠 연장맨", BAND["grape"], w=172, img="assets/char-grape-sm.webp"))
+    o.append(badge(bx + 56, by - 134, "🟣", "보라색띠 연장맨", BAND["grape"], w=164, img="assets/char-grape-sm.webp"))
 
     o.append('</svg>')
     return "".join(o)

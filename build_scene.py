@@ -407,8 +407,8 @@ def build():
     o.append(laptop(7.55, 4.47, 1.0, screen="#3B2E56", accent="#D3BDFF", base=55))
     o.append(papers(8.8, 4.53, 0.7, base=55))
     o.append(mug(9.15, 4.95, 0.7, base=55))
-    o.append(figure(8.3, 5.75, 126, "grape"))
-    o.append(sign_card(9.45, 5.9, 0, "4/4", "연장작업", w=62))
+    o.append(figure(8.15, 6.25, 126, "grape"))
+    o.append(sign_card(9.45, 6.15, 0, "4/4", "연장작업", w=62))
 
     # ---------------- lounge & decor
     o.append(coffee_table(8.3, 7.6, 0.9))
@@ -430,8 +430,8 @@ def build():
     o.append(badge(bx, by - 140, "🐭", "신-스프린터사부", BAND["splinter"], w=170, img="assets/char-splinter-sm.webp"))
     bx, by = iso(8.45, 2.55)
     o.append(badge(bx, by - 134, "✂️", "라파엘로커팅맨", BAND["red"], w=186, img="assets/char-red-sm.webp"))
-    bx, by = iso(8.3, 5.75)
-    o.append(badge(bx + 56, by - 134, "🟣", "보라색띠 연장맨", BAND["grape"], w=164, img="assets/char-grape-sm.webp"))
+    bx, by = iso(8.15, 6.25)
+    o.append(badge(bx, by - 134, "🟣", "보라색띠 연장맨", BAND["grape"], w=164, img="assets/char-grape-sm.webp"))
 
     o.append('</svg>')
     return "".join(o)

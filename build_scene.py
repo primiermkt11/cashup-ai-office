@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Isometric SVG diorama for the 캐시업 AI 오피스 page.
 
-Four office workers, drawn from the 3D figure renders in assets/:
+Office workers, drawn from the 3D figure renders in assets/:
   🥕 당근맨        — orange band  (char-carrot-lg.webp)
   💰 머니체크맨    — purple band  (char-purple-lg.webp)
   🥔 포테이토맨총괄 — blue band    (char-blue-lg.webp)
   🐭 신-스프린터사부 — mouse, 신규 광고 등록 담당 (char-splinter-lg.webp)
+  🔴 라파엘로커팅맨 — red band     (char-red-lg.webp)
+  🟣 보라색띠 연장맨 — purple band, 캐시업 연장작업 담당 (char-grape-lg.webp)
 """
 import math
 import os
@@ -30,7 +32,7 @@ C = {
     "plastron": "#F6E3B4",
 }
 
-BAND = {"carrot": "#F2793D", "coin": "#8E6BD6", "potato": "#3F7BD6", "splinter": "#B4551F", "red": "#D5442C"}
+BAND = {"carrot": "#F2793D", "coin": "#8E6BD6", "potato": "#3F7BD6", "splinter": "#B4551F", "red": "#D5442C", "grape": "#7C4DBE"}
 
 # 3D figure renders (transparent webp, relative to index.html)
 FIG = {
@@ -39,6 +41,7 @@ FIG = {
     "blue": {"src": "assets/char-blue-lg.webp", "aspect": 472 / 560},
     "splinter": {"src": "assets/char-splinter-lg.webp", "aspect": 478 / 560},
     "red": {"src": "assets/char-red-lg.webp", "aspect": 511 / 560},
+    "grape": {"src": "assets/char-grape-lg.webp", "aspect": 362 / 560},
 }
 
 
@@ -384,7 +387,7 @@ def build():
     o.append(papers(2.2, 7.53, 0.8, base=55))
     o.append(mug(2.8, 7.4, 0.74, base=55))
     o.append(figure(1.75, 8.7, 132, "splinter"))
-    o.append(sign_card(3.05, 8.85, 0, "7/8", "신규 광고", w=62))
+    o.append(sign_card(3.05, 8.85, 0, "8/8", "신규 광고", w=62))
 
     # ---------------- 라파엘로커팅맨 (top-right station · 모바일 상품카드 커팅)
     o.append(f'<polygon points="{pts([iso(7.15,0.95), iso(9.75,0.95), iso(9.75,2.25), iso(7.15,2.25)])}" fill="#FBE9E4" opacity="0.5"/>')
@@ -395,6 +398,17 @@ def build():
     o.append(papers(9.0, 1.35, 0.66, base=55))
     o.append(mug(9.2, 1.8, 0.7, base=55))
     o.append(figure(8.45, 2.55, 126, "red"))
+
+    # ---------------- 보라색띠 연장맨 (right-middle station · 캐시업 연장작업)
+    o.append(f'<polygon points="{pts([iso(6.9,3.95), iso(9.6,3.95), iso(9.6,5.35), iso(6.9,5.35)])}" fill="#F1EAFB" opacity="0.55"/>')
+    o.append(f'<polygon points="{pts([iso(6.9,3.95), iso(9.6,3.95), iso(9.6,5.35), iso(6.9,5.35)])}" fill="none" stroke="#D6C3EF" stroke-width="2" stroke-dasharray="7 6"/>')
+    o.append(chair(8.2, 3.95, 1.0, color="#CBB6EC"))
+    o.append(desk(7.2, 4.3, 2.3, 1.0, h=48))
+    o.append(laptop(7.55, 4.47, 1.0, screen="#3B2E56", accent="#D3BDFF", base=55))
+    o.append(papers(8.8, 4.53, 0.7, base=55))
+    o.append(mug(9.15, 4.95, 0.7, base=55))
+    o.append(figure(8.3, 5.75, 126, "grape"))
+    o.append(sign_card(9.45, 5.9, 0, "4/4", "연장작업", w=62))
 
     # ---------------- lounge & decor
     o.append(coffee_table(8.3, 7.6, 0.9))
@@ -416,6 +430,8 @@ def build():
     o.append(badge(bx, by - 140, "🐭", "신-스프린터사부", BAND["splinter"], w=170, img="assets/char-splinter-sm.webp"))
     bx, by = iso(8.45, 2.55)
     o.append(badge(bx, by - 134, "✂️", "라파엘로커팅맨", BAND["red"], w=186, img="assets/char-red-sm.webp"))
+    bx, by = iso(8.3, 5.75)
+    o.append(badge(bx, by - 134, "🟣", "보라색띠 연장맨", BAND["grape"], w=172, img="assets/char-grape-sm.webp"))
 
     o.append('</svg>')
     return "".join(o)

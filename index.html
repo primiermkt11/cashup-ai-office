@@ -13,6 +13,7 @@
     --line:#F1E3CE; --line2:#F7EEDF;
     --carrot:#F2793D; --carrot-soft:#FFF0E5;
     --coin:#8E6BD6; --coin-soft:#F4EFFD;
+    --grape:#7C4DBE; --grape-soft:#F1EAFB;
     --potato:#3F7BD6; --potato-soft:#EAF1FD;
     --mint:#2E9E77; --mint-soft:#E7F6EF;
     --gold:#E0A93B;
@@ -132,7 +133,7 @@
   .member .m-meta{display:flex; gap:6px; flex-wrap:wrap; margin-top:10px}
 
   /* ── timeline ──────────────────────────── */
-  .timeline{display:grid; grid-template-columns:repeat(6,1fr); gap:10px}
+  .timeline{display:grid; grid-template-columns:repeat(auto-fit,minmax(148px,1fr)); gap:10px}
   .tl{position:relative; padding:12px 12px 14px; border-radius:14px; border:1px solid var(--line2); background:#FFFDFA}
   .tl .d{font-size:11.5px; font-weight:800; color:var(--muted); letter-spacing:.02em}
   .tl .n{font-size:20px; font-weight:800; letter-spacing:-.02em; margin-top:2px}
@@ -168,10 +169,14 @@
   .row.done{background:#FCFDFB}
   .row.done .item{color:#A9B5AA; text-decoration:line-through; text-decoration-color:#D8E2D9}
   .row.own{background:#FBFAFF}
+  .row.wait{background:#FFFBF0; border-color:#F6E7C2}
+  .row .store{display:flex; align-items:center; gap:6px}
+  .row .store .wava{width:18px; height:18px; border-radius:6px; object-fit:cover; object-position:50% 16%; flex:none; box-shadow:inset 0 0 0 1px rgba(124,92,50,.10)}
   .tag{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; white-space:nowrap}
   .tag.done{background:var(--mint-soft); color:var(--mint)}
   .tag.todo{background:#FFF3E4; color:#C0761B}
   .tag.own{background:var(--potato-soft); color:var(--potato)}
+  .tag.wait{background:#FDEFC8; color:#9A6E12}
   .row a.link{font-size:11.5px; font-weight:700; color:#9C8770; }
 
   /* ── schedule ──────────────────────────── */
@@ -311,9 +316,11 @@
       <span class="ava" style="--soft:#F4EFFD"><img src="assets/char-purple-sm.webp" alt="머니체크맨"></span>
       <span class="ava" style="--soft:#EAF1FD"><img src="assets/char-blue-sm.webp" alt="포테이토맨총괄"></span>
       <span class="ava" style="--soft:#FBEFE0"><img src="assets/char-splinter-sm.webp" alt="신-스프린터사부"></span>
+      <span class="ava" style="--soft:#FBE9E4"><img src="assets/char-red-sm.webp" alt="라파엘로커팅맨"></span>
+      <span class="ava" style="--soft:#F1EAFB"><img src="assets/char-grape-sm.webp" alt="보라색띠 연장맨"></span>
     </div>
     <h1 id="gate-title">캐시업 AI 오피스</h1>
-    <p class="sub">발주 연장 · 비즈머니 · 신규 광고 데스크</p>
+    <p class="sub">발주 연장 · 비즈머니 · 연장작업 데스크</p>
     <div class="field">
       <label for="uid">아이디</label>
       <input id="uid" name="uid" type="text" autocomplete="username" spellcheck="false" autocapitalize="off" placeholder="아이디를 입력하세요" required>
@@ -340,7 +347,7 @@
   </div>
   <div class="top-actions">
     <span class="pill live"><span class="dot"></span>자동 운영 중</span>
-    <span class="pill">📅 연장 28/28 완료 · 2026-11-30 17:22</span>
+    <span class="pill">📅 2026-12-01 기준 · 연장 30/30 · 연장작업 4/4</span>
     <button class="btn" onclick="location.reload()">🔄 새로고침</button>
     <button class="btn" id="logoutBtn" title="로그아웃">🔒 로그아웃</button>
   </div>
@@ -349,14 +356,15 @@
 <main class="wrap">
 
   <div class="ticker">
-    <span>⏰ 다음 자동 체크까지 <b id="countdown">--:--:--</b> <span class="sep">·</span> 2026-12-01(화) 13:00 · 💰 머니체크맨</span>
-    <span>🥕 당근맨 연장 <b>28/28 완료</b> <span class="sep">·</span> 잔여 0건 (최종 12/15)</span>
-    <span>🐭 신-스프린터사부 신규 광고 <b>7/8 완료</b> <span class="sep">·</span> 624행 1건 남음</span>
+    <span>⏰ 다음 자동 체크까지 <b id="countdown">--:--:--</b> <span class="sep">·</span> 2026-12-02(수) 09:30 · 💰 머니체크맨</span>
+    <span>🥕 당근맨 연장 <b>30/30 완료</b> <span class="sep">·</span> R열 v · N열 정렬 31건</span>
+    <span>🟣 연장맨 연장작업 <b>4/4 완료</b> <span class="sep">·</span> 12/11 3건 · 12/31 1건</span>
+    <span>🐭 신-스프린터사부 신규 광고 <b>9건 등록</b> <span class="sep">·</span> AD626 v 확인 대기</span>
   </div>
 
   <nav class="tabs" role="tablist" aria-label="화면 전환">
-    <button class="tab" role="tab" id="tab-lobby" aria-controls="panel-lobby" aria-selected="true" data-panel="lobby">🏢 로비 <span class="count">5</span></button>
-    <button class="tab" role="tab" id="tab-board" aria-controls="panel-board" aria-selected="false" data-panel="board">🗂 작업 보드 <span class="count" id="tab-board-count">30</span></button>
+    <button class="tab" role="tab" id="tab-lobby" aria-controls="panel-lobby" aria-selected="true" data-panel="lobby">🏢 로비 <span class="count">6</span></button>
+    <button class="tab" role="tab" id="tab-board" aria-controls="panel-board" aria-selected="false" data-panel="board">🗂 작업 보드 <span class="count" id="tab-board-count">36</span></button>
     <button class="tab" role="tab" id="tab-schedule" aria-controls="panel-schedule" aria-selected="false" data-panel="schedule">⏰ 자동 스케줄</button>
   </nav>
 
@@ -366,42 +374,49 @@
     <div class="kpis">
       <article class="card kpi" style="--accent:var(--coin); --soft:var(--coin-soft)">
         <div class="k-top">💰 기프티쇼 비즈머니</div>
-        <div class="k-val">1,100,150<small>원</small></div>
-        <div class="k-sub"><span class="badge ok">정상</span> 안전 기준 200,000원 초과</div>
+        <div class="k-val">1,003,110<small>원</small></div>
+        <div class="k-sub"><span class="badge ok">정상</span> 안전 기준 200,000원 초과 · 12/01 13:02</div>
         <div class="bar coin" style="background:#EAF6F0"><i style="width:100%; background:linear-gradient(90deg,#8FD8B8,#2E9E77)"></i></div>
       </article>
 
       <article class="card kpi" style="--accent:var(--carrot); --soft:var(--carrot-soft)">
-        <div class="k-top">🥕 연장 실행 종료일시</div>
-        <div class="k-val">28<small>/ 28건</small></div>
-        <div class="k-sub"><span class="badge ok">전체 완료</span> 잔여 0건 · 최종 마감 12/15</div>
+        <div class="k-top">🥕 당근맨 연장 (발주시트)</div>
+        <div class="k-val">30<small>/ 30건</small></div>
+        <div class="k-sub"><span class="badge ok">전체 완료</span> 1907~1936행 · R열 v · N열 정렬</div>
         <div class="bar" style="background:#E7F6EF"><i style="width:100%; background:linear-gradient(90deg,#8FD8B8,#2E9E77)"></i></div>
+      </article>
+
+      <article class="card kpi" style="--accent:var(--grape); --soft:var(--grape-soft)">
+        <div class="k-top">🟣 연장맨 캐시업 연장작업</div>
+        <div class="k-val">4<small>/ 4건</small></div>
+        <div class="k-sub"><span class="badge ok">전체 완료</span> 12/11 3건 · 12/31 1건</div>
+        <div class="bar" style="background:#EFE7FA"><i style="width:100%; background:linear-gradient(90deg,#C4A9ED,#7C4DBE)"></i></div>
       </article>
 
       <article class="card kpi" style="--accent:var(--gold); --soft:#FDF3DF">
         <div class="k-top">🐭 신규 광고 등록</div>
-        <div class="k-val">7<small>/ 8건</small></div>
-        <div class="k-sub"><span class="badge warn">1건 남음</span> 624 청송홈골농원 증량</div>
-        <div class="bar" style="background:#FBF1DC"><i style="width:87.5%; background:linear-gradient(90deg,#F7CE7A,#E0A93B)"></i></div>
+        <div class="k-val">9<small>건 등록</small></div>
+        <div class="k-sub"><span class="badge warn">AD626 v 대기</span> v체크 8건 · 위치추적기 저장 완료</div>
+        <div class="bar" style="background:#FBF1DC"><i style="width:100%; background:linear-gradient(90deg,#F7CE7A,#E0A93B)"></i></div>
       </article>
 
       <article class="card kpi" style="--accent:var(--coin)">
         <div class="k-top">⏰ 다음 자동 체크</div>
-        <div class="k-val" id="kpi-next">12/01 <small>13:00</small></div>
-        <div class="k-sub"><span class="badge ok">매일 13:00</span> 20만원 이하 시 즉시 알람</div>
+        <div class="k-val" id="kpi-next">12/02 <small>09:30</small></div>
+        <div class="k-sub"><span class="badge ok">매일 09:30</span> 20만원 이하 시 강조 알람</div>
       </article>
 
       <article class="card kpi" style="--accent:var(--potato); --soft:var(--potato-soft)">
         <div class="k-top">🥔 총괄 직접 처리</div>
         <div class="k-val">2<small>건</small></div>
-        <div class="k-sub">1868 닥터팜 신규 · 1869 청송홈골농원 증량</div>
+        <div class="k-sub">1869 청송 증량(12/01) · 1868 닥터팜 신규(12/06)</div>
       </article>
     </div>
 
     <section class="card scene-card">
       <div class="card-h">
         <h2>🏢 캐시업 3D AI 오피스</h2>
-        <span class="hint">당근맨 · 머니체크맨 · 포테이토맨총괄 · 신-스프린터사부 · 라파엘로커팅맨</span>
+        <span class="hint">당근맨 · 머니체크맨 · 포테이토맨총괄 · 신-스프린터사부 · 라파엘로커팅맨 · 보라색띠 연장맨</span>
       </div>
       <div class="scene-wrap">
         <!--SCENE_START--><svg id="scene" viewBox="0 0 1200 640" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="캐시업 AI 오피스 아이소메트릭 뷰"><defs>
@@ -416,7 +431,7 @@
       <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#8A6A3F" flood-opacity="0.20"/>
     </filter>
     <filter id="bigShadow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
-    </defs><rect x="-200" y="-200" width="1600" height="1040" fill="none"/><ellipse cx="600" cy="350" rx="540" ry="280" fill="url(#glow)"/><ellipse cx="600" cy="596" rx="310" ry="32" fill="#C79A66" opacity="0.18" filter="url(#bigShadow)"/><polygon points="200.0,335.0 600.0,575.0 600.0,599.0 200.0,359.0" fill="#D4BA93"/><polygon points="600.0,575.0 1000.0,335.0 1000.0,359.0 600.0,599.0" fill="#E0C8A6"/><polygon points="600.0,95.0 640.0,119.0 600.0,143.0 560.0,119.0" fill="#FBEFDC"/><polygon points="560.0,119.0 600.0,143.0 560.0,167.0 520.0,143.0" fill="#F5E3C8"/><polygon points="520.0,143.0 560.0,167.0 520.0,191.0 480.0,167.0" fill="#FBEFDC"/><polygon points="480.0,167.0 520.0,191.0 480.0,215.0 440.0,191.0" fill="#F5E3C8"/><polygon points="440.0,191.0 480.0,215.0 440.0,239.0 400.0,215.0" fill="#FBEFDC"/><polygon points="400.0,215.0 440.0,239.0 400.0,263.0 360.0,239.0" fill="#F5E3C8"/><polygon points="360.0,239.0 400.0,263.0 360.0,287.0 320.0,263.0" fill="#FBEFDC"/><polygon points="320.0,263.0 360.0,287.0 320.0,311.0 280.0,287.0" fill="#F5E3C8"/><polygon points="280.0,287.0 320.0,311.0 280.0,335.0 240.0,311.0" fill="#FBEFDC"/><polygon points="240.0,311.0 280.0,335.0 240.0,359.0 200.0,335.0" fill="#F5E3C8"/><polygon points="640.0,119.0 680.0,143.0 640.0,167.0 600.0,143.0" fill="#F5E3C8"/><polygon points="600.0,143.0 640.0,167.0 600.0,191.0 560.0,167.0" fill="#FBEFDC"/><polygon points="560.0,167.0 600.0,191.0 560.0,215.0 520.0,191.0" fill="#F5E3C8"/><polygon points="520.0,191.0 560.0,215.0 520.0,239.0 480.0,215.0" fill="#FBEFDC"/><polygon points="480.0,215.0 520.0,239.0 480.0,263.0 440.0,239.0" fill="#F5E3C8"/><polygon points="440.0,239.0 480.0,263.0 440.0,287.0 400.0,263.0" fill="#FBEFDC"/><polygon points="400.0,263.0 440.0,287.0 400.0,311.0 360.0,287.0" fill="#F5E3C8"/><polygon points="360.0,287.0 400.0,311.0 360.0,335.0 320.0,311.0" fill="#FBEFDC"/><polygon points="320.0,311.0 360.0,335.0 320.0,359.0 280.0,335.0" fill="#F5E3C8"/><polygon points="280.0,335.0 320.0,359.0 280.0,383.0 240.0,359.0" fill="#FBEFDC"/><polygon points="680.0,143.0 720.0,167.0 680.0,191.0 640.0,167.0" fill="#FBEFDC"/><polygon points="640.0,167.0 680.0,191.0 640.0,215.0 600.0,191.0" fill="#F5E3C8"/><polygon points="600.0,191.0 640.0,215.0 600.0,239.0 560.0,215.0" fill="#FBEFDC"/><polygon points="560.0,215.0 600.0,239.0 560.0,263.0 520.0,239.0" fill="#F5E3C8"/><polygon points="520.0,239.0 560.0,263.0 520.0,287.0 480.0,263.0" fill="#FBEFDC"/><polygon points="480.0,263.0 520.0,287.0 480.0,311.0 440.0,287.0" fill="#F5E3C8"/><polygon points="440.0,287.0 480.0,311.0 440.0,335.0 400.0,311.0" fill="#FBEFDC"/><polygon points="400.0,311.0 440.0,335.0 400.0,359.0 360.0,335.0" fill="#F5E3C8"/><polygon points="360.0,335.0 400.0,359.0 360.0,383.0 320.0,359.0" fill="#FBEFDC"/><polygon points="320.0,359.0 360.0,383.0 320.0,407.0 280.0,383.0" fill="#F5E3C8"/><polygon points="720.0,167.0 760.0,191.0 720.0,215.0 680.0,191.0" fill="#F5E3C8"/><polygon points="680.0,191.0 720.0,215.0 680.0,239.0 640.0,215.0" fill="#FBEFDC"/><polygon points="640.0,215.0 680.0,239.0 640.0,263.0 600.0,239.0" fill="#F5E3C8"/><polygon points="600.0,239.0 640.0,263.0 600.0,287.0 560.0,263.0" fill="#FBEFDC"/><polygon points="560.0,263.0 600.0,287.0 560.0,311.0 520.0,287.0" fill="#F5E3C8"/><polygon points="520.0,287.0 560.0,311.0 520.0,335.0 480.0,311.0" fill="#FBEFDC"/><polygon points="480.0,311.0 520.0,335.0 480.0,359.0 440.0,335.0" fill="#F5E3C8"/><polygon points="440.0,335.0 480.0,359.0 440.0,383.0 400.0,359.0" fill="#FBEFDC"/><polygon points="400.0,359.0 440.0,383.0 400.0,407.0 360.0,383.0" fill="#F5E3C8"/><polygon points="360.0,383.0 400.0,407.0 360.0,431.0 320.0,407.0" fill="#FBEFDC"/><polygon points="760.0,191.0 800.0,215.0 760.0,239.0 720.0,215.0" fill="#FBEFDC"/><polygon points="720.0,215.0 760.0,239.0 720.0,263.0 680.0,239.0" fill="#F5E3C8"/><polygon points="680.0,239.0 720.0,263.0 680.0,287.0 640.0,263.0" fill="#FBEFDC"/><polygon points="640.0,263.0 680.0,287.0 640.0,311.0 600.0,287.0" fill="#F5E3C8"/><polygon points="600.0,287.0 640.0,311.0 600.0,335.0 560.0,311.0" fill="#FBEFDC"/><polygon points="560.0,311.0 600.0,335.0 560.0,359.0 520.0,335.0" fill="#F5E3C8"/><polygon points="520.0,335.0 560.0,359.0 520.0,383.0 480.0,359.0" fill="#FBEFDC"/><polygon points="480.0,359.0 520.0,383.0 480.0,407.0 440.0,383.0" fill="#F5E3C8"/><polygon points="440.0,383.0 480.0,407.0 440.0,431.0 400.0,407.0" fill="#FBEFDC"/><polygon points="400.0,407.0 440.0,431.0 400.0,455.0 360.0,431.0" fill="#F5E3C8"/><polygon points="800.0,215.0 840.0,239.0 800.0,263.0 760.0,239.0" fill="#F5E3C8"/><polygon points="760.0,239.0 800.0,263.0 760.0,287.0 720.0,263.0" fill="#FBEFDC"/><polygon points="720.0,263.0 760.0,287.0 720.0,311.0 680.0,287.0" fill="#F5E3C8"/><polygon points="680.0,287.0 720.0,311.0 680.0,335.0 640.0,311.0" fill="#FBEFDC"/><polygon points="640.0,311.0 680.0,335.0 640.0,359.0 600.0,335.0" fill="#F5E3C8"/><polygon points="600.0,335.0 640.0,359.0 600.0,383.0 560.0,359.0" fill="#FBEFDC"/><polygon points="560.0,359.0 600.0,383.0 560.0,407.0 520.0,383.0" fill="#F5E3C8"/><polygon points="520.0,383.0 560.0,407.0 520.0,431.0 480.0,407.0" fill="#FBEFDC"/><polygon points="480.0,407.0 520.0,431.0 480.0,455.0 440.0,431.0" fill="#F5E3C8"/><polygon points="440.0,431.0 480.0,455.0 440.0,479.0 400.0,455.0" fill="#FBEFDC"/><polygon points="840.0,239.0 880.0,263.0 840.0,287.0 800.0,263.0" fill="#FBEFDC"/><polygon points="800.0,263.0 840.0,287.0 800.0,311.0 760.0,287.0" fill="#F5E3C8"/><polygon points="760.0,287.0 800.0,311.0 760.0,335.0 720.0,311.0" fill="#FBEFDC"/><polygon points="720.0,311.0 760.0,335.0 720.0,359.0 680.0,335.0" fill="#F5E3C8"/><polygon points="680.0,335.0 720.0,359.0 680.0,383.0 640.0,359.0" fill="#FBEFDC"/><polygon points="640.0,359.0 680.0,383.0 640.0,407.0 600.0,383.0" fill="#F5E3C8"/><polygon points="600.0,383.0 640.0,407.0 600.0,431.0 560.0,407.0" fill="#FBEFDC"/><polygon points="560.0,407.0 600.0,431.0 560.0,455.0 520.0,431.0" fill="#F5E3C8"/><polygon points="520.0,431.0 560.0,455.0 520.0,479.0 480.0,455.0" fill="#FBEFDC"/><polygon points="480.0,455.0 520.0,479.0 480.0,503.0 440.0,479.0" fill="#F5E3C8"/><polygon points="880.0,263.0 920.0,287.0 880.0,311.0 840.0,287.0" fill="#F5E3C8"/><polygon points="840.0,287.0 880.0,311.0 840.0,335.0 800.0,311.0" fill="#FBEFDC"/><polygon points="800.0,311.0 840.0,335.0 800.0,359.0 760.0,335.0" fill="#F5E3C8"/><polygon points="760.0,335.0 800.0,359.0 760.0,383.0 720.0,359.0" fill="#FBEFDC"/><polygon points="720.0,359.0 760.0,383.0 720.0,407.0 680.0,383.0" fill="#F5E3C8"/><polygon points="680.0,383.0 720.0,407.0 680.0,431.0 640.0,407.0" fill="#FBEFDC"/><polygon points="640.0,407.0 680.0,431.0 640.0,455.0 600.0,431.0" fill="#F5E3C8"/><polygon points="600.0,431.0 640.0,455.0 600.0,479.0 560.0,455.0" fill="#FBEFDC"/><polygon points="560.0,455.0 600.0,479.0 560.0,503.0 520.0,479.0" fill="#F5E3C8"/><polygon points="520.0,479.0 560.0,503.0 520.0,527.0 480.0,503.0" fill="#FBEFDC"/><polygon points="920.0,287.0 960.0,311.0 920.0,335.0 880.0,311.0" fill="#FBEFDC"/><polygon points="880.0,311.0 920.0,335.0 880.0,359.0 840.0,335.0" fill="#F5E3C8"/><polygon points="840.0,335.0 880.0,359.0 840.0,383.0 800.0,359.0" fill="#FBEFDC"/><polygon points="800.0,359.0 840.0,383.0 800.0,407.0 760.0,383.0" fill="#F5E3C8"/><polygon points="760.0,383.0 800.0,407.0 760.0,431.0 720.0,407.0" fill="#FBEFDC"/><polygon points="720.0,407.0 760.0,431.0 720.0,455.0 680.0,431.0" fill="#F5E3C8"/><polygon points="680.0,431.0 720.0,455.0 680.0,479.0 640.0,455.0" fill="#FBEFDC"/><polygon points="640.0,455.0 680.0,479.0 640.0,503.0 600.0,479.0" fill="#F5E3C8"/><polygon points="600.0,479.0 640.0,503.0 600.0,527.0 560.0,503.0" fill="#FBEFDC"/><polygon points="560.0,503.0 600.0,527.0 560.0,551.0 520.0,527.0" fill="#F5E3C8"/><polygon points="960.0,311.0 1000.0,335.0 960.0,359.0 920.0,335.0" fill="#F5E3C8"/><polygon points="920.0,335.0 960.0,359.0 920.0,383.0 880.0,359.0" fill="#FBEFDC"/><polygon points="880.0,359.0 920.0,383.0 880.0,407.0 840.0,383.0" fill="#F5E3C8"/><polygon points="840.0,383.0 880.0,407.0 840.0,431.0 800.0,407.0" fill="#FBEFDC"/><polygon points="800.0,407.0 840.0,431.0 800.0,455.0 760.0,431.0" fill="#F5E3C8"/><polygon points="760.0,431.0 800.0,455.0 760.0,479.0 720.0,455.0" fill="#FBEFDC"/><polygon points="720.0,455.0 760.0,479.0 720.0,503.0 680.0,479.0" fill="#F5E3C8"/><polygon points="680.0,479.0 720.0,503.0 680.0,527.0 640.0,503.0" fill="#FBEFDC"/><polygon points="640.0,503.0 680.0,527.0 640.0,551.0 600.0,527.0" fill="#F5E3C8"/><polygon points="600.0,527.0 640.0,551.0 600.0,575.0 560.0,551.0" fill="#FBEFDC"/><polygon points="600.0,95.0 1000.0,335.0 600.0,575.0 200.0,335.0" fill="none" stroke="#E8D2B2" stroke-width="2"/><ellipse cx="552.0" cy="215.0" rx="20.0" ry="9.0" fill="#7A5528" opacity="0.09" filter="url(#soft)"/><polygon points="552.0,203.6 537.6,195.0 537.6,215.0 552.0,223.6" fill="#9FB0C7"/><polygon points="566.4,195.0 552.0,203.6 552.0,223.6 566.4,215.0" fill="#B7C6D9"/><polygon points="552.0,186.4 566.4,195.0 552.0,203.6 537.6,195.0" fill="#CFDBEA"/><polygon points="565.6,169.5 551.2,160.8 551.2,186.8 565.6,195.5" fill="#6F86A6"/><polygon points="569.6,167.1 565.6,169.5 565.6,195.5 569.6,193.1" fill="#8299B8"/><polygon points="555.2,158.4 569.6,167.1 565.6,169.5 551.2,160.8" fill="#F0B58C"/><g><polygon points="488.0,157.9 484.0,155.5 484.0,203.5 488.0,205.9" fill="#A8804F"/><polygon points="492.0,155.5 488.0,157.9 488.0,205.9 492.0,203.5" fill="#BE9463"/><polygon points="488.0,153.1 492.0,155.5 488.0,157.9 484.0,155.5" fill="#D9B888"/><polygon points="583.2,215.0 579.2,212.6 579.2,260.6 583.2,263.0" fill="#A8804F"/><polygon points="587.2,212.6 583.2,215.0 583.2,263.0 587.2,260.6" fill="#BE9463"/><polygon points="583.2,210.2 587.2,212.6 583.2,215.0 579.2,212.6" fill="#D9B888"/><polygon points="454.8,177.8 450.8,175.4 450.8,223.4 454.8,225.8" fill="#A8804F"/><polygon points="458.8,175.4 454.8,177.8 454.8,225.8 458.8,223.4" fill="#BE9463"/><polygon points="454.8,173.0 458.8,175.4 454.8,177.8 450.8,175.4" fill="#D9B888"/><polygon points="550.0,234.9 546.0,232.5 546.0,280.5 550.0,282.9" fill="#A8804F"/><polygon points="554.0,232.5 550.0,234.9 550.0,282.9 554.0,280.5" fill="#BE9463"/><polygon points="550.0,230.1 554.0,232.5 550.0,234.9 546.0,232.5" fill="#D9B888"/><polygon points="550.0,230.8 446.0,168.4 446.0,175.4 550.0,237.8" fill="#C79F6C"/><polygon points="592.0,205.6 550.0,230.8 550.0,237.8 592.0,212.6" fill="#DDBA8A"/><polygon points="488.0,143.2 592.0,205.6 550.0,230.8 446.0,168.4" fill="#F3D9B2"/></g><g transform="translate(495.2,155.7) scale(1.0)"><polygon points="-24,0 24,0 30,9 -18,9" fill="#D5DEEA" stroke="#B7C4D4"/><g transform="translate(-20,-2)"><rect x="0" y="-30" width="44" height="30" rx="4" fill="#EDF1F7" stroke="#BFCBDA"/><rect x="3" y="-27" width="38" height="24" rx="2" fill="#3E5A7C"/><rect x="6" y="-23" width="24" height="3.4" rx="1.7" fill="#8FE3BE" opacity="0.9"/><rect x="6" y="-17" width="30" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.35"/><rect x="6" y="-12" width="18" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.25"/></g></g><g transform="translate(542.8,187.1) rotate(-5) scale(0.85)"><polygon points="0,0 30,-6 38,4 8,10" fill="#FFFFFF" stroke="#E4D5BF"/><path d="M6,1 l21,-4 M7,5 l19,-4" stroke="#D2C0A6" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(546.2,188.8) rotate(4) scale(0.85)"><polygon points="0,0 30,-6 38,4 8,10" fill="#FFFFFF" stroke="#E4D5BF"/><path d="M6,1 l21,-4 M7,5 l19,-4" stroke="#D2C0A6" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(575.2,198.9) scale(0.78)"><rect x="-6" y="-13" width="12" height="13" rx="2.5" fill="#FFFFFF" stroke="#DCC9AE"/><path d="M6 -10 q 6 0 6 4.6 q 0 4.6 -6 4.6" fill="none" stroke="#DCC9AE" stroke-width="1.8"/><ellipse cx="0" cy="-13" rx="6" ry="2.4" fill="#F1E4D2"/></g><ellipse cx="362.0" cy="257.0" rx="17.0" ry="7.6499999999999995" fill="#7A5528" opacity="0.11" filter="url(#soft)"/><polygon points="362.0,255.6 341.6,243.4 341.6,257.0 362.0,269.2" fill="#C58A57"/><polygon points="382.4,243.4 362.0,255.6 362.0,269.2 382.4,257.0" fill="#D89C68"/><polygon points="362.0,231.2 382.4,243.4 362.0,255.6 341.6,243.4" fill="#E9B584"/><g transform="translate(353.5,243.4) rotate(-14)"><path d="M0 0 L-4.5 -17 L4.5 -17 Z" fill="#FF8A46"/><path d="M0 -17 q -5 -8 -1 -12 q 4 5 1 12" fill="#66BB6A"/></g><g transform="translate(362.0,243.4) rotate(0)"><path d="M0 0 L-4.5 -17 L4.5 -17 Z" fill="#FF8A46"/><path d="M0 -17 q -5 -8 -1 -12 q 4 5 1 12" fill="#66BB6A"/></g><g transform="translate(370.5,243.4) rotate(12)"><path d="M0 0 L-4.5 -17 L4.5 -17 Z" fill="#FF8A46"/><path d="M0 -17 q -5 -8 -1 -12 q 4 5 1 12" fill="#66BB6A"/></g><ellipse cx="470.0" cy="264.2" rx="39.0" ry="15.6" fill="#7A5528" opacity="0.15" filter="url(#soft)"/><image href="assets/char-carrot-lg.webp" x="421.3" y="140.2" width="97.4" height="124.0" preserveAspectRatio="xMidYMax meet"/><ellipse cx="746.0" cy="218.6" rx="20.0" ry="9.0" fill="#7A5528" opacity="0.09" filter="url(#soft)"/><polygon points="746.0,207.2 731.6,198.6 731.6,218.6 746.0,227.2" fill="#9FB0C7"/><polygon points="760.4,198.6 746.0,207.2 746.0,227.2 760.4,218.6" fill="#B7C6D9"/><polygon points="746.0,190.0 760.4,198.6 746.0,207.2 731.6,198.6" fill="#CFDBEA"/><polygon points="759.6,173.1 745.2,164.4 745.2,190.4 759.6,199.1" fill="#6F86A6"/><polygon points="763.6,170.7 759.6,173.1 759.6,199.1 763.6,196.7" fill="#8299B8"/><polygon points="749.2,162.0 763.6,170.7 759.6,173.1 745.2,164.4" fill="#C3B4E8"/><g><polygon points="714.0,149.5 710.0,147.1 710.0,195.1 714.0,197.5" fill="#A8804F"/><polygon points="718.0,147.1 714.0,149.5 714.0,197.5 718.0,195.1" fill="#BE9463"/><polygon points="714.0,144.7 718.0,147.1 714.0,149.5 710.0,147.1" fill="#D9B888"/><polygon points="809.2,206.6 805.2,204.2 805.2,252.2 809.2,254.6" fill="#A8804F"/><polygon points="813.2,204.2 809.2,206.6 809.2,254.6 813.2,252.2" fill="#BE9463"/><polygon points="809.2,201.8 813.2,204.2 809.2,206.6 805.2,204.2" fill="#D9B888"/><polygon points="680.8,169.4 676.8,167.0 676.8,215.0 680.8,217.4" fill="#A8804F"/><polygon points="684.8,167.0 680.8,169.4 680.8,217.4 684.8,215.0" fill="#BE9463"/><polygon points="680.8,164.6 684.8,167.0 680.8,169.4 676.8,167.0" fill="#D9B888"/><polygon points="776.0,226.5 772.0,224.1 772.0,272.1 776.0,274.5" fill="#A8804F"/><polygon points="780.0,224.1 776.0,226.5 776.0,274.5 780.0,272.1" fill="#BE9463"/><polygon points="776.0,221.7 780.0,224.1 776.0,226.5 772.0,224.1" fill="#D9B888"/><polygon points="776.0,222.4 672.0,160.0 672.0,167.0 776.0,229.4" fill="#C79F6C"/><polygon points="818.0,197.2 776.0,222.4 776.0,229.4 818.0,204.2" fill="#DDBA8A"/><polygon points="714.0,134.8 818.0,197.2 776.0,222.4 672.0,160.0" fill="#F3D9B2"/></g><g transform="translate(721.2,147.3) scale(1.0)"><polygon points="-24,0 24,0 30,9 -18,9" fill="#D5DEEA" stroke="#B7C4D4"/><g transform="translate(-20,-2)"><rect x="0" y="-30" width="44" height="30" rx="4" fill="#EDF1F7" stroke="#BFCBDA"/><rect x="3" y="-27" width="38" height="24" rx="2" fill="#33503F"/><rect x="6" y="-23" width="24" height="3.4" rx="1.7" fill="#8BE0B0" opacity="0.9"/><rect x="6" y="-17" width="30" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.35"/><rect x="6" y="-12" width="18" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.25"/></g></g><ellipse cx="768.8" cy="233.7" rx="10.799999999999999" ry="5.04" fill="#7A5528" opacity="0.09" filter="url(#soft)"/><ellipse cx="768.8" cy="233.7" rx="6.5" ry="3.2" fill="#E9B23C"/><ellipse cx="768.8" cy="232.3" rx="6.5" ry="3.2" fill="#FFDA7A"/><ellipse cx="768.8" cy="229.4" rx="6.5" ry="3.2" fill="#E9B23C"/><ellipse cx="768.8" cy="228.0" rx="6.5" ry="3.2" fill="#FFDA7A"/><ellipse cx="768.8" cy="225.1" rx="6.5" ry="3.2" fill="#E9B23C"/><ellipse cx="768.8" cy="223.6" rx="6.5" ry="3.2" fill="#FFDA7A"/><g transform="translate(801.2,190.5) scale(0.78)"><rect x="-6" y="-13" width="12" height="13" rx="2.5" fill="#FFFFFF" stroke="#DCC9AE"/><path d="M6 -10 q 6 0 6 4.6 q 0 4.6 -6 4.6" fill="none" stroke="#DCC9AE" stroke-width="1.8"/><ellipse cx="0" cy="-13" rx="6" ry="2.4" fill="#F1E4D2"/></g><ellipse cx="778.0" cy="271.4" rx="19.200000000000003" ry="8.8" fill="#7A5528" opacity="0.12" filter="url(#soft)"/><polygon points="778.0,250.9 756.2,237.8 756.2,271.4 778.0,284.5" fill="#7E8A99"/><polygon points="799.8,237.8 778.0,250.9 778.0,284.5 799.8,271.4" fill="#9BA8B7"/><polygon points="778.0,224.7 799.8,237.8 778.0,250.9 756.2,237.8" fill="#C3CCD8"/><circle cx="778.0" cy="265.3" r="6.4" fill="#EBF0F6" stroke="#6F7B89" stroke-width="2"/><line x1="782.5" y1="265.3" x2="783.9" y2="265.3" stroke="#6F7B89" stroke-width="1.3"/><line x1="781.2" y1="268.4" x2="782.2" y2="269.4" stroke="#6F7B89" stroke-width="1.3"/><line x1="778.0" y1="269.7" x2="778.0" y2="271.2" stroke="#6F7B89" stroke-width="1.3"/><line x1="774.8" y1="268.4" x2="773.8" y2="269.4" stroke="#6F7B89" stroke-width="1.3"/><line x1="773.5" y1="265.3" x2="772.1" y2="265.3" stroke="#6F7B89" stroke-width="1.3"/><line x1="774.8" y1="262.1" x2="773.8" y2="261.1" stroke="#6F7B89" stroke-width="1.3"/><line x1="778.0" y1="260.8" x2="778.0" y2="259.3" stroke="#6F7B89" stroke-width="1.3"/><line x1="781.2" y1="262.1" x2="782.2" y2="261.1" stroke="#6F7B89" stroke-width="1.3"/><circle cx="778.0" cy="265.3" r="1.8" fill="#6F7B89"/><ellipse cx="710.0" cy="264.2" rx="45.7" ry="18.3" fill="#7A5528" opacity="0.15" filter="url(#soft)"/><image href="assets/char-purple-lg.webp" x="652.9" y="140.2" width="114.3" height="124.0" preserveAspectRatio="xMidYMax meet"/><ellipse cx="744.0" cy="291.8" rx="9.3" ry="4.34" fill="#7A5528" opacity="0.09" filter="url(#soft)"/><ellipse cx="744.0" cy="291.8" rx="5.6" ry="2.8" fill="#E9B23C"/><ellipse cx="744.0" cy="290.6" rx="5.6" ry="2.8" fill="#FFDA7A"/><ellipse cx="744.0" cy="288.1" rx="5.6" ry="2.8" fill="#E9B23C"/><ellipse cx="744.0" cy="286.8" rx="5.6" ry="2.8" fill="#FFDA7A"/><polygon points="560.0,315.8 720.0,411.8 608.0,479.0 448.0,383.0" fill="#F6D9BE" opacity="0.55"/><polygon points="560.0,315.8 720.0,411.8 608.0,479.0 448.0,383.0" fill="none" stroke="#EFC09B" stroke-width="2" stroke-dasharray="7 6"/><ellipse cx="640.0" cy="361.4" rx="21.0" ry="9.450000000000001" fill="#7A5528" opacity="0.09" filter="url(#soft)"/><polygon points="640.0,349.5 624.9,340.4 624.9,361.4 640.0,370.5" fill="#9FB0C7"/><polygon points="655.1,340.4 640.0,349.5 640.0,370.5 655.1,361.4" fill="#B7C6D9"/><polygon points="640.0,331.3 655.1,340.4 640.0,349.5 624.9,340.4" fill="#CFDBEA"/><polygon points="654.3,313.6 639.2,304.5 639.2,331.8 654.3,340.9" fill="#6F86A6"/><polygon points="658.5,311.1 654.3,313.6 654.3,340.9 658.5,338.4" fill="#8299B8"/><polygon points="643.4,302.0 658.5,311.1 654.3,313.6 639.2,304.5" fill="#C9A46E"/><g><polygon points="560.0,290.7 556.0,288.3 556.0,340.3 560.0,342.7" fill="#A8804F"/><polygon points="564.0,288.3 560.0,290.7 560.0,342.7 564.0,340.3" fill="#BE9463"/><polygon points="560.0,285.9 564.0,288.3 560.0,290.7 556.0,288.3" fill="#D9B888"/><polygon points="671.2,357.4 667.2,355.0 667.2,407.0 671.2,409.4" fill="#A8804F"/><polygon points="675.2,355.0 671.2,357.4 671.2,409.4 675.2,407.0" fill="#BE9463"/><polygon points="671.2,352.6 675.2,355.0 671.2,357.4 667.2,355.0" fill="#D9B888"/><polygon points="522.8,313.0 518.8,310.6 518.8,362.6 522.8,365.0" fill="#A8804F"/><polygon points="526.8,310.6 522.8,313.0 522.8,365.0 526.8,362.6" fill="#BE9463"/><polygon points="522.8,308.2 526.8,310.6 522.8,313.0 518.8,310.6" fill="#D9B888"/><polygon points="634.0,379.7 630.0,377.3 630.0,429.3 634.0,431.7" fill="#A8804F"/><polygon points="638.0,377.3 634.0,379.7 634.0,431.7 638.0,429.3" fill="#BE9463"/><polygon points="634.0,374.9 638.0,377.3 634.0,379.7 630.0,377.3" fill="#D9B888"/><polygon points="634.0,375.6 514.0,303.6 514.0,310.6 634.0,382.6" fill="#C79F6C"/><polygon points="680.0,348.0 634.0,375.6 634.0,382.6 680.0,355.0" fill="#DDBA8A"/><polygon points="560.0,276.0 680.0,348.0 634.0,375.6 514.0,303.6" fill="#F3D9B2"/></g><g transform="translate(568.8,289.9) scale(1.05)"><polygon points="-24,0 24,0 30,9 -18,9" fill="#D5DEEA" stroke="#B7C4D4"/><g transform="translate(-20,-2)"><rect x="0" y="-30" width="44" height="30" rx="4" fill="#EDF1F7" stroke="#BFCBDA"/><rect x="3" y="-27" width="38" height="24" rx="2" fill="#3A3F63"/><rect x="6" y="-23" width="24" height="3.4" rx="1.7" fill="#8FE3BE" opacity="0.9"/><rect x="6" y="-17" width="30" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.35"/><rect x="6" y="-12" width="18" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.25"/></g></g><g transform="translate(618.0,325.2) rotate(-5) scale(0.9)"><polygon points="0,0 30,-6 38,4 8,10" fill="#FFFFFF" stroke="#E4D5BF"/><path d="M6,1 l21,-4 M7,5 l19,-4" stroke="#D2C0A6" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(621.6,327.0) rotate(4) scale(0.9)"><polygon points="0,0 30,-6 38,4 8,10" fill="#FFFFFF" stroke="#E4D5BF"/><path d="M6,1 l21,-4 M7,5 l19,-4" stroke="#D2C0A6" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(663.2,343.7) scale(0.85)"><rect x="-6" y="-13" width="12" height="13" rx="2.5" fill="#FFFFFF" stroke="#DCC9AE"/><path d="M6 -10 q 6 0 6 4.6 q 0 4.6 -6 4.6" fill="none" stroke="#DCC9AE" stroke-width="1.8"/><ellipse cx="0" cy="-13" rx="6" ry="2.4" fill="#F1E4D2"/></g><ellipse cx="482.0" cy="338.6" rx="16.2" ry="7.2" fill="#7A5528" opacity="0.1" filter="url(#soft)"/><polygon points="482.0,327.3 461.8,315.2 461.8,338.6 482.0,350.7" fill="#B98D5B"/><polygon points="502.2,315.2 482.0,327.3 482.0,350.7 502.2,338.6" fill="#CEA36E"/><polygon points="482.0,303.1 502.2,315.2 482.0,327.3 461.8,315.2" fill="#E7C699"/><polygon points="482.0,305.0 469.0,297.2 469.0,315.2 482.0,323.0" fill="#C99B67"/><polygon points="495.0,297.2 482.0,305.0 482.0,323.0 495.0,315.2" fill="#DBB280"/><polygon points="482.0,289.4 495.0,297.2 482.0,305.0 469.0,297.2" fill="#F0D9B4"/><ellipse cx="556.0" cy="414.2" rx="43.8" ry="17.5" fill="#7A5528" opacity="0.15" filter="url(#soft)"/><image href="assets/char-blue-lg.webp" x="501.2" y="284.2" width="109.6" height="130.0" preserveAspectRatio="xMidYMax meet"/><polygon points="336.0,275.0 444.0,339.8 384.0,375.8 276.0,311.0" fill="#FBEFE0" opacity="0.5"/><polygon points="336.0,275.0 444.0,339.8 384.0,375.8 276.0,311.0" fill="none" stroke="#EFCDA6" stroke-width="2" stroke-dasharray="7 6"/><ellipse cx="394.0" cy="305.0" rx="20.0" ry="9.0" fill="#7A5528" opacity="0.09" filter="url(#soft)"/><polygon points="394.0,293.6 379.6,285.0 379.6,305.0 394.0,313.6" fill="#9FB0C7"/><polygon points="408.4,285.0 394.0,293.6 394.0,313.6 408.4,305.0" fill="#B7C6D9"/><polygon points="394.0,276.4 408.4,285.0 394.0,293.6 379.6,285.0" fill="#CFDBEA"/><polygon points="407.6,259.5 393.2,250.8 393.2,276.8 407.6,285.5" fill="#6F86A6"/><polygon points="411.6,257.1 407.6,259.5 407.6,285.5 411.6,283.1" fill="#8299B8"/><polygon points="397.2,248.4 411.6,257.1 407.6,259.5 393.2,250.8" fill="#E2C6A4"/><g><polygon points="332.0,244.3 328.0,241.9 328.0,289.9 332.0,292.3" fill="#A8804F"/><polygon points="336.0,241.9 332.0,244.3 332.0,292.3 336.0,289.9" fill="#BE9463"/><polygon points="332.0,239.5 336.0,241.9 332.0,244.3 328.0,241.9" fill="#D9B888"/><polygon points="419.2,296.6 415.2,294.2 415.2,342.2 419.2,344.6" fill="#A8804F"/><polygon points="423.2,294.2 419.2,296.6 419.2,344.6 423.2,342.2" fill="#BE9463"/><polygon points="419.2,291.8 423.2,294.2 419.2,296.6 415.2,294.2" fill="#D9B888"/><polygon points="298.8,264.2 294.8,261.8 294.8,309.8 298.8,312.2" fill="#A8804F"/><polygon points="302.8,261.8 298.8,264.2 298.8,312.2 302.8,309.8" fill="#BE9463"/><polygon points="298.8,259.4 302.8,261.8 298.8,264.2 294.8,261.8" fill="#D9B888"/><polygon points="386.0,316.5 382.0,314.1 382.0,362.1 386.0,364.5" fill="#A8804F"/><polygon points="390.0,314.1 386.0,316.5 386.0,364.5 390.0,362.1" fill="#BE9463"/><polygon points="386.0,311.7 390.0,314.1 386.0,316.5 382.0,314.1" fill="#D9B888"/><polygon points="386.0,312.4 290.0,254.8 290.0,261.8 386.0,319.4" fill="#C79F6C"/><polygon points="428.0,287.2 386.0,312.4 386.0,319.4 428.0,294.2" fill="#DDBA8A"/><polygon points="332.0,229.6 428.0,287.2 386.0,312.4 290.0,254.8" fill="#F3D9B2"/></g><g transform="translate(339.2,242.1) scale(1.0)"><polygon points="-24,0 24,0 30,9 -18,9" fill="#D5DEEA" stroke="#B7C4D4"/><g transform="translate(-20,-2)"><rect x="0" y="-30" width="44" height="30" rx="4" fill="#EDF1F7" stroke="#BFCBDA"/><rect x="3" y="-27" width="38" height="24" rx="2" fill="#5A3A34"/><rect x="6" y="-23" width="24" height="3.4" rx="1.7" fill="#FFC08A" opacity="0.9"/><rect x="6" y="-17" width="30" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.35"/><rect x="6" y="-12" width="18" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.25"/></g></g><g transform="translate(386.8,273.5) rotate(-5) scale(0.8)"><polygon points="0,0 30,-6 38,4 8,10" fill="#FFFFFF" stroke="#E4D5BF"/><path d="M6,1 l21,-4 M7,5 l19,-4" stroke="#D2C0A6" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(390.0,275.1) rotate(4) scale(0.8)"><polygon points="0,0 30,-6 38,4 8,10" fill="#FFFFFF" stroke="#E4D5BF"/><path d="M6,1 l21,-4 M7,5 l19,-4" stroke="#D2C0A6" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(416.0,284.8) scale(0.74)"><rect x="-6" y="-13" width="12" height="13" rx="2.5" fill="#FFFFFF" stroke="#DCC9AE"/><path d="M6 -10 q 6 0 6 4.6 q 0 4.6 -6 4.6" fill="none" stroke="#DCC9AE" stroke-width="1.8"/><ellipse cx="0" cy="-13" rx="6" ry="2.4" fill="#F1E4D2"/></g><ellipse cx="322.0" cy="345.8" rx="45.1" ry="18.0" fill="#7A5528" opacity="0.15" filter="url(#soft)"/><image href="assets/char-splinter-lg.webp" x="265.7" y="213.8" width="112.7" height="132.0" preserveAspectRatio="xMidYMax meet"/><g transform="translate(368.0,380.6)"><rect x="-31" y="-30" width="62" height="30" rx="6" fill="#FFFFFF" stroke="#EFC9A4" stroke-width="1.6" filter="url(#cardShadow)"/><text x="0" y="-17" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="13" font-weight="800" fill="#B4551F">7/8</text><text x="0" y="-6" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="8" fill="#9C8770">신규 광고</text></g><polygon points="848.0,289.4 952.0,351.8 900.0,383.0 796.0,320.6" fill="#FBE9E4" opacity="0.5"/><polygon points="848.0,289.4 952.0,351.8 900.0,383.0 796.0,320.6" fill="none" stroke="#EFC3B4" stroke-width="2" stroke-dasharray="7 6"/><ellipse cx="908.0" cy="315.8" rx="20.0" ry="9.0" fill="#7A5528" opacity="0.09" filter="url(#soft)"/><polygon points="908.0,304.4 893.6,295.8 893.6,315.8 908.0,324.4" fill="#9FB0C7"/><polygon points="922.4,295.8 908.0,304.4 908.0,324.4 922.4,315.8" fill="#B7C6D9"/><polygon points="908.0,287.2 922.4,295.8 908.0,304.4 893.6,295.8" fill="#CFDBEA"/><polygon points="921.6,270.3 907.2,261.6 907.2,287.6 921.6,296.3" fill="#6F86A6"/><polygon points="925.6,267.9 921.6,270.3 921.6,296.3 925.6,293.9" fill="#8299B8"/><polygon points="911.2,259.2 925.6,267.9 921.6,270.3 907.2,261.6" fill="#F2B6AC"/><g><polygon points="848.0,256.3 844.0,253.9 844.0,301.9 848.0,304.3" fill="#A8804F"/><polygon points="852.0,253.9 848.0,256.3 848.0,304.3 852.0,301.9" fill="#BE9463"/><polygon points="848.0,251.5 852.0,253.9 848.0,256.3 844.0,253.9" fill="#D9B888"/><polygon points="931.2,306.2 927.2,303.8 927.2,351.8 931.2,354.2" fill="#A8804F"/><polygon points="935.2,303.8 931.2,306.2 931.2,354.2 935.2,351.8" fill="#BE9463"/><polygon points="931.2,301.4 935.2,303.8 931.2,306.2 927.2,303.8" fill="#D9B888"/><polygon points="816.8,275.0 812.8,272.6 812.8,320.6 816.8,323.0" fill="#A8804F"/><polygon points="820.8,272.6 816.8,275.0 816.8,323.0 820.8,320.6" fill="#BE9463"/><polygon points="816.8,270.2 820.8,272.6 816.8,275.0 812.8,272.6" fill="#D9B888"/><polygon points="900.0,324.9 896.0,322.5 896.0,370.5 900.0,372.9" fill="#A8804F"/><polygon points="904.0,322.5 900.0,324.9 900.0,372.9 904.0,370.5" fill="#BE9463"/><polygon points="900.0,320.1 904.0,322.5 900.0,324.9 896.0,322.5" fill="#D9B888"/><polygon points="900.0,320.8 808.0,265.6 808.0,272.6 900.0,327.8" fill="#C79F6C"/><polygon points="940.0,296.8 900.0,320.8 900.0,327.8 940.0,303.8" fill="#DDBA8A"/><polygon points="848.0,241.6 940.0,296.8 900.0,320.8 808.0,265.6" fill="#F3D9B2"/></g><g transform="translate(858.0,257.2) scale(1.0)"><rect x="-11" y="-34" width="22" height="34" rx="4" fill="#3B3630"/><rect x="-8.5" y="-31" width="17" height="28" rx="2" fill="#FFFFFF"/><rect x="-6.5" y="-28.6" width="13" height="10" rx="1.5" fill="#F6D9BE"/><rect x="-6.5" y="-16.6" width="13" height="2.2" rx="1.1" fill="#D8C7AC"/><rect x="-6.5" y="-12.6" width="9" height="2.2" rx="1.1" fill="#E7DCCB"/><circle cx="0" cy="-1.6" r="1.3" fill="#8A7660"/></g><g transform="translate(906.0,288.4) rotate(-5) scale(0.66)"><polygon points="0,0 30,-6 38,4 8,10" fill="#FFFFFF" stroke="#E4D5BF"/><path d="M6,1 l21,-4 M7,5 l19,-4" stroke="#D2C0A6" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(908.6,289.7) rotate(4) scale(0.66)"><polygon points="0,0 30,-6 38,4 8,10" fill="#FFFFFF" stroke="#E4D5BF"/><path d="M6,1 l21,-4 M7,5 l19,-4" stroke="#D2C0A6" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(896.0,304.0) scale(0.7)"><rect x="-6" y="-13" width="12" height="13" rx="2.5" fill="#FFFFFF" stroke="#DCC9AE"/><path d="M6 -10 q 6 0 6 4.6 q 0 4.6 -6 4.6" fill="none" stroke="#DCC9AE" stroke-width="1.8"/><ellipse cx="0" cy="-13" rx="6" ry="2.4" fill="#F1E4D2"/></g><ellipse cx="836.0" cy="359.0" rx="46.0" ry="18.4" fill="#7A5528" opacity="0.15" filter="url(#soft)"/><image href="assets/char-red-lg.webp" x="778.5" y="233.0" width="115.0" height="126.0" preserveAspectRatio="xMidYMax meet"/><ellipse cx="628.0" cy="476.6" rx="25.2" ry="11.700000000000001" fill="#7A5528" opacity="0.1" filter="url(#soft)"/><polygon points="628.0,472.4 602.1,456.8 602.1,476.6 628.0,492.2" fill="#C8A277"/><polygon points="653.9,456.8 628.0,472.4 628.0,492.2 653.9,476.6" fill="#DCB98C"/><polygon points="628.0,441.2 653.9,456.8 628.0,472.4 602.1,456.8" fill="#F6E3C8"/><g transform="translate(627.3,452.9) scale(0.5940000000000001)"><rect x="-6" y="-13" width="12" height="13" rx="2.5" fill="#FFFFFF" stroke="#DCC9AE"/><path d="M6 -10 q 6 0 6 4.6 q 0 4.6 -6 4.6" fill="none" stroke="#DCC9AE" stroke-width="1.8"/><ellipse cx="0" cy="-13" rx="6" ry="2.4" fill="#F1E4D2"/></g><g transform="translate(629.4,462.0) scale(0.5940000000000001)"><rect x="-6" y="-13" width="12" height="13" rx="2.5" fill="#FFFFFF" stroke="#DCC9AE"/><path d="M6 -10 q 6 0 6 4.6 q 0 4.6 -6 4.6" fill="none" stroke="#DCC9AE" stroke-width="1.8"/><ellipse cx="0" cy="-13" rx="6" ry="2.4" fill="#F1E4D2"/></g><ellipse cx="226.0" cy="336.2" rx="17.16" ry="7.800000000000001" fill="#7A5528" opacity="0.11" filter="url(#soft)"/><polygon points="226.0,330.3 209.8,320.6 209.8,336.2 226.0,345.9" fill="#C9794B"/><polygon points="242.2,320.6 226.0,330.3 226.0,345.9 242.2,336.2" fill="#D98A5C"/><polygon points="226.0,310.9 242.2,320.6 226.0,330.3 209.8,320.6" fill="#EFA173"/><ellipse cx="219.0" cy="311.2" rx="9.4" ry="8.4" fill="#7CC194"/><ellipse cx="216.6" cy="308.1" rx="4.2" ry="3.4" fill="#A6DCB6" opacity="0.85"/><ellipse cx="232.2" cy="309.7" rx="10.1" ry="9.1" fill="#7CC194"/><ellipse cx="229.9" cy="306.6" rx="4.6" ry="3.7" fill="#A6DCB6" opacity="0.85"/><ellipse cx="226.0" cy="301.9" rx="8.6" ry="7.7" fill="#7CC194"/><ellipse cx="223.7" cy="298.8" rx="3.9" ry="3.1" fill="#A6DCB6" opacity="0.85"/><ellipse cx="223.7" cy="317.5" rx="7.8" ry="7.0" fill="#7CC194"/><ellipse cx="221.3" cy="314.4" rx="3.5" ry="2.8" fill="#A6DCB6" opacity="0.85"/><ellipse cx="780.0" cy="404.6" rx="17.6" ry="8.0" fill="#7A5528" opacity="0.11" filter="url(#soft)"/><polygon points="780.0,398.6 763.4,388.6 763.4,404.6 780.0,414.6" fill="#C9794B"/><polygon points="796.6,388.6 780.0,398.6 780.0,414.6 796.6,404.6" fill="#D98A5C"/><polygon points="780.0,378.6 796.6,388.6 780.0,398.6 763.4,388.6" fill="#EFA173"/><ellipse cx="772.8" cy="379.0" rx="9.6" ry="8.6" fill="#7CC194"/><ellipse cx="770.4" cy="375.8" rx="4.3" ry="3.5" fill="#A6DCB6" opacity="0.85"/><ellipse cx="786.4" cy="377.4" rx="10.4" ry="9.4" fill="#7CC194"/><ellipse cx="784.0" cy="374.2" rx="4.7" ry="3.7" fill="#A6DCB6" opacity="0.85"/><ellipse cx="780.0" cy="369.4" rx="8.8" ry="7.9" fill="#7CC194"/><ellipse cx="777.6" cy="366.2" rx="4.0" ry="3.2" fill="#A6DCB6" opacity="0.85"/><ellipse cx="777.6" cy="385.4" rx="8.0" ry="7.2" fill="#7CC194"/><ellipse cx="775.2" cy="382.2" rx="3.6" ry="2.9" fill="#A6DCB6" opacity="0.85"/><ellipse cx="392.0" cy="428.6" rx="16.5" ry="7.5" fill="#7A5528" opacity="0.11" filter="url(#soft)"/><polygon points="392.0,423.0 376.4,413.6 376.4,428.6 392.0,438.0" fill="#C9794B"/><polygon points="407.6,413.6 392.0,423.0 392.0,438.0 407.6,428.6" fill="#D98A5C"/><polygon points="392.0,404.2 407.6,413.6 392.0,423.0 376.4,413.6" fill="#EFA173"/><ellipse cx="385.2" cy="404.6" rx="9.0" ry="8.1" fill="#7CC194"/><ellipse cx="383.0" cy="401.6" rx="4.1" ry="3.2" fill="#A6DCB6" opacity="0.85"/><ellipse cx="398.0" cy="403.1" rx="9.8" ry="8.8" fill="#7CC194"/><ellipse cx="395.7" cy="400.1" rx="4.4" ry="3.5" fill="#A6DCB6" opacity="0.85"/><ellipse cx="392.0" cy="395.6" rx="8.2" ry="7.4" fill="#7CC194"/><ellipse cx="389.7" cy="392.6" rx="3.7" ry="3.0" fill="#A6DCB6" opacity="0.85"/><ellipse cx="389.7" cy="410.6" rx="7.5" ry="6.8" fill="#7CC194"/><ellipse cx="387.5" cy="407.6" rx="3.4" ry="2.7" fill="#A6DCB6" opacity="0.85"/><ellipse cx="612.0" cy="534.2" rx="15.399999999999999" ry="7.0" fill="#7A5528" opacity="0.11" filter="url(#soft)"/><polygon points="612.0,528.9 597.4,520.2 597.4,534.2 612.0,542.9" fill="#C9794B"/><polygon points="626.6,520.2 612.0,528.9 612.0,542.9 626.6,534.2" fill="#D98A5C"/><polygon points="612.0,511.5 626.6,520.2 612.0,528.9 597.4,520.2" fill="#EFA173"/><ellipse cx="605.7" cy="511.8" rx="8.4" ry="7.6" fill="#7CC194"/><ellipse cx="603.6" cy="509.0" rx="3.8" ry="3.0" fill="#A6DCB6" opacity="0.85"/><ellipse cx="617.6" cy="510.4" rx="9.1" ry="8.2" fill="#7CC194"/><ellipse cx="615.5" cy="507.6" rx="4.1" ry="3.3" fill="#A6DCB6" opacity="0.85"/><ellipse cx="612.0" cy="503.4" rx="7.7" ry="6.9" fill="#7CC194"/><ellipse cx="609.9" cy="500.6" rx="3.5" ry="2.8" fill="#A6DCB6" opacity="0.85"/><ellipse cx="609.9" cy="517.4" rx="7.0" ry="6.3" fill="#7CC194"/><ellipse cx="607.8" cy="514.6" rx="3.1" ry="2.5" fill="#A6DCB6" opacity="0.85"/><ellipse cx="600.0" cy="116.6" rx="13.2" ry="6.0" fill="#7A5528" opacity="0.11" filter="url(#soft)"/><polygon points="600.0,112.1 587.5,104.6 587.5,116.6 600.0,124.1" fill="#C9794B"/><polygon points="612.5,104.6 600.0,112.1 600.0,124.1 612.5,116.6" fill="#D98A5C"/><polygon points="600.0,97.1 612.5,104.6 600.0,112.1 587.5,104.6" fill="#EFA173"/><ellipse cx="594.6" cy="97.4" rx="7.2" ry="6.5" fill="#7CC194"/><ellipse cx="592.8" cy="95.0" rx="3.2" ry="2.6" fill="#A6DCB6" opacity="0.85"/><ellipse cx="604.8" cy="96.2" rx="7.8" ry="7.0" fill="#7CC194"/><ellipse cx="603.0" cy="93.8" rx="3.5" ry="2.8" fill="#A6DCB6" opacity="0.85"/><ellipse cx="600.0" cy="90.2" rx="6.6" ry="5.9" fill="#7CC194"/><ellipse cx="598.2" cy="87.8" rx="3.0" ry="2.4" fill="#A6DCB6" opacity="0.85"/><ellipse cx="598.2" cy="102.2" rx="6.0" ry="5.4" fill="#7CC194"/><ellipse cx="596.4" cy="99.8" rx="2.7" ry="2.2" fill="#A6DCB6" opacity="0.85"/><ellipse cx="964.0" cy="335.0" rx="13.2" ry="6.0" fill="#7A5528" opacity="0.11" filter="url(#soft)"/><polygon points="964.0,330.5 951.5,323.0 951.5,335.0 964.0,342.5" fill="#C9794B"/><polygon points="976.5,323.0 964.0,330.5 964.0,342.5 976.5,335.0" fill="#D98A5C"/><polygon points="964.0,315.5 976.5,323.0 964.0,330.5 951.5,323.0" fill="#EFA173"/><ellipse cx="958.6" cy="315.8" rx="7.2" ry="6.5" fill="#7CC194"/><ellipse cx="956.8" cy="313.4" rx="3.2" ry="2.6" fill="#A6DCB6" opacity="0.85"/><ellipse cx="968.8" cy="314.6" rx="7.8" ry="7.0" fill="#7CC194"/><ellipse cx="967.0" cy="312.2" rx="3.5" ry="2.8" fill="#A6DCB6" opacity="0.85"/><ellipse cx="964.0" cy="308.6" rx="6.6" ry="5.9" fill="#7CC194"/><ellipse cx="962.2" cy="306.2" rx="3.0" ry="2.4" fill="#A6DCB6" opacity="0.85"/><ellipse cx="962.2" cy="320.6" rx="6.0" ry="5.4" fill="#7CC194"/><ellipse cx="960.4" cy="318.2" rx="2.7" ry="2.2" fill="#A6DCB6" opacity="0.85"/><g class="scene-badge"><rect x="412.0" y="100.2" width="116" height="32" rx="16.0" fill="#FFFFFF" stroke="#F2793D" stroke-width="1.8" filter="url(#cardShadow)"/><defs><clipPath id="bc8084"><circle cx="430.0" cy="116.2" r="11"/></clipPath></defs><image href="assets/char-carrot-sm.webp" x="419.0" y="105.2" width="22" height="22" preserveAspectRatio="xMidYMid slice" clip-path="url(#bc8084)"/><text x="446.0" y="120.8" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#3A2B1C">당근맨</text></g><g class="scene-badge"><rect x="644.0" y="100.2" width="132" height="32" rx="16.0" fill="#FFFFFF" stroke="#8E6BD6" stroke-width="1.8" filter="url(#cardShadow)"/><defs><clipPath id="bc33740"><circle cx="662.0" cy="116.2" r="11"/></clipPath></defs><image href="assets/char-purple-sm.webp" x="651.0" y="105.2" width="22" height="22" preserveAspectRatio="xMidYMid slice" clip-path="url(#bc33740)"/><text x="678.0" y="120.8" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#3A2B1C">머니체크맨</text></g><g class="scene-badge"><rect x="477.0" y="244.2" width="158" height="32" rx="16.0" fill="#FFFFFF" stroke="#3F7BD6" stroke-width="1.8" filter="url(#cardShadow)"/><defs><clipPath id="bc99378"><circle cx="495.0" cy="260.2" r="11"/></clipPath></defs><image href="assets/char-blue-sm.webp" x="484.0" y="249.2" width="22" height="22" preserveAspectRatio="xMidYMid slice" clip-path="url(#bc99378)"/><text x="511.0" y="264.8" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#3A2B1C">포테이토맨총괄</text></g><g class="scene-badge"><rect x="237.0" y="173.8" width="170" height="32" rx="16.0" fill="#FFFFFF" stroke="#B4551F" stroke-width="1.8" filter="url(#cardShadow)"/><defs><clipPath id="bc86286"><circle cx="255.0" cy="189.8" r="11"/></clipPath></defs><image href="assets/char-splinter-sm.webp" x="244.0" y="178.8" width="22" height="22" preserveAspectRatio="xMidYMid slice" clip-path="url(#bc86286)"/><text x="271.0" y="194.4" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#3A2B1C">신-스프린터사부</text></g><g class="scene-badge"><rect x="743.0" y="193.0" width="186" height="32" rx="16.0" fill="#FFFFFF" stroke="#D5442C" stroke-width="1.8" filter="url(#cardShadow)"/><defs><clipPath id="bc32148"><circle cx="761.0" cy="209.0" r="11"/></clipPath></defs><image href="assets/char-red-sm.webp" x="750.0" y="198.0" width="22" height="22" preserveAspectRatio="xMidYMid slice" clip-path="url(#bc32148)"/><text x="777.0" y="213.6" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#3A2B1C">라파엘로커팅맨</text></g></svg><!--SCENE_END-->
+    </defs><rect x="-200" y="-200" width="1600" height="1040" fill="none"/><ellipse cx="600" cy="350" rx="540" ry="280" fill="url(#glow)"/><ellipse cx="600" cy="596" rx="310" ry="32" fill="#C79A66" opacity="0.18" filter="url(#bigShadow)"/><polygon points="200.0,335.0 600.0,575.0 600.0,599.0 200.0,359.0" fill="#D4BA93"/><polygon points="600.0,575.0 1000.0,335.0 1000.0,359.0 600.0,599.0" fill="#E0C8A6"/><polygon points="600.0,95.0 640.0,119.0 600.0,143.0 560.0,119.0" fill="#FBEFDC"/><polygon points="560.0,119.0 600.0,143.0 560.0,167.0 520.0,143.0" fill="#F5E3C8"/><polygon points="520.0,143.0 560.0,167.0 520.0,191.0 480.0,167.0" fill="#FBEFDC"/><polygon points="480.0,167.0 520.0,191.0 480.0,215.0 440.0,191.0" fill="#F5E3C8"/><polygon points="440.0,191.0 480.0,215.0 440.0,239.0 400.0,215.0" fill="#FBEFDC"/><polygon points="400.0,215.0 440.0,239.0 400.0,263.0 360.0,239.0" fill="#F5E3C8"/><polygon points="360.0,239.0 400.0,263.0 360.0,287.0 320.0,263.0" fill="#FBEFDC"/><polygon points="320.0,263.0 360.0,287.0 320.0,311.0 280.0,287.0" fill="#F5E3C8"/><polygon points="280.0,287.0 320.0,311.0 280.0,335.0 240.0,311.0" fill="#FBEFDC"/><polygon points="240.0,311.0 280.0,335.0 240.0,359.0 200.0,335.0" fill="#F5E3C8"/><polygon points="640.0,119.0 680.0,143.0 640.0,167.0 600.0,143.0" fill="#F5E3C8"/><polygon points="600.0,143.0 640.0,167.0 600.0,191.0 560.0,167.0" fill="#FBEFDC"/><polygon points="560.0,167.0 600.0,191.0 560.0,215.0 520.0,191.0" fill="#F5E3C8"/><polygon points="520.0,191.0 560.0,215.0 520.0,239.0 480.0,215.0" fill="#FBEFDC"/><polygon points="480.0,215.0 520.0,239.0 480.0,263.0 440.0,239.0" fill="#F5E3C8"/><polygon points="440.0,239.0 480.0,263.0 440.0,287.0 400.0,263.0" fill="#FBEFDC"/><polygon points="400.0,263.0 440.0,287.0 400.0,311.0 360.0,287.0" fill="#F5E3C8"/><polygon points="360.0,287.0 400.0,311.0 360.0,335.0 320.0,311.0" fill="#FBEFDC"/><polygon points="320.0,311.0 360.0,335.0 320.0,359.0 280.0,335.0" fill="#F5E3C8"/><polygon points="280.0,335.0 320.0,359.0 280.0,383.0 240.0,359.0" fill="#FBEFDC"/><polygon points="680.0,143.0 720.0,167.0 680.0,191.0 640.0,167.0" fill="#FBEFDC"/><polygon points="640.0,167.0 680.0,191.0 640.0,215.0 600.0,191.0" fill="#F5E3C8"/><polygon points="600.0,191.0 640.0,215.0 600.0,239.0 560.0,215.0" fill="#FBEFDC"/><polygon points="560.0,215.0 600.0,239.0 560.0,263.0 520.0,239.0" fill="#F5E3C8"/><polygon points="520.0,239.0 560.0,263.0 520.0,287.0 480.0,263.0" fill="#FBEFDC"/><polygon points="480.0,263.0 520.0,287.0 480.0,311.0 440.0,287.0" fill="#F5E3C8"/><polygon points="440.0,287.0 480.0,311.0 440.0,335.0 400.0,311.0" fill="#FBEFDC"/><polygon points="400.0,311.0 440.0,335.0 400.0,359.0 360.0,335.0" fill="#F5E3C8"/><polygon points="360.0,335.0 400.0,359.0 360.0,383.0 320.0,359.0" fill="#FBEFDC"/><polygon points="320.0,359.0 360.0,383.0 320.0,407.0 280.0,383.0" fill="#F5E3C8"/><polygon points="720.0,167.0 760.0,191.0 720.0,215.0 680.0,191.0" fill="#F5E3C8"/><polygon points="680.0,191.0 720.0,215.0 680.0,239.0 640.0,215.0" fill="#FBEFDC"/><polygon points="640.0,215.0 680.0,239.0 640.0,263.0 600.0,239.0" fill="#F5E3C8"/><polygon points="600.0,239.0 640.0,263.0 600.0,287.0 560.0,263.0" fill="#FBEFDC"/><polygon points="560.0,263.0 600.0,287.0 560.0,311.0 520.0,287.0" fill="#F5E3C8"/><polygon points="520.0,287.0 560.0,311.0 520.0,335.0 480.0,311.0" fill="#FBEFDC"/><polygon points="480.0,311.0 520.0,335.0 480.0,359.0 440.0,335.0" fill="#F5E3C8"/><polygon points="440.0,335.0 480.0,359.0 440.0,383.0 400.0,359.0" fill="#FBEFDC"/><polygon points="400.0,359.0 440.0,383.0 400.0,407.0 360.0,383.0" fill="#F5E3C8"/><polygon points="360.0,383.0 400.0,407.0 360.0,431.0 320.0,407.0" fill="#FBEFDC"/><polygon points="760.0,191.0 800.0,215.0 760.0,239.0 720.0,215.0" fill="#FBEFDC"/><polygon points="720.0,215.0 760.0,239.0 720.0,263.0 680.0,239.0" fill="#F5E3C8"/><polygon points="680.0,239.0 720.0,263.0 680.0,287.0 640.0,263.0" fill="#FBEFDC"/><polygon points="640.0,263.0 680.0,287.0 640.0,311.0 600.0,287.0" fill="#F5E3C8"/><polygon points="600.0,287.0 640.0,311.0 600.0,335.0 560.0,311.0" fill="#FBEFDC"/><polygon points="560.0,311.0 600.0,335.0 560.0,359.0 520.0,335.0" fill="#F5E3C8"/><polygon points="520.0,335.0 560.0,359.0 520.0,383.0 480.0,359.0" fill="#FBEFDC"/><polygon points="480.0,359.0 520.0,383.0 480.0,407.0 440.0,383.0" fill="#F5E3C8"/><polygon points="440.0,383.0 480.0,407.0 440.0,431.0 400.0,407.0" fill="#FBEFDC"/><polygon points="400.0,407.0 440.0,431.0 400.0,455.0 360.0,431.0" fill="#F5E3C8"/><polygon points="800.0,215.0 840.0,239.0 800.0,263.0 760.0,239.0" fill="#F5E3C8"/><polygon points="760.0,239.0 800.0,263.0 760.0,287.0 720.0,263.0" fill="#FBEFDC"/><polygon points="720.0,263.0 760.0,287.0 720.0,311.0 680.0,287.0" fill="#F5E3C8"/><polygon points="680.0,287.0 720.0,311.0 680.0,335.0 640.0,311.0" fill="#FBEFDC"/><polygon points="640.0,311.0 680.0,335.0 640.0,359.0 600.0,335.0" fill="#F5E3C8"/><polygon points="600.0,335.0 640.0,359.0 600.0,383.0 560.0,359.0" fill="#FBEFDC"/><polygon points="560.0,359.0 600.0,383.0 560.0,407.0 520.0,383.0" fill="#F5E3C8"/><polygon points="520.0,383.0 560.0,407.0 520.0,431.0 480.0,407.0" fill="#FBEFDC"/><polygon points="480.0,407.0 520.0,431.0 480.0,455.0 440.0,431.0" fill="#F5E3C8"/><polygon points="440.0,431.0 480.0,455.0 440.0,479.0 400.0,455.0" fill="#FBEFDC"/><polygon points="840.0,239.0 880.0,263.0 840.0,287.0 800.0,263.0" fill="#FBEFDC"/><polygon points="800.0,263.0 840.0,287.0 800.0,311.0 760.0,287.0" fill="#F5E3C8"/><polygon points="760.0,287.0 800.0,311.0 760.0,335.0 720.0,311.0" fill="#FBEFDC"/><polygon points="720.0,311.0 760.0,335.0 720.0,359.0 680.0,335.0" fill="#F5E3C8"/><polygon points="680.0,335.0 720.0,359.0 680.0,383.0 640.0,359.0" fill="#FBEFDC"/><polygon points="640.0,359.0 680.0,383.0 640.0,407.0 600.0,383.0" fill="#F5E3C8"/><polygon points="600.0,383.0 640.0,407.0 600.0,431.0 560.0,407.0" fill="#FBEFDC"/><polygon points="560.0,407.0 600.0,431.0 560.0,455.0 520.0,431.0" fill="#F5E3C8"/><polygon points="520.0,431.0 560.0,455.0 520.0,479.0 480.0,455.0" fill="#FBEFDC"/><polygon points="480.0,455.0 520.0,479.0 480.0,503.0 440.0,479.0" fill="#F5E3C8"/><polygon points="880.0,263.0 920.0,287.0 880.0,311.0 840.0,287.0" fill="#F5E3C8"/><polygon points="840.0,287.0 880.0,311.0 840.0,335.0 800.0,311.0" fill="#FBEFDC"/><polygon points="800.0,311.0 840.0,335.0 800.0,359.0 760.0,335.0" fill="#F5E3C8"/><polygon points="760.0,335.0 800.0,359.0 760.0,383.0 720.0,359.0" fill="#FBEFDC"/><polygon points="720.0,359.0 760.0,383.0 720.0,407.0 680.0,383.0" fill="#F5E3C8"/><polygon points="680.0,383.0 720.0,407.0 680.0,431.0 640.0,407.0" fill="#FBEFDC"/><polygon points="640.0,407.0 680.0,431.0 640.0,455.0 600.0,431.0" fill="#F5E3C8"/><polygon points="600.0,431.0 640.0,455.0 600.0,479.0 560.0,455.0" fill="#FBEFDC"/><polygon points="560.0,455.0 600.0,479.0 560.0,503.0 520.0,479.0" fill="#F5E3C8"/><polygon points="520.0,479.0 560.0,503.0 520.0,527.0 480.0,503.0" fill="#FBEFDC"/><polygon points="920.0,287.0 960.0,311.0 920.0,335.0 880.0,311.0" fill="#FBEFDC"/><polygon points="880.0,311.0 920.0,335.0 880.0,359.0 840.0,335.0" fill="#F5E3C8"/><polygon points="840.0,335.0 880.0,359.0 840.0,383.0 800.0,359.0" fill="#FBEFDC"/><polygon points="800.0,359.0 840.0,383.0 800.0,407.0 760.0,383.0" fill="#F5E3C8"/><polygon points="760.0,383.0 800.0,407.0 760.0,431.0 720.0,407.0" fill="#FBEFDC"/><polygon points="720.0,407.0 760.0,431.0 720.0,455.0 680.0,431.0" fill="#F5E3C8"/><polygon points="680.0,431.0 720.0,455.0 680.0,479.0 640.0,455.0" fill="#FBEFDC"/><polygon points="640.0,455.0 680.0,479.0 640.0,503.0 600.0,479.0" fill="#F5E3C8"/><polygon points="600.0,479.0 640.0,503.0 600.0,527.0 560.0,503.0" fill="#FBEFDC"/><polygon points="560.0,503.0 600.0,527.0 560.0,551.0 520.0,527.0" fill="#F5E3C8"/><polygon points="960.0,311.0 1000.0,335.0 960.0,359.0 920.0,335.0" fill="#F5E3C8"/><polygon points="920.0,335.0 960.0,359.0 920.0,383.0 880.0,359.0" fill="#FBEFDC"/><polygon points="880.0,359.0 920.0,383.0 880.0,407.0 840.0,383.0" fill="#F5E3C8"/><polygon points="840.0,383.0 880.0,407.0 840.0,431.0 800.0,407.0" fill="#FBEFDC"/><polygon points="800.0,407.0 840.0,431.0 800.0,455.0 760.0,431.0" fill="#F5E3C8"/><polygon points="760.0,431.0 800.0,455.0 760.0,479.0 720.0,455.0" fill="#FBEFDC"/><polygon points="720.0,455.0 760.0,479.0 720.0,503.0 680.0,479.0" fill="#F5E3C8"/><polygon points="680.0,479.0 720.0,503.0 680.0,527.0 640.0,503.0" fill="#FBEFDC"/><polygon points="640.0,503.0 680.0,527.0 640.0,551.0 600.0,527.0" fill="#F5E3C8"/><polygon points="600.0,527.0 640.0,551.0 600.0,575.0 560.0,551.0" fill="#FBEFDC"/><polygon points="600.0,95.0 1000.0,335.0 600.0,575.0 200.0,335.0" fill="none" stroke="#E8D2B2" stroke-width="2"/><ellipse cx="552.0" cy="215.0" rx="20.0" ry="9.0" fill="#7A5528" opacity="0.09" filter="url(#soft)"/><polygon points="552.0,203.6 537.6,195.0 537.6,215.0 552.0,223.6" fill="#9FB0C7"/><polygon points="566.4,195.0 552.0,203.6 552.0,223.6 566.4,215.0" fill="#B7C6D9"/><polygon points="552.0,186.4 566.4,195.0 552.0,203.6 537.6,195.0" fill="#CFDBEA"/><polygon points="565.6,169.5 551.2,160.8 551.2,186.8 565.6,195.5" fill="#6F86A6"/><polygon points="569.6,167.1 565.6,169.5 565.6,195.5 569.6,193.1" fill="#8299B8"/><polygon points="555.2,158.4 569.6,167.1 565.6,169.5 551.2,160.8" fill="#F0B58C"/><g><polygon points="488.0,157.9 484.0,155.5 484.0,203.5 488.0,205.9" fill="#A8804F"/><polygon points="492.0,155.5 488.0,157.9 488.0,205.9 492.0,203.5" fill="#BE9463"/><polygon points="488.0,153.1 492.0,155.5 488.0,157.9 484.0,155.5" fill="#D9B888"/><polygon points="583.2,215.0 579.2,212.6 579.2,260.6 583.2,263.0" fill="#A8804F"/><polygon points="587.2,212.6 583.2,215.0 583.2,263.0 587.2,260.6" fill="#BE9463"/><polygon points="583.2,210.2 587.2,212.6 583.2,215.0 579.2,212.6" fill="#D9B888"/><polygon points="454.8,177.8 450.8,175.4 450.8,223.4 454.8,225.8" fill="#A8804F"/><polygon points="458.8,175.4 454.8,177.8 454.8,225.8 458.8,223.4" fill="#BE9463"/><polygon points="454.8,173.0 458.8,175.4 454.8,177.8 450.8,175.4" fill="#D9B888"/><polygon points="550.0,234.9 546.0,232.5 546.0,280.5 550.0,282.9" fill="#A8804F"/><polygon points="554.0,232.5 550.0,234.9 550.0,282.9 554.0,280.5" fill="#BE9463"/><polygon points="550.0,230.1 554.0,232.5 550.0,234.9 546.0,232.5" fill="#D9B888"/><polygon points="550.0,230.8 446.0,168.4 446.0,175.4 550.0,237.8" fill="#C79F6C"/><polygon points="592.0,205.6 550.0,230.8 550.0,237.8 592.0,212.6" fill="#DDBA8A"/><polygon points="488.0,143.2 592.0,205.6 550.0,230.8 446.0,168.4" fill="#F3D9B2"/></g><g transform="translate(495.2,155.7) scale(1.0)"><polygon points="-24,0 24,0 30,9 -18,9" fill="#D5DEEA" stroke="#B7C4D4"/><g transform="translate(-20,-2)"><rect x="0" y="-30" width="44" height="30" rx="4" fill="#EDF1F7" stroke="#BFCBDA"/><rect x="3" y="-27" width="38" height="24" rx="2" fill="#3E5A7C"/><rect x="6" y="-23" width="24" height="3.4" rx="1.7" fill="#8FE3BE" opacity="0.9"/><rect x="6" y="-17" width="30" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.35"/><rect x="6" y="-12" width="18" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.25"/></g></g><g transform="translate(542.8,187.1) rotate(-5) scale(0.85)"><polygon points="0,0 30,-6 38,4 8,10" fill="#FFFFFF" stroke="#E4D5BF"/><path d="M6,1 l21,-4 M7,5 l19,-4" stroke="#D2C0A6" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(546.2,188.8) rotate(4) scale(0.85)"><polygon points="0,0 30,-6 38,4 8,10" fill="#FFFFFF" stroke="#E4D5BF"/><path d="M6,1 l21,-4 M7,5 l19,-4" stroke="#D2C0A6" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(575.2,198.9) scale(0.78)"><rect x="-6" y="-13" width="12" height="13" rx="2.5" fill="#FFFFFF" stroke="#DCC9AE"/><path d="M6 -10 q 6 0 6 4.6 q 0 4.6 -6 4.6" fill="none" stroke="#DCC9AE" stroke-width="1.8"/><ellipse cx="0" cy="-13" rx="6" ry="2.4" fill="#F1E4D2"/></g><ellipse cx="362.0" cy="257.0" rx="17.0" ry="7.6499999999999995" fill="#7A5528" opacity="0.11" filter="url(#soft)"/><polygon points="362.0,255.6 341.6,243.4 341.6,257.0 362.0,269.2" fill="#C58A57"/><polygon points="382.4,243.4 362.0,255.6 362.0,269.2 382.4,257.0" fill="#D89C68"/><polygon points="362.0,231.2 382.4,243.4 362.0,255.6 341.6,243.4" fill="#E9B584"/><g transform="translate(353.5,243.4) rotate(-14)"><path d="M0 0 L-4.5 -17 L4.5 -17 Z" fill="#FF8A46"/><path d="M0 -17 q -5 -8 -1 -12 q 4 5 1 12" fill="#66BB6A"/></g><g transform="translate(362.0,243.4) rotate(0)"><path d="M0 0 L-4.5 -17 L4.5 -17 Z" fill="#FF8A46"/><path d="M0 -17 q -5 -8 -1 -12 q 4 5 1 12" fill="#66BB6A"/></g><g transform="translate(370.5,243.4) rotate(12)"><path d="M0 0 L-4.5 -17 L4.5 -17 Z" fill="#FF8A46"/><path d="M0 -17 q -5 -8 -1 -12 q 4 5 1 12" fill="#66BB6A"/></g><ellipse cx="470.0" cy="264.2" rx="39.0" ry="15.6" fill="#7A5528" opacity="0.15" filter="url(#soft)"/><image href="assets/char-carrot-lg.webp" x="421.3" y="140.2" width="97.4" height="124.0" preserveAspectRatio="xMidYMax meet"/><ellipse cx="746.0" cy="218.6" rx="20.0" ry="9.0" fill="#7A5528" opacity="0.09" filter="url(#soft)"/><polygon points="746.0,207.2 731.6,198.6 731.6,218.6 746.0,227.2" fill="#9FB0C7"/><polygon points="760.4,198.6 746.0,207.2 746.0,227.2 760.4,218.6" fill="#B7C6D9"/><polygon points="746.0,190.0 760.4,198.6 746.0,207.2 731.6,198.6" fill="#CFDBEA"/><polygon points="759.6,173.1 745.2,164.4 745.2,190.4 759.6,199.1" fill="#6F86A6"/><polygon points="763.6,170.7 759.6,173.1 759.6,199.1 763.6,196.7" fill="#8299B8"/><polygon points="749.2,162.0 763.6,170.7 759.6,173.1 745.2,164.4" fill="#C3B4E8"/><g><polygon points="714.0,149.5 710.0,147.1 710.0,195.1 714.0,197.5" fill="#A8804F"/><polygon points="718.0,147.1 714.0,149.5 714.0,197.5 718.0,195.1" fill="#BE9463"/><polygon points="714.0,144.7 718.0,147.1 714.0,149.5 710.0,147.1" fill="#D9B888"/><polygon points="809.2,206.6 805.2,204.2 805.2,252.2 809.2,254.6" fill="#A8804F"/><polygon points="813.2,204.2 809.2,206.6 809.2,254.6 813.2,252.2" fill="#BE9463"/><polygon points="809.2,201.8 813.2,204.2 809.2,206.6 805.2,204.2" fill="#D9B888"/><polygon points="680.8,169.4 676.8,167.0 676.8,215.0 680.8,217.4" fill="#A8804F"/><polygon points="684.8,167.0 680.8,169.4 680.8,217.4 684.8,215.0" fill="#BE9463"/><polygon points="680.8,164.6 684.8,167.0 680.8,169.4 676.8,167.0" fill="#D9B888"/><polygon points="776.0,226.5 772.0,224.1 772.0,272.1 776.0,274.5" fill="#A8804F"/><polygon points="780.0,224.1 776.0,226.5 776.0,274.5 780.0,272.1" fill="#BE9463"/><polygon points="776.0,221.7 780.0,224.1 776.0,226.5 772.0,224.1" fill="#D9B888"/><polygon points="776.0,222.4 672.0,160.0 672.0,167.0 776.0,229.4" fill="#C79F6C"/><polygon points="818.0,197.2 776.0,222.4 776.0,229.4 818.0,204.2" fill="#DDBA8A"/><polygon points="714.0,134.8 818.0,197.2 776.0,222.4 672.0,160.0" fill="#F3D9B2"/></g><g transform="translate(721.2,147.3) scale(1.0)"><polygon points="-24,0 24,0 30,9 -18,9" fill="#D5DEEA" stroke="#B7C4D4"/><g transform="translate(-20,-2)"><rect x="0" y="-30" width="44" height="30" rx="4" fill="#EDF1F7" stroke="#BFCBDA"/><rect x="3" y="-27" width="38" height="24" rx="2" fill="#33503F"/><rect x="6" y="-23" width="24" height="3.4" rx="1.7" fill="#8BE0B0" opacity="0.9"/><rect x="6" y="-17" width="30" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.35"/><rect x="6" y="-12" width="18" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.25"/></g></g><ellipse cx="768.8" cy="233.7" rx="10.799999999999999" ry="5.04" fill="#7A5528" opacity="0.09" filter="url(#soft)"/><ellipse cx="768.8" cy="233.7" rx="6.5" ry="3.2" fill="#E9B23C"/><ellipse cx="768.8" cy="232.3" rx="6.5" ry="3.2" fill="#FFDA7A"/><ellipse cx="768.8" cy="229.4" rx="6.5" ry="3.2" fill="#E9B23C"/><ellipse cx="768.8" cy="228.0" rx="6.5" ry="3.2" fill="#FFDA7A"/><ellipse cx="768.8" cy="225.1" rx="6.5" ry="3.2" fill="#E9B23C"/><ellipse cx="768.8" cy="223.6" rx="6.5" ry="3.2" fill="#FFDA7A"/><g transform="translate(801.2,190.5) scale(0.78)"><rect x="-6" y="-13" width="12" height="13" rx="2.5" fill="#FFFFFF" stroke="#DCC9AE"/><path d="M6 -10 q 6 0 6 4.6 q 0 4.6 -6 4.6" fill="none" stroke="#DCC9AE" stroke-width="1.8"/><ellipse cx="0" cy="-13" rx="6" ry="2.4" fill="#F1E4D2"/></g><ellipse cx="778.0" cy="271.4" rx="19.200000000000003" ry="8.8" fill="#7A5528" opacity="0.12" filter="url(#soft)"/><polygon points="778.0,250.9 756.2,237.8 756.2,271.4 778.0,284.5" fill="#7E8A99"/><polygon points="799.8,237.8 778.0,250.9 778.0,284.5 799.8,271.4" fill="#9BA8B7"/><polygon points="778.0,224.7 799.8,237.8 778.0,250.9 756.2,237.8" fill="#C3CCD8"/><circle cx="778.0" cy="265.3" r="6.4" fill="#EBF0F6" stroke="#6F7B89" stroke-width="2"/><line x1="782.5" y1="265.3" x2="783.9" y2="265.3" stroke="#6F7B89" stroke-width="1.3"/><line x1="781.2" y1="268.4" x2="782.2" y2="269.4" stroke="#6F7B89" stroke-width="1.3"/><line x1="778.0" y1="269.7" x2="778.0" y2="271.2" stroke="#6F7B89" stroke-width="1.3"/><line x1="774.8" y1="268.4" x2="773.8" y2="269.4" stroke="#6F7B89" stroke-width="1.3"/><line x1="773.5" y1="265.3" x2="772.1" y2="265.3" stroke="#6F7B89" stroke-width="1.3"/><line x1="774.8" y1="262.1" x2="773.8" y2="261.1" stroke="#6F7B89" stroke-width="1.3"/><line x1="778.0" y1="260.8" x2="778.0" y2="259.3" stroke="#6F7B89" stroke-width="1.3"/><line x1="781.2" y1="262.1" x2="782.2" y2="261.1" stroke="#6F7B89" stroke-width="1.3"/><circle cx="778.0" cy="265.3" r="1.8" fill="#6F7B89"/><ellipse cx="710.0" cy="264.2" rx="45.7" ry="18.3" fill="#7A5528" opacity="0.15" filter="url(#soft)"/><image href="assets/char-purple-lg.webp" x="652.9" y="140.2" width="114.3" height="124.0" preserveAspectRatio="xMidYMax meet"/><ellipse cx="744.0" cy="291.8" rx="9.3" ry="4.34" fill="#7A5528" opacity="0.09" filter="url(#soft)"/><ellipse cx="744.0" cy="291.8" rx="5.6" ry="2.8" fill="#E9B23C"/><ellipse cx="744.0" cy="290.6" rx="5.6" ry="2.8" fill="#FFDA7A"/><ellipse cx="744.0" cy="288.1" rx="5.6" ry="2.8" fill="#E9B23C"/><ellipse cx="744.0" cy="286.8" rx="5.6" ry="2.8" fill="#FFDA7A"/><polygon points="560.0,315.8 720.0,411.8 608.0,479.0 448.0,383.0" fill="#F6D9BE" opacity="0.55"/><polygon points="560.0,315.8 720.0,411.8 608.0,479.0 448.0,383.0" fill="none" stroke="#EFC09B" stroke-width="2" stroke-dasharray="7 6"/><ellipse cx="640.0" cy="361.4" rx="21.0" ry="9.450000000000001" fill="#7A5528" opacity="0.09" filter="url(#soft)"/><polygon points="640.0,349.5 624.9,340.4 624.9,361.4 640.0,370.5" fill="#9FB0C7"/><polygon points="655.1,340.4 640.0,349.5 640.0,370.5 655.1,361.4" fill="#B7C6D9"/><polygon points="640.0,331.3 655.1,340.4 640.0,349.5 624.9,340.4" fill="#CFDBEA"/><polygon points="654.3,313.6 639.2,304.5 639.2,331.8 654.3,340.9" fill="#6F86A6"/><polygon points="658.5,311.1 654.3,313.6 654.3,340.9 658.5,338.4" fill="#8299B8"/><polygon points="643.4,302.0 658.5,311.1 654.3,313.6 639.2,304.5" fill="#C9A46E"/><g><polygon points="560.0,290.7 556.0,288.3 556.0,340.3 560.0,342.7" fill="#A8804F"/><polygon points="564.0,288.3 560.0,290.7 560.0,342.7 564.0,340.3" fill="#BE9463"/><polygon points="560.0,285.9 564.0,288.3 560.0,290.7 556.0,288.3" fill="#D9B888"/><polygon points="671.2,357.4 667.2,355.0 667.2,407.0 671.2,409.4" fill="#A8804F"/><polygon points="675.2,355.0 671.2,357.4 671.2,409.4 675.2,407.0" fill="#BE9463"/><polygon points="671.2,352.6 675.2,355.0 671.2,357.4 667.2,355.0" fill="#D9B888"/><polygon points="522.8,313.0 518.8,310.6 518.8,362.6 522.8,365.0" fill="#A8804F"/><polygon points="526.8,310.6 522.8,313.0 522.8,365.0 526.8,362.6" fill="#BE9463"/><polygon points="522.8,308.2 526.8,310.6 522.8,313.0 518.8,310.6" fill="#D9B888"/><polygon points="634.0,379.7 630.0,377.3 630.0,429.3 634.0,431.7" fill="#A8804F"/><polygon points="638.0,377.3 634.0,379.7 634.0,431.7 638.0,429.3" fill="#BE9463"/><polygon points="634.0,374.9 638.0,377.3 634.0,379.7 630.0,377.3" fill="#D9B888"/><polygon points="634.0,375.6 514.0,303.6 514.0,310.6 634.0,382.6" fill="#C79F6C"/><polygon points="680.0,348.0 634.0,375.6 634.0,382.6 680.0,355.0" fill="#DDBA8A"/><polygon points="560.0,276.0 680.0,348.0 634.0,375.6 514.0,303.6" fill="#F3D9B2"/></g><g transform="translate(568.8,289.9) scale(1.05)"><polygon points="-24,0 24,0 30,9 -18,9" fill="#D5DEEA" stroke="#B7C4D4"/><g transform="translate(-20,-2)"><rect x="0" y="-30" width="44" height="30" rx="4" fill="#EDF1F7" stroke="#BFCBDA"/><rect x="3" y="-27" width="38" height="24" rx="2" fill="#3A3F63"/><rect x="6" y="-23" width="24" height="3.4" rx="1.7" fill="#8FE3BE" opacity="0.9"/><rect x="6" y="-17" width="30" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.35"/><rect x="6" y="-12" width="18" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.25"/></g></g><g transform="translate(618.0,325.2) rotate(-5) scale(0.9)"><polygon points="0,0 30,-6 38,4 8,10" fill="#FFFFFF" stroke="#E4D5BF"/><path d="M6,1 l21,-4 M7,5 l19,-4" stroke="#D2C0A6" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(621.6,327.0) rotate(4) scale(0.9)"><polygon points="0,0 30,-6 38,4 8,10" fill="#FFFFFF" stroke="#E4D5BF"/><path d="M6,1 l21,-4 M7,5 l19,-4" stroke="#D2C0A6" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(663.2,343.7) scale(0.85)"><rect x="-6" y="-13" width="12" height="13" rx="2.5" fill="#FFFFFF" stroke="#DCC9AE"/><path d="M6 -10 q 6 0 6 4.6 q 0 4.6 -6 4.6" fill="none" stroke="#DCC9AE" stroke-width="1.8"/><ellipse cx="0" cy="-13" rx="6" ry="2.4" fill="#F1E4D2"/></g><ellipse cx="482.0" cy="338.6" rx="16.2" ry="7.2" fill="#7A5528" opacity="0.1" filter="url(#soft)"/><polygon points="482.0,327.3 461.8,315.2 461.8,338.6 482.0,350.7" fill="#B98D5B"/><polygon points="502.2,315.2 482.0,327.3 482.0,350.7 502.2,338.6" fill="#CEA36E"/><polygon points="482.0,303.1 502.2,315.2 482.0,327.3 461.8,315.2" fill="#E7C699"/><polygon points="482.0,305.0 469.0,297.2 469.0,315.2 482.0,323.0" fill="#C99B67"/><polygon points="495.0,297.2 482.0,305.0 482.0,323.0 495.0,315.2" fill="#DBB280"/><polygon points="482.0,289.4 495.0,297.2 482.0,305.0 469.0,297.2" fill="#F0D9B4"/><ellipse cx="556.0" cy="414.2" rx="43.8" ry="17.5" fill="#7A5528" opacity="0.15" filter="url(#soft)"/><image href="assets/char-blue-lg.webp" x="501.2" y="284.2" width="109.6" height="130.0" preserveAspectRatio="xMidYMax meet"/><polygon points="336.0,275.0 444.0,339.8 384.0,375.8 276.0,311.0" fill="#FBEFE0" opacity="0.5"/><polygon points="336.0,275.0 444.0,339.8 384.0,375.8 276.0,311.0" fill="none" stroke="#EFCDA6" stroke-width="2" stroke-dasharray="7 6"/><ellipse cx="394.0" cy="305.0" rx="20.0" ry="9.0" fill="#7A5528" opacity="0.09" filter="url(#soft)"/><polygon points="394.0,293.6 379.6,285.0 379.6,305.0 394.0,313.6" fill="#9FB0C7"/><polygon points="408.4,285.0 394.0,293.6 394.0,313.6 408.4,305.0" fill="#B7C6D9"/><polygon points="394.0,276.4 408.4,285.0 394.0,293.6 379.6,285.0" fill="#CFDBEA"/><polygon points="407.6,259.5 393.2,250.8 393.2,276.8 407.6,285.5" fill="#6F86A6"/><polygon points="411.6,257.1 407.6,259.5 407.6,285.5 411.6,283.1" fill="#8299B8"/><polygon points="397.2,248.4 411.6,257.1 407.6,259.5 393.2,250.8" fill="#E2C6A4"/><g><polygon points="332.0,244.3 328.0,241.9 328.0,289.9 332.0,292.3" fill="#A8804F"/><polygon points="336.0,241.9 332.0,244.3 332.0,292.3 336.0,289.9" fill="#BE9463"/><polygon points="332.0,239.5 336.0,241.9 332.0,244.3 328.0,241.9" fill="#D9B888"/><polygon points="419.2,296.6 415.2,294.2 415.2,342.2 419.2,344.6" fill="#A8804F"/><polygon points="423.2,294.2 419.2,296.6 419.2,344.6 423.2,342.2" fill="#BE9463"/><polygon points="419.2,291.8 423.2,294.2 419.2,296.6 415.2,294.2" fill="#D9B888"/><polygon points="298.8,264.2 294.8,261.8 294.8,309.8 298.8,312.2" fill="#A8804F"/><polygon points="302.8,261.8 298.8,264.2 298.8,312.2 302.8,309.8" fill="#BE9463"/><polygon points="298.8,259.4 302.8,261.8 298.8,264.2 294.8,261.8" fill="#D9B888"/><polygon points="386.0,316.5 382.0,314.1 382.0,362.1 386.0,364.5" fill="#A8804F"/><polygon points="390.0,314.1 386.0,316.5 386.0,364.5 390.0,362.1" fill="#BE9463"/><polygon points="386.0,311.7 390.0,314.1 386.0,316.5 382.0,314.1" fill="#D9B888"/><polygon points="386.0,312.4 290.0,254.8 290.0,261.8 386.0,319.4" fill="#C79F6C"/><polygon points="428.0,287.2 386.0,312.4 386.0,319.4 428.0,294.2" fill="#DDBA8A"/><polygon points="332.0,229.6 428.0,287.2 386.0,312.4 290.0,254.8" fill="#F3D9B2"/></g><g transform="translate(339.2,242.1) scale(1.0)"><polygon points="-24,0 24,0 30,9 -18,9" fill="#D5DEEA" stroke="#B7C4D4"/><g transform="translate(-20,-2)"><rect x="0" y="-30" width="44" height="30" rx="4" fill="#EDF1F7" stroke="#BFCBDA"/><rect x="3" y="-27" width="38" height="24" rx="2" fill="#5A3A34"/><rect x="6" y="-23" width="24" height="3.4" rx="1.7" fill="#FFC08A" opacity="0.9"/><rect x="6" y="-17" width="30" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.35"/><rect x="6" y="-12" width="18" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.25"/></g></g><g transform="translate(386.8,273.5) rotate(-5) scale(0.8)"><polygon points="0,0 30,-6 38,4 8,10" fill="#FFFFFF" stroke="#E4D5BF"/><path d="M6,1 l21,-4 M7,5 l19,-4" stroke="#D2C0A6" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(390.0,275.1) rotate(4) scale(0.8)"><polygon points="0,0 30,-6 38,4 8,10" fill="#FFFFFF" stroke="#E4D5BF"/><path d="M6,1 l21,-4 M7,5 l19,-4" stroke="#D2C0A6" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(416.0,284.8) scale(0.74)"><rect x="-6" y="-13" width="12" height="13" rx="2.5" fill="#FFFFFF" stroke="#DCC9AE"/><path d="M6 -10 q 6 0 6 4.6 q 0 4.6 -6 4.6" fill="none" stroke="#DCC9AE" stroke-width="1.8"/><ellipse cx="0" cy="-13" rx="6" ry="2.4" fill="#F1E4D2"/></g><ellipse cx="322.0" cy="345.8" rx="45.1" ry="18.0" fill="#7A5528" opacity="0.15" filter="url(#soft)"/><image href="assets/char-splinter-lg.webp" x="265.7" y="213.8" width="112.7" height="132.0" preserveAspectRatio="xMidYMax meet"/><g transform="translate(368.0,380.6)"><rect x="-31" y="-30" width="62" height="30" rx="6" fill="#FFFFFF" stroke="#EFC9A4" stroke-width="1.6" filter="url(#cardShadow)"/><text x="0" y="-17" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="13" font-weight="800" fill="#B4551F">8/8</text><text x="0" y="-6" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="8" fill="#9C8770">신규 광고</text></g><polygon points="848.0,289.4 952.0,351.8 900.0,383.0 796.0,320.6" fill="#FBE9E4" opacity="0.5"/><polygon points="848.0,289.4 952.0,351.8 900.0,383.0 796.0,320.6" fill="none" stroke="#EFC3B4" stroke-width="2" stroke-dasharray="7 6"/><ellipse cx="908.0" cy="315.8" rx="20.0" ry="9.0" fill="#7A5528" opacity="0.09" filter="url(#soft)"/><polygon points="908.0,304.4 893.6,295.8 893.6,315.8 908.0,324.4" fill="#9FB0C7"/><polygon points="922.4,295.8 908.0,304.4 908.0,324.4 922.4,315.8" fill="#B7C6D9"/><polygon points="908.0,287.2 922.4,295.8 908.0,304.4 893.6,295.8" fill="#CFDBEA"/><polygon points="921.6,270.3 907.2,261.6 907.2,287.6 921.6,296.3" fill="#6F86A6"/><polygon points="925.6,267.9 921.6,270.3 921.6,296.3 925.6,293.9" fill="#8299B8"/><polygon points="911.2,259.2 925.6,267.9 921.6,270.3 907.2,261.6" fill="#F2B6AC"/><g><polygon points="848.0,256.3 844.0,253.9 844.0,301.9 848.0,304.3" fill="#A8804F"/><polygon points="852.0,253.9 848.0,256.3 848.0,304.3 852.0,301.9" fill="#BE9463"/><polygon points="848.0,251.5 852.0,253.9 848.0,256.3 844.0,253.9" fill="#D9B888"/><polygon points="931.2,306.2 927.2,303.8 927.2,351.8 931.2,354.2" fill="#A8804F"/><polygon points="935.2,303.8 931.2,306.2 931.2,354.2 935.2,351.8" fill="#BE9463"/><polygon points="931.2,301.4 935.2,303.8 931.2,306.2 927.2,303.8" fill="#D9B888"/><polygon points="816.8,275.0 812.8,272.6 812.8,320.6 816.8,323.0" fill="#A8804F"/><polygon points="820.8,272.6 816.8,275.0 816.8,323.0 820.8,320.6" fill="#BE9463"/><polygon points="816.8,270.2 820.8,272.6 816.8,275.0 812.8,272.6" fill="#D9B888"/><polygon points="900.0,324.9 896.0,322.5 896.0,370.5 900.0,372.9" fill="#A8804F"/><polygon points="904.0,322.5 900.0,324.9 900.0,372.9 904.0,370.5" fill="#BE9463"/><polygon points="900.0,320.1 904.0,322.5 900.0,324.9 896.0,322.5" fill="#D9B888"/><polygon points="900.0,320.8 808.0,265.6 808.0,272.6 900.0,327.8" fill="#C79F6C"/><polygon points="940.0,296.8 900.0,320.8 900.0,327.8 940.0,303.8" fill="#DDBA8A"/><polygon points="848.0,241.6 940.0,296.8 900.0,320.8 808.0,265.6" fill="#F3D9B2"/></g><g transform="translate(858.0,257.2) scale(1.0)"><rect x="-11" y="-34" width="22" height="34" rx="4" fill="#3B3630"/><rect x="-8.5" y="-31" width="17" height="28" rx="2" fill="#FFFFFF"/><rect x="-6.5" y="-28.6" width="13" height="10" rx="1.5" fill="#F6D9BE"/><rect x="-6.5" y="-16.6" width="13" height="2.2" rx="1.1" fill="#D8C7AC"/><rect x="-6.5" y="-12.6" width="9" height="2.2" rx="1.1" fill="#E7DCCB"/><circle cx="0" cy="-1.6" r="1.3" fill="#8A7660"/></g><g transform="translate(906.0,288.4) rotate(-5) scale(0.66)"><polygon points="0,0 30,-6 38,4 8,10" fill="#FFFFFF" stroke="#E4D5BF"/><path d="M6,1 l21,-4 M7,5 l19,-4" stroke="#D2C0A6" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(908.6,289.7) rotate(4) scale(0.66)"><polygon points="0,0 30,-6 38,4 8,10" fill="#FFFFFF" stroke="#E4D5BF"/><path d="M6,1 l21,-4 M7,5 l19,-4" stroke="#D2C0A6" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(896.0,304.0) scale(0.7)"><rect x="-6" y="-13" width="12" height="13" rx="2.5" fill="#FFFFFF" stroke="#DCC9AE"/><path d="M6 -10 q 6 0 6 4.6 q 0 4.6 -6 4.6" fill="none" stroke="#DCC9AE" stroke-width="1.8"/><ellipse cx="0" cy="-13" rx="6" ry="2.4" fill="#F1E4D2"/></g><ellipse cx="836.0" cy="359.0" rx="46.0" ry="18.4" fill="#7A5528" opacity="0.15" filter="url(#soft)"/><image href="assets/char-red-lg.webp" x="778.5" y="233.0" width="115.0" height="126.0" preserveAspectRatio="xMidYMax meet"/><polygon points="718.0,355.4 826.0,420.2 770.0,453.8 662.0,389.0" fill="#F1EAFB" opacity="0.55"/><polygon points="718.0,355.4 826.0,420.2 770.0,453.8 662.0,389.0" fill="none" stroke="#D6C3EF" stroke-width="2" stroke-dasharray="7 6"/><ellipse cx="770.0" cy="386.6" rx="20.0" ry="9.0" fill="#7A5528" opacity="0.09" filter="url(#soft)"/><polygon points="770.0,375.2 755.6,366.6 755.6,386.6 770.0,395.2" fill="#9FB0C7"/><polygon points="784.4,366.6 770.0,375.2 770.0,395.2 784.4,386.6" fill="#B7C6D9"/><polygon points="770.0,358.0 784.4,366.6 770.0,375.2 755.6,366.6" fill="#CFDBEA"/><polygon points="783.6,341.1 769.2,332.4 769.2,358.4 783.6,367.1" fill="#6F86A6"/><polygon points="787.6,338.7 783.6,341.1 783.6,367.1 787.6,364.7" fill="#8299B8"/><polygon points="773.2,330.0 787.6,338.7 783.6,341.1 769.2,332.4" fill="#CBB6EC"/><g><polygon points="716.0,330.7 712.0,328.3 712.0,376.3 716.0,378.7" fill="#A8804F"/><polygon points="720.0,328.3 716.0,330.7 716.0,378.7 720.0,376.3" fill="#BE9463"/><polygon points="716.0,325.9 720.0,328.3 716.0,330.7 712.0,328.3" fill="#D9B888"/><polygon points="799.2,380.6 795.2,378.2 795.2,426.2 799.2,428.6" fill="#A8804F"/><polygon points="803.2,378.2 799.2,380.6 799.2,428.6 803.2,426.2" fill="#BE9463"/><polygon points="799.2,375.8 803.2,378.2 799.2,380.6 795.2,378.2" fill="#D9B888"/><polygon points="684.8,349.4 680.8,347.0 680.8,395.0 684.8,397.4" fill="#A8804F"/><polygon points="688.8,347.0 684.8,349.4 684.8,397.4 688.8,395.0" fill="#BE9463"/><polygon points="684.8,344.6 688.8,347.0 684.8,349.4 680.8,347.0" fill="#D9B888"/><polygon points="768.0,399.3 764.0,396.9 764.0,444.9 768.0,447.3" fill="#A8804F"/><polygon points="772.0,396.9 768.0,399.3 768.0,447.3 772.0,444.9" fill="#BE9463"/><polygon points="768.0,394.5 772.0,396.9 768.0,399.3 764.0,396.9" fill="#D9B888"/><polygon points="768.0,395.2 676.0,340.0 676.0,347.0 768.0,402.2" fill="#C79F6C"/><polygon points="808.0,371.2 768.0,395.2 768.0,402.2 808.0,378.2" fill="#DDBA8A"/><polygon points="716.0,316.0 808.0,371.2 768.0,395.2 676.0,340.0" fill="#F3D9B2"/></g><g transform="translate(723.2,328.5) scale(1.0)"><polygon points="-24,0 24,0 30,9 -18,9" fill="#D5DEEA" stroke="#B7C4D4"/><g transform="translate(-20,-2)"><rect x="0" y="-30" width="44" height="30" rx="4" fill="#EDF1F7" stroke="#BFCBDA"/><rect x="3" y="-27" width="38" height="24" rx="2" fill="#3B2E56"/><rect x="6" y="-23" width="24" height="3.4" rx="1.7" fill="#D3BDFF" opacity="0.9"/><rect x="6" y="-17" width="30" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.35"/><rect x="6" y="-12" width="18" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.25"/></g></g><g transform="translate(770.8,359.9) rotate(-5) scale(0.7)"><polygon points="0,0 30,-6 38,4 8,10" fill="#FFFFFF" stroke="#E4D5BF"/><path d="M6,1 l21,-4 M7,5 l19,-4" stroke="#D2C0A6" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(773.6,361.3) rotate(4) scale(0.7)"><polygon points="0,0 30,-6 38,4 8,10" fill="#FFFFFF" stroke="#E4D5BF"/><path d="M6,1 l21,-4 M7,5 l19,-4" stroke="#D2C0A6" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(768.0,378.4) scale(0.7)"><rect x="-6" y="-13" width="12" height="13" rx="2.5" fill="#FFFFFF" stroke="#DCC9AE"/><path d="M6 -10 q 6 0 6 4.6 q 0 4.6 -6 4.6" fill="none" stroke="#DCC9AE" stroke-width="1.8"/><ellipse cx="0" cy="-13" rx="6" ry="2.4" fill="#F1E4D2"/></g><ellipse cx="702.0" cy="432.2" rx="32.6" ry="13.0" fill="#7A5528" opacity="0.15" filter="url(#soft)"/><image href="assets/char-grape-lg.webp" x="661.3" y="306.2" width="81.5" height="126.0" preserveAspectRatio="xMidYMax meet"/><g transform="translate(742.0,463.4)"><rect x="-31" y="-30" width="62" height="30" rx="6" fill="#FFFFFF" stroke="#EFC9A4" stroke-width="1.6" filter="url(#cardShadow)"/><text x="0" y="-17" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="13" font-weight="800" fill="#B4551F">4/4</text><text x="0" y="-6" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="8" fill="#9C8770">연장작업</text></g><ellipse cx="628.0" cy="476.6" rx="25.2" ry="11.700000000000001" fill="#7A5528" opacity="0.1" filter="url(#soft)"/><polygon points="628.0,472.4 602.1,456.8 602.1,476.6 628.0,492.2" fill="#C8A277"/><polygon points="653.9,456.8 628.0,472.4 628.0,492.2 653.9,476.6" fill="#DCB98C"/><polygon points="628.0,441.2 653.9,456.8 628.0,472.4 602.1,456.8" fill="#F6E3C8"/><g transform="translate(627.3,452.9) scale(0.5940000000000001)"><rect x="-6" y="-13" width="12" height="13" rx="2.5" fill="#FFFFFF" stroke="#DCC9AE"/><path d="M6 -10 q 6 0 6 4.6 q 0 4.6 -6 4.6" fill="none" stroke="#DCC9AE" stroke-width="1.8"/><ellipse cx="0" cy="-13" rx="6" ry="2.4" fill="#F1E4D2"/></g><g transform="translate(629.4,462.0) scale(0.5940000000000001)"><rect x="-6" y="-13" width="12" height="13" rx="2.5" fill="#FFFFFF" stroke="#DCC9AE"/><path d="M6 -10 q 6 0 6 4.6 q 0 4.6 -6 4.6" fill="none" stroke="#DCC9AE" stroke-width="1.8"/><ellipse cx="0" cy="-13" rx="6" ry="2.4" fill="#F1E4D2"/></g><ellipse cx="226.0" cy="336.2" rx="17.16" ry="7.800000000000001" fill="#7A5528" opacity="0.11" filter="url(#soft)"/><polygon points="226.0,330.3 209.8,320.6 209.8,336.2 226.0,345.9" fill="#C9794B"/><polygon points="242.2,320.6 226.0,330.3 226.0,345.9 242.2,336.2" fill="#D98A5C"/><polygon points="226.0,310.9 242.2,320.6 226.0,330.3 209.8,320.6" fill="#EFA173"/><ellipse cx="219.0" cy="311.2" rx="9.4" ry="8.4" fill="#7CC194"/><ellipse cx="216.6" cy="308.1" rx="4.2" ry="3.4" fill="#A6DCB6" opacity="0.85"/><ellipse cx="232.2" cy="309.7" rx="10.1" ry="9.1" fill="#7CC194"/><ellipse cx="229.9" cy="306.6" rx="4.6" ry="3.7" fill="#A6DCB6" opacity="0.85"/><ellipse cx="226.0" cy="301.9" rx="8.6" ry="7.7" fill="#7CC194"/><ellipse cx="223.7" cy="298.8" rx="3.9" ry="3.1" fill="#A6DCB6" opacity="0.85"/><ellipse cx="223.7" cy="317.5" rx="7.8" ry="7.0" fill="#7CC194"/><ellipse cx="221.3" cy="314.4" rx="3.5" ry="2.8" fill="#A6DCB6" opacity="0.85"/><ellipse cx="780.0" cy="404.6" rx="17.6" ry="8.0" fill="#7A5528" opacity="0.11" filter="url(#soft)"/><polygon points="780.0,398.6 763.4,388.6 763.4,404.6 780.0,414.6" fill="#C9794B"/><polygon points="796.6,388.6 780.0,398.6 780.0,414.6 796.6,404.6" fill="#D98A5C"/><polygon points="780.0,378.6 796.6,388.6 780.0,398.6 763.4,388.6" fill="#EFA173"/><ellipse cx="772.8" cy="379.0" rx="9.6" ry="8.6" fill="#7CC194"/><ellipse cx="770.4" cy="375.8" rx="4.3" ry="3.5" fill="#A6DCB6" opacity="0.85"/><ellipse cx="786.4" cy="377.4" rx="10.4" ry="9.4" fill="#7CC194"/><ellipse cx="784.0" cy="374.2" rx="4.7" ry="3.7" fill="#A6DCB6" opacity="0.85"/><ellipse cx="780.0" cy="369.4" rx="8.8" ry="7.9" fill="#7CC194"/><ellipse cx="777.6" cy="366.2" rx="4.0" ry="3.2" fill="#A6DCB6" opacity="0.85"/><ellipse cx="777.6" cy="385.4" rx="8.0" ry="7.2" fill="#7CC194"/><ellipse cx="775.2" cy="382.2" rx="3.6" ry="2.9" fill="#A6DCB6" opacity="0.85"/><ellipse cx="392.0" cy="428.6" rx="16.5" ry="7.5" fill="#7A5528" opacity="0.11" filter="url(#soft)"/><polygon points="392.0,423.0 376.4,413.6 376.4,428.6 392.0,438.0" fill="#C9794B"/><polygon points="407.6,413.6 392.0,423.0 392.0,438.0 407.6,428.6" fill="#D98A5C"/><polygon points="392.0,404.2 407.6,413.6 392.0,423.0 376.4,413.6" fill="#EFA173"/><ellipse cx="385.2" cy="404.6" rx="9.0" ry="8.1" fill="#7CC194"/><ellipse cx="383.0" cy="401.6" rx="4.1" ry="3.2" fill="#A6DCB6" opacity="0.85"/><ellipse cx="398.0" cy="403.1" rx="9.8" ry="8.8" fill="#7CC194"/><ellipse cx="395.7" cy="400.1" rx="4.4" ry="3.5" fill="#A6DCB6" opacity="0.85"/><ellipse cx="392.0" cy="395.6" rx="8.2" ry="7.4" fill="#7CC194"/><ellipse cx="389.7" cy="392.6" rx="3.7" ry="3.0" fill="#A6DCB6" opacity="0.85"/><ellipse cx="389.7" cy="410.6" rx="7.5" ry="6.8" fill="#7CC194"/><ellipse cx="387.5" cy="407.6" rx="3.4" ry="2.7" fill="#A6DCB6" opacity="0.85"/><ellipse cx="612.0" cy="534.2" rx="15.399999999999999" ry="7.0" fill="#7A5528" opacity="0.11" filter="url(#soft)"/><polygon points="612.0,528.9 597.4,520.2 597.4,534.2 612.0,542.9" fill="#C9794B"/><polygon points="626.6,520.2 612.0,528.9 612.0,542.9 626.6,534.2" fill="#D98A5C"/><polygon points="612.0,511.5 626.6,520.2 612.0,528.9 597.4,520.2" fill="#EFA173"/><ellipse cx="605.7" cy="511.8" rx="8.4" ry="7.6" fill="#7CC194"/><ellipse cx="603.6" cy="509.0" rx="3.8" ry="3.0" fill="#A6DCB6" opacity="0.85"/><ellipse cx="617.6" cy="510.4" rx="9.1" ry="8.2" fill="#7CC194"/><ellipse cx="615.5" cy="507.6" rx="4.1" ry="3.3" fill="#A6DCB6" opacity="0.85"/><ellipse cx="612.0" cy="503.4" rx="7.7" ry="6.9" fill="#7CC194"/><ellipse cx="609.9" cy="500.6" rx="3.5" ry="2.8" fill="#A6DCB6" opacity="0.85"/><ellipse cx="609.9" cy="517.4" rx="7.0" ry="6.3" fill="#7CC194"/><ellipse cx="607.8" cy="514.6" rx="3.1" ry="2.5" fill="#A6DCB6" opacity="0.85"/><ellipse cx="600.0" cy="116.6" rx="13.2" ry="6.0" fill="#7A5528" opacity="0.11" filter="url(#soft)"/><polygon points="600.0,112.1 587.5,104.6 587.5,116.6 600.0,124.1" fill="#C9794B"/><polygon points="612.5,104.6 600.0,112.1 600.0,124.1 612.5,116.6" fill="#D98A5C"/><polygon points="600.0,97.1 612.5,104.6 600.0,112.1 587.5,104.6" fill="#EFA173"/><ellipse cx="594.6" cy="97.4" rx="7.2" ry="6.5" fill="#7CC194"/><ellipse cx="592.8" cy="95.0" rx="3.2" ry="2.6" fill="#A6DCB6" opacity="0.85"/><ellipse cx="604.8" cy="96.2" rx="7.8" ry="7.0" fill="#7CC194"/><ellipse cx="603.0" cy="93.8" rx="3.5" ry="2.8" fill="#A6DCB6" opacity="0.85"/><ellipse cx="600.0" cy="90.2" rx="6.6" ry="5.9" fill="#7CC194"/><ellipse cx="598.2" cy="87.8" rx="3.0" ry="2.4" fill="#A6DCB6" opacity="0.85"/><ellipse cx="598.2" cy="102.2" rx="6.0" ry="5.4" fill="#7CC194"/><ellipse cx="596.4" cy="99.8" rx="2.7" ry="2.2" fill="#A6DCB6" opacity="0.85"/><ellipse cx="964.0" cy="335.0" rx="13.2" ry="6.0" fill="#7A5528" opacity="0.11" filter="url(#soft)"/><polygon points="964.0,330.5 951.5,323.0 951.5,335.0 964.0,342.5" fill="#C9794B"/><polygon points="976.5,323.0 964.0,330.5 964.0,342.5 976.5,335.0" fill="#D98A5C"/><polygon points="964.0,315.5 976.5,323.0 964.0,330.5 951.5,323.0" fill="#EFA173"/><ellipse cx="958.6" cy="315.8" rx="7.2" ry="6.5" fill="#7CC194"/><ellipse cx="956.8" cy="313.4" rx="3.2" ry="2.6" fill="#A6DCB6" opacity="0.85"/><ellipse cx="968.8" cy="314.6" rx="7.8" ry="7.0" fill="#7CC194"/><ellipse cx="967.0" cy="312.2" rx="3.5" ry="2.8" fill="#A6DCB6" opacity="0.85"/><ellipse cx="964.0" cy="308.6" rx="6.6" ry="5.9" fill="#7CC194"/><ellipse cx="962.2" cy="306.2" rx="3.0" ry="2.4" fill="#A6DCB6" opacity="0.85"/><ellipse cx="962.2" cy="320.6" rx="6.0" ry="5.4" fill="#7CC194"/><ellipse cx="960.4" cy="318.2" rx="2.7" ry="2.2" fill="#A6DCB6" opacity="0.85"/><g class="scene-badge"><rect x="412.0" y="100.2" width="116" height="32" rx="16.0" fill="#FFFFFF" stroke="#F2793D" stroke-width="1.8" filter="url(#cardShadow)"/><defs><clipPath id="bc7890"><circle cx="430.0" cy="116.2" r="11"/></clipPath></defs><image href="assets/char-carrot-sm.webp" x="419.0" y="105.2" width="22" height="22" preserveAspectRatio="xMidYMid slice" clip-path="url(#bc7890)"/><text x="446.0" y="120.8" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#3A2B1C">당근맨</text></g><g class="scene-badge"><rect x="644.0" y="100.2" width="132" height="32" rx="16.0" fill="#FFFFFF" stroke="#8E6BD6" stroke-width="1.8" filter="url(#cardShadow)"/><defs><clipPath id="bc52133"><circle cx="662.0" cy="116.2" r="11"/></clipPath></defs><image href="assets/char-purple-sm.webp" x="651.0" y="105.2" width="22" height="22" preserveAspectRatio="xMidYMid slice" clip-path="url(#bc52133)"/><text x="678.0" y="120.8" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#3A2B1C">머니체크맨</text></g><g class="scene-badge"><rect x="477.0" y="244.2" width="158" height="32" rx="16.0" fill="#FFFFFF" stroke="#3F7BD6" stroke-width="1.8" filter="url(#cardShadow)"/><defs><clipPath id="bc6467"><circle cx="495.0" cy="260.2" r="11"/></clipPath></defs><image href="assets/char-blue-sm.webp" x="484.0" y="249.2" width="22" height="22" preserveAspectRatio="xMidYMid slice" clip-path="url(#bc6467)"/><text x="511.0" y="264.8" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#3A2B1C">포테이토맨총괄</text></g><g class="scene-badge"><rect x="237.0" y="173.8" width="170" height="32" rx="16.0" fill="#FFFFFF" stroke="#B4551F" stroke-width="1.8" filter="url(#cardShadow)"/><defs><clipPath id="bc78115"><circle cx="255.0" cy="189.8" r="11"/></clipPath></defs><image href="assets/char-splinter-sm.webp" x="244.0" y="178.8" width="22" height="22" preserveAspectRatio="xMidYMid slice" clip-path="url(#bc78115)"/><text x="271.0" y="194.4" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#3A2B1C">신-스프린터사부</text></g><g class="scene-badge"><rect x="743.0" y="193.0" width="186" height="32" rx="16.0" fill="#FFFFFF" stroke="#D5442C" stroke-width="1.8" filter="url(#cardShadow)"/><defs><clipPath id="bc93314"><circle cx="761.0" cy="209.0" r="11"/></clipPath></defs><image href="assets/char-red-sm.webp" x="750.0" y="198.0" width="22" height="22" preserveAspectRatio="xMidYMid slice" clip-path="url(#bc93314)"/><text x="777.0" y="213.6" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#3A2B1C">라파엘로커팅맨</text></g><g class="scene-badge"><rect x="616.0" y="266.2" width="172" height="32" rx="16.0" fill="#FFFFFF" stroke="#7C4DBE" stroke-width="1.8" filter="url(#cardShadow)"/><defs><clipPath id="bc3252"><circle cx="634.0" cy="282.2" r="11"/></clipPath></defs><image href="assets/char-grape-sm.webp" x="623.0" y="271.2" width="22" height="22" preserveAspectRatio="xMidYMid slice" clip-path="url(#bc3252)"/><text x="650.0" y="286.8" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#3A2B1C">보라색띠 연장맨</text></g></svg><!--SCENE_END-->
       </div>
       <div class="scene-legend">
         <span class="chip"><span class="ava xs" style="--soft:#FFF0E5"><img src="assets/char-carrot-sm.webp" alt=""></span><span class="swatch" style="background:var(--carrot)"></span>주황 띠 · 당근맨 (연장 담당)</span>
@@ -424,6 +439,7 @@
         <span class="chip"><span class="ava xs" style="--soft:#EAF1FD"><img src="assets/char-blue-sm.webp" alt=""></span><span class="swatch" style="background:var(--potato)"></span>파란 띠 · 포테이토맨총괄 (발주 직접 처리)</span>
         <span class="chip"><span class="ava xs" style="--soft:#FBEFE0"><img src="assets/char-splinter-sm.webp" alt=""></span><span class="swatch" style="background:#B4551F"></span>쥐 사부 · 신-스프린터사부 (신규 광고 등록)</span>
         <span class="chip"><span class="ava xs" style="--soft:#FBE9E4"><img src="assets/char-red-sm.webp" alt=""></span><span class="swatch" style="background:#D5442C"></span>빨간 띠 · 라파엘로커팅맨 (모바일 카드 커팅)</span>
+        <span class="chip"><span class="ava xs" style="--soft:#F1EAFB"><img src="assets/char-grape-sm.webp" alt=""></span><span class="swatch" style="background:var(--grape)"></span>보라 띠 · 보라색띠 연장맨 (캐시업 연장작업)</span>
       </div>
     </section>
 
@@ -437,9 +453,11 @@
           </div>
         </div>
         <p>발주시트 <b>로직의힘X당근리워드25년</b> 체크포인트 구간의 ‘연장’ 광고 실행 종료일시를 관리합니다.</p>
+        <p style="margin-top:8px; font-size:12px; color:var(--muted); line-height:1.6">12/01 · 1907~1936행 <b>30건</b> 종료일시 저장 확인 → <b>R열 v</b> 체크 → 체크포인트 구간(<b>N열</b>) 종료일 <b>오름차순 정렬</b>(31건 · 12/04~12/12).</p>
         <div class="m-meta">
-          <span class="badge ok">28/28 완료</span>
-          <span class="badge ok">잔여 0건</span>
+          <span class="badge ok">30/30 완료</span>
+          <span class="badge ok">R열 v 체크</span>
+          <span class="badge ok">N열 정렬 완료</span>
         </div>
       </article>
 
@@ -451,10 +469,11 @@
             <div class="role">보라 띠 닌자거북이 · 비즈머니 담당</div>
           </div>
         </div>
-        <p>캐시업 기프티쇼 비즈머니(<b>giftishowBiz</b>) 잔액을 매일 13:00에 자동으로 확인합니다.</p>
+        <p>캐시업 기프티쇼 비즈머니(<b>giftishowBiz</b>) 잔액을 <b>매일 오전 09:30</b>에 자동으로 확인하고 매일 알림으로 보고합니다.</p>
+        <p style="margin-top:8px; font-size:12px; color:var(--muted); line-height:1.6">12/01 13:02 · ‘잔액 가져오기’ 갱신 후 <b>1,003,110원</b> 확인(20만원 초과 → 강조 알람 없이 보고).</p>
         <div class="m-meta">
-          <span class="badge ok">1,100,150원</span>
-          <span class="badge ok">매일 13:00</span>
+          <span class="badge ok">1,003,110원</span>
+          <span class="badge ok">매일 09:30</span>
         </div>
       </article>
 
@@ -466,9 +485,10 @@
             <div class="role">파란 띠 닌자거북이 · 윤훈기 님</div>
           </div>
         </div>
-        <p>발주시트의 <b>신규 · 추가(증량)</b> 건을 직접 처리하고, 네 담당자의 진행을 총괄합니다.</p>
+        <p>발주시트의 <b>신규 · 추가(증량)</b> 건을 직접 처리하고, 다섯 담당자의 진행을 총괄합니다.</p>
         <div class="m-meta">
           <span class="badge" style="background:var(--potato-soft); color:var(--potato)">직접 처리 2건</span>
+          <span class="badge" style="background:var(--potato-soft); color:var(--potato)">AD626 v 확인 대기</span>
         </div>
       </article>
 
@@ -482,9 +502,10 @@
         </div>
         <p><b>당근 설정</b> 시트의 <b>AD열 = 업로드필요</b> 행을 찾아 캐시업에 신규·기존 광고로 등록하고 <b>v</b> 체크합니다.</p>
         <p style="margin-top:8px; font-size:12px; color:var(--muted); line-height:1.6">키워드는 <b>W열 40개</b>에서 12개 — 일반·짧은 키워드부터 채우고, <b>스토어명</b>·<b>최저가/순위/비교</b>·<b>너무 긴</b> 키워드는 후순위로 미룹니다.</p>
+        <p style="margin-top:8px; font-size:12px; color:#8A4A1D; line-height:1.6"><b>라파엘로와 협업</b> · 라파엘로가 키워드로 네이버 모바일 쇼핑에서 상품카드를 찾아 <b>스크린샷</b>과 <b>대표 썸네일 URL</b>을 주면, <b>광고내용&amp;방법</b>의 ‘쇼핑몰 :’ 글자 위에 이미지를 넣고 <b>정답1</b>(products/ 뒤 숫자)·<b>정답2</b>(#REVIEWS)·<b>힌트이미지</b>에 넣습니다.</p>
         <div class="m-meta">
-          <span class="badge ok">7/8 완료</span>
-          <span class="badge warn">624 1건 남음</span>
+          <span class="badge ok">9건 등록</span>
+          <span class="badge warn">AD626 v 대기</span>
         </div>
       </article>
 
@@ -497,9 +518,27 @@
           </div>
         </div>
         <p>네이버 <b>모바일 쇼핑</b> 검색 상품 카드를 모바일 폭으로 잘라 <b>스크린샷</b>을 만들고, 카드의 <b>대표 썸네일 이미지 URL</b>을 추출합니다.</p>
+        <p style="margin-top:8px; font-size:12px; color:#B4322A; line-height:1.6">신규 광고 등록 때는 키워드 하나로 상품을 찾아 <b>상품 카드만</b>(모바일 390~423px, 포인트·배송 제외) 캡처해 스프린터사부에게 전달합니다. 12/01 위치추적기(<b>13785925493</b>) 카드·썸네일 전달 완료.</p>
         <div class="m-meta">
           <span class="badge" style="background:#FBE9E4; color:#B4322A">모바일 폭 커팅</span>
           <span class="badge" style="background:#FBE9E4; color:#B4322A">썸네일 URL</span>
+          <span class="badge" style="background:#FBE9E4; color:#B4322A">신규 광고 협업</span>
+        </div>
+      </article>
+
+      <article class="card member" style="--accent:var(--grape); --soft:var(--grape-soft)">
+        <div class="m-head">
+          <div class="avatar"><img src="assets/char-grape-sm.webp" alt="보라색띠 연장맨"></div>
+          <div>
+            <h3>보라색띠 연장맨</h3>
+            <div class="role">보라 띠 · 캐시업 연장작업 담당</div>
+          </div>
+        </div>
+        <p><b>캐시업연장건처리</b> 시트의 상품 링크(<b>products/</b> 뒤 상품번호)를 캐시업 <b>메모</b>로 검색해 <b>실행 종료일시</b>만 시트 일정에 맞춰 연장합니다.</p>
+        <p style="margin-top:8px; font-size:12px; color:var(--muted); line-height:1.6">12/01 · 4건 완료 — 점보롤(<b>645691616</b>) · 핸드워시리필5L(<b>13676409866</b>) · 페이퍼타올(<b>4444383329</b>) → <b>12/11</b>, 골프트로피 순금(<b>6862030858</b>) → <b>12/31</b>. 저장 후 목록에서 종료일시 재확인.</p>
+        <div class="m-meta">
+          <span class="badge ok">4/4 완료</span>
+          <span class="badge" style="background:var(--grape-soft); color:var(--grape)">12/11 3건 · 12/31 1건</span>
         </div>
       </article>
     </div>
@@ -507,12 +546,12 @@
     <section class="card" style="margin-bottom:18px" id="adStatus">
       <div class="card-h">
         <h2><span class="ava" style="--soft:#FBEFE0"><img src="assets/char-splinter-sm.webp" alt=""></span>신-스프린터사부 · 신규 광고 등록 현황</h2>
-        <span class="hint">당근 설정 617~624행 · 8건 중 7건 등록 완료</span>
+        <span class="hint">당근 설정 617~626행 · 9건 등록 · AD열 v 8건</span>
       </div>
       <div class="card-b">
-        <div class="bar" style="background:#FBF1DC"><i style="width:87.5%; background:linear-gradient(90deg,#F7CE7A,#E0A93B)"></i></div>
+        <div class="bar" style="background:#FBF1DC"><i style="width:100%; background:linear-gradient(90deg,#F7CE7A,#E0A93B)"></i></div>
         <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin:7px 0 14px">
-          <span>완료 7건 · AD열 v 체크</span><span>남은 1건</span>
+          <span>등록 9건 · AD열 v 8건</span><span>626 v 체크 대기</span>
         </div>
         <div class="adgrid">
           <div class="adrow"><span class="rno">617</span><span class="nm">코지웰 · 선반</span><span class="st">완료</span></div>
@@ -522,10 +561,14 @@
           <div class="adrow"><span class="rno">621</span><span class="nm">빨강리본 · 크리스마스트리</span><span class="st">완료</span></div>
           <div class="adrow"><span class="rno">622</span><span class="nm">아웃팅21 · 크리스마스트리</span><span class="st">완료</span></div>
           <div class="adrow"><span class="rno">623</span><span class="nm">닥터팜 · 오메가3</span><span class="st">완료</span></div>
-          <div class="adrow todo"><span class="rno">624</span><span class="nm">청송홈골농원 · 사과</span><span class="st">대기</span></div>
+          <div class="adrow"><span class="rno">624</span><span class="nm">청송홈골농원 · 사과(증량)</span><span class="st">완료</span></div>
+          <div class="adrow todo"><span class="rno">626</span><span class="nm">삼성공식파트너 엠디텍 · 위치추적기</span><span class="st">v 대기</span></div>
         </div>
         <div style="margin-top:12px; padding:11px 13px; border-radius:12px; background:#FFF6EC; font-size:12.5px; color:#8A5A2B; font-weight:600; line-height:1.6">
-          등록 규칙 · 경우 1 기존 광고 재사용 / 경우 2 신규 등록 → W열 40개에서 <b>키워드 12개 선별 배치</b>(스토어명·최저가/순위/비교·너무 긴 키워드는 후순위) → 저장 후 목록 재확인 → 시트 <b>AD열 v</b> 체크
+          <b>626 위치추적기</b>(상품 <b>13785925493</b> · 12/04 마감)는 캐시업 신규 등록 저장까지 완료했고, <b>AD626 v 체크는 총괄 확인 후</b> 직접 마무리합니다.
+        </div>
+        <div style="margin-top:10px; padding:11px 13px; border-radius:12px; background:#FFF9F2; border:1px solid #F3E2CC; font-size:12.5px; color:#8A4A1D; font-weight:600; line-height:1.7">
+          <b>라파엘로 × 스프린터사부 협업 규칙</b> · 상품카드 스크린샷(모바일 390~423px, 포인트·배송 제외, 스토어명이 맨 아래) → <b>광고내용&amp;방법</b>의 <b>‘쇼핑몰 :’ 바로 위</b>에 이미지 삽입 → <b>쇼핑몰 :</b> 뒤에 스토어명 → <b>정답1</b>에 <b>products/</b> 뒤 숫자 → <b>정답2</b>에 <b>#REVIEWS</b> → <b>힌트이미지</b>에 대표 썸네일 URL
         </div>
       </div>
     </section>
@@ -533,15 +576,18 @@
     <section class="card">
       <div class="card-h">
         <h2>📅 마감 캘린더</h2>
-        <span class="hint">연장 28건 전체 완료 · 총괄 직접 2건 별도</span>
+        <span class="hint">12/01 처리 완료 · 연장 30건 + 연장작업 4건 · 총괄 2건 별도</span>
       </div>
       <div class="card-b">
         <div class="timeline">
-          <div class="tl"><div class="d">12/01 화</div><div class="n">4</div><div class="t">제로가드·어반위즈·퓨어엘<br>마스크 4건</div></div>
-          <div class="tl"><div class="d">12/02 수</div><div class="n">1</div><div class="t">브랜드파트너 매트리스</div></div>
-          <div class="tl"><div class="d">12/10 목</div><div class="n">11</div><div class="t">메디테크·메디컬랩·바로핏<br>뉴네이처·건파파·세렌디피티</div></div>
-          <div class="tl"><div class="d">12/14 월</div><div class="n">9</div><div class="t">건파파0201 4 · 세렌디피티 5</div></div>
-          <div class="tl"><div class="d">12/15 화</div><div class="n">3</div><div class="t">세렌디피티 2 · 건파파 1</div></div>
+          <div class="tl hot"><div class="d">12/04 목</div><div class="n">1</div><div class="t">삼성공식파트너 엠디텍<br>위치추적기 (AD626 v 대기)</div></div>
+          <div class="tl"><div class="d">12/05 금</div><div class="n">8</div><div class="t">집앤콕 3 · 플로우민 · 닥터하르<br>랩온랩 · 멜로우네이쳐 · 지엔랩</div></div>
+          <div class="tl"><div class="d">12/06 토</div><div class="n">1</div><div class="t">랩온랩<br>파라다이스 그레인</div></div>
+          <div class="tl"><div class="d">12/09 수</div><div class="n">2</div><div class="t">한일의료기 공식인증몰<br>한일의료기몰</div></div>
+          <div class="tl"><div class="d">12/10 목</div><div class="n">4</div><div class="t">제로가드 2 · 어반위즈<br>퓨어엘</div></div>
+          <div class="tl"><div class="d">12/11 금</div><div class="n">17</div><div class="t">당근맨 14건 + 연장맨 3건<br>프레시라벨·멀티스토어119·경인킴벌리 등</div></div>
+          <div class="tl"><div class="d">12/12 토</div><div class="n">1</div><div class="t">신일기업</div></div>
+          <div class="tl"><div class="d">12/31 목</div><div class="n">1</div><div class="t">좋은상패닷컴<br>골프트로피 순금</div></div>
           <div class="tl"><div class="d">🥔 총괄</div><div class="n">2</div><div class="t">12/01 청송 증량<br>12/06 닥터팜 신규</div></div>
         </div>
       </div>
@@ -551,42 +597,47 @@
   <!-- ══════════ 작업 보드 ══════════ -->
   <section id="panel-board" role="tabpanel" aria-labelledby="tab-board" hidden>
     <div class="filters">
-      <button class="fbtn" data-filter="all" aria-pressed="true">전체 <b>30</b></button>
-      <button class="fbtn" data-filter="done" aria-pressed="false">완료 <b>28</b></button>
+      <button class="fbtn" data-filter="all" aria-pressed="true">전체 <b>37</b></button>
+      <button class="fbtn" data-filter="done" aria-pressed="false">완료 <b>34</b></button>
+      <button class="fbtn" data-filter="wait" aria-pressed="false">AD v 대기 <b>1</b></button>
       <button class="fbtn" data-filter="own" aria-pressed="false">총괄 <b>2</b></button>
       <button class="fbtn" data-filter="todo" aria-pressed="false">남은 <b>0</b></button>
-      <label class="search">🔎 <input id="q" type="search" placeholder="스토어 · 상품 검색" aria-label="스토어 또는 상품 검색"></label>
+      <label class="search">🔎 <input id="q" type="search" placeholder="스토어 · 상품 · 행 검색" aria-label="스토어 또는 상품 검색"></label>
     </div>
 
     <div class="board" id="board"></div>
 
     <div class="board-bottom">
       <section class="card">
-        <div class="card-h"><h2>💰 비즈머니 체크 로그</h2><span class="hint">기프티쇼 비즈머니 · 안전 기준 200,000원</span></div>
+        <div class="card-h"><h2>💰 비즈머니 체크 로그</h2><span class="hint">기프티쇼 비즈머니 · 매일 09:30 · 안전 기준 200,000원</span></div>
         <div class="card-b">
           <div class="log">
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-purple-sm.webp" alt=""></span>
-              <span class="when">11-30 16:24</span>
-              <span class="what"><b>1,100,150원</b> · 안전 기준 대비 <b>+900,150원</b> <span class="badge ok">정상</span><br><span style="color:var(--muted); font-size:11.5px">수동 확인 · 남은 금액 갱신 후 확인</span></span>
+              <span class="when">12-01 13:02</span>
+              <span class="what"><b>1,003,110원</b> · 안전 기준 대비 <b>+803,110원</b> <span class="badge ok">정상</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인 · 화요일 · 20만원 초과 → 강조 알람 없이 보고</span></span>
             </div>
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-purple-sm.webp" alt=""></span>
-              <span class="when">12-01 13:00</span>
-              <span class="what"><b>자동 체크 예정</b> · 💰 머니체크맨<br><span style="color:var(--muted); font-size:11.5px">20만원 이하 → 즉시 알람 / 금요일·연휴 전날 → 잔액 무관 보고</span></span>
+              <span class="when">12-02 09:30</span>
+              <span class="what"><b>자동 체크 예정</b> · 💰 머니체크맨 (매일 09:30)<br><span style="color:var(--muted); font-size:11.5px">잔액 가져오기 → 남은 금액·마지막수정시간 → 매일 알림 보고 / 20만원 이하 → 강조</span></span>
             </div>
           </div>
         </div>
       </section>
 
       <section class="card">
-        <div class="card-h"><h2><span class="ava" style="--soft:#FFF0E5"><img src="assets/char-carrot-sm.webp" alt=""></span>✅ 연장 완료 현황</h2><span class="hint">28건 100% · 잔여 0</span></div>
+        <div class="card-h"><h2><span class="ava" style="--soft:#FFF0E5"><img src="assets/char-carrot-sm.webp" alt=""></span>✅ 연장 처리 현황</h2><span class="hint">12/01 · 당근맨 30 + 연장맨 4 · 잔여 0</span></div>
         <div class="card-b" style="display:grid; gap:9px">
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/01</span> 제로가드 · 어반위즈 · 퓨어엘 마스크 4건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/02</span> 브랜드파트너 · 매트리스 1건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/10</span> 메디테크 · 메디컬랩 · 바로핏 · 뉴네이처 등 11건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/14</span> 건파파0201 · 세렌디피티초이스 9건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/15</span> 세렌디피티초이스 · 건파파0201 3건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/04</span> 삼성공식파트너 엠디텍 위치추적기 1건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">AD626 v 대기</span></div>
+          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/05</span> 집앤콕 3 · 플로우민 · 닥터하르 · 랩온랩 · 멜로우네이쳐 · 지엔랩 8건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/06</span> 랩온랩 1건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/09</span> 한일의료기 2건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/10</span> 제로가드 2 · 어반위즈 · 퓨어엘 4건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/11</span> 당근맨 14건 + 연장맨 3건(점보롤·핸드워시·페이퍼타올) <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/12</span> 신일기업 1건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/31</span> 좋은상패닷컴 골프트로피 1건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule"><span class="k" style="background:#F1EAFB; color:#7C4DBE">정렬</span> 발주시트 N열 종료일 오름차순 (1905~1935행 · 31건) <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
         </div>
       </section>
     </div>
@@ -598,70 +649,123 @@
       <section class="card" style="border-top:3px solid var(--coin)">
         <div class="card-h">
           <h2><span class="ava" style="--soft:#F4EFFD"><img src="assets/char-purple-sm.webp" alt=""></span>💰 머니체크맨 · 비즈머니 잔액 체크</h2>
-          <span class="hint">매일 13:00</span>
+          <span class="hint">매일 09:30 (12/01 변경)</span>
         </div>
         <div class="card-b">
           <ul class="sl">
             <li><span class="num">1</span><span><b>giftishowBiz</b> 화면에서 <b>‘잔액 가져오기’</b>를 눌러 <b>남은 금액</b>과 <b>마지막수정시간</b>을 갱신합니다.</span></li>
             <li><span class="num">2</span><span>로그인이 풀려 있으면 저장된 계정으로 다시 로그인합니다. (인증번호가 필요하면 총괄에게 요청)</span></li>
-            <li><span class="num">3</span><span>아래 세 가지 보고 기준에 따라 알리거나 조용히 마칩니다.</span></li>
+            <li><span class="num">3</span><span>갱신된 금액을 <b>매일</b> 알림으로 보고하고, 아래 기준에 따라 강조합니다.</span></li>
           </ul>
           <div class="rules">
-            <div class="rule alarm"><span class="k">알람</span> 잔액 <b>200,000원 이하</b> → 요일과 무관하게 즉시 알람</div>
-            <div class="rule friday"><span class="k">필수 보고</span> <b>금요일</b> 또는 <b>공휴일·연휴 전날</b> → 잔액이 넘어도 현재 잔액 보고</div>
-            <div class="rule silent"><span class="k">조용히</span> 그 외 <b>20만원 초과</b> → 메시지 없이 종료</div>
+            <div class="rule"><span class="k" style="background:#E9E2F8; color:#5B45A8">매일 보고</span> 잔액과 마지막수정시간을 <b>매일 알림으로 보고</b></div>
+            <div class="rule alarm"><span class="k">알람</span> 잔액 <b>200,000원 이하</b> → 요일과 무관하게 강조 알람</div>
+            <div class="rule friday"><span class="k">충전 점검</span> <b>금요일</b> 또는 <b>공휴일·연휴 전날</b> → 충전 필요 여부 함께 보고</div>
           </div>
           <div style="margin-top:12px; padding:11px 13px; border-radius:12px; background:var(--mint-soft); font-size:12.5px; color:#2B7A5E; font-weight:600">
-            최근 확인 · 2026-11-30 16:24 · <b>1,100,150원</b> (기준 대비 +900,150원)
+            최근 확인 · 2026-12-01 13:02 · <b>1,003,110원</b> (기준 대비 +803,110원) · 다음 실행 12/02 09:30
           </div>
         </div>
       </section>
 
-      <section class="card" style="border-top:3px solid var(--carrot)">
+      <section class="card" style="border-top:3px solid #B4551F">
         <div class="card-h">
-          <h2><span class="ava" style="--soft:#FFF0E5"><img src="assets/char-carrot-sm.webp" alt=""></span>🥕 당근맨 · 체크포인트 구간 연장 처리</h2>
-          <span class="hint">28건 전부 완료 · 잔여 0건</span>
+          <h2><span class="ava" style="--soft:#FBEFE0"><img src="assets/char-splinter-sm.webp" alt=""></span>🐭 발주시트 보라색 표시 (휴일 제외 평일)</h2>
+          <span class="hint">평일 09:00 · 12/01 등록</span>
         </div>
         <div class="card-b">
           <ul class="sl">
-            <li><span class="num">1</span><span>발주시트 <b>로직의힘X당근리워드25년</b>의 체크포인트1~끝(<b>1867~1895행</b>)에서 연장 대상 행을 확인합니다.</span></li>
-            <li><span class="num">2</span><span>목록 <b>메모 검색창</b>에 상품 링크를 입력하고 <b>🔍 조회</b>를 눌러 행을 찾습니다.</span></li>
-            <li><span class="num">3</span><span><b>🛠️ 수정</b> → 실행 종료일시를 목표일 <b>23:59:59</b>로 지정합니다.</span></li>
-            <li><span class="num">4</span><span><b>저장</b> 후 목록에서 변경된 종료일시를 다시 확인합니다.</span></li>
+            <li><span class="num">1</span><span>오늘·연휴 여부를 확인합니다. <b>법정공휴일이면 조용히 종료</b>, 평일이면 진행합니다.</span></li>
+            <li><span class="num">2</span><span><b>발주시트</b>에서 마감 대상 행(<b>K열 오늘연장필요!</b>, 연휴 전날이면 연휴 중 종료 건까지)을 찾습니다.</span></li>
+            <li><span class="num">3</span><span>대상 행의 <b>B열·K열</b>만 J1 보라색(<b>#9900FF</b>) 배경 + 흰색 글자로 칠하고, 칠한 행 수를 알립니다.</span></li>
           </ul>
-          <div class="bar" style="margin-top:14px; background:#E7F6EF"><i style="width:100%; background:linear-gradient(90deg,#8FD8B8,#2E9E77)"></i></div>
-          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:7px">
-            <span>완료 28건</span><span>남은 0건</span>
-          </div>
-          <div style="margin-top:12px; padding:11px 13px; border-radius:12px; background:var(--mint-soft); font-size:12.5px; color:#2B7A5E; font-weight:600">
-            최근 완료 · 2026-11-30 17:15 · 연장 28건 전체 완료 (재확인 3건 포함 · 잔여 0건)
+          <div style="margin-top:12px; padding:11px 13px; border-radius:12px; background:#FFF6EC; font-size:12.5px; color:#8A5A2B; font-weight:600">
+            다음 실행 · 2026-12-02(수) 09:00 · 새로 칠한 행이 없으면 ‘0건’으로 보고
           </div>
         </div>
       </section>
 
-      <section class="card" style="border-top:3px solid var(--potato); grid-column:1/-1">
+      <section class="card" style="border-top:3px solid var(--carrot); grid-column:1/-1">
+        <div class="card-h">
+          <h2><span class="ava" style="--soft:#FFF0E5"><img src="assets/char-carrot-sm.webp" alt=""></span>🥕 당근맨 · 체크포인트 구간 연장 처리</h2>
+          <span class="hint">12/01 · 30건 완료 · R열 v · 잔여 0건</span>
+        </div>
+        <div class="card-b">
+          <ul class="sl">
+            <li><span class="num">1</span><span>발주시트 <b>로직의힘X당근리워드25년</b>의 체크포인트1~끝 구간(<b>1907~1936행</b>)에서 연장 대상 행을 확인합니다.</span></li>
+            <li><span class="num">2</span><span>목록 <b>메모 검색창</b>에 상품번호를 입력하고 <b>🔍 조회</b>로 행을 찾습니다.</span></li>
+            <li><span class="num">3</span><span><b>🛠️ 수정</b> → 실행 종료일시를 목표일 <b>23:59:59</b>로 지정 → <b>저장</b> → 목록에서 변경값 재확인.</span></li>
+            <li><span class="num">4</span><span>끝나면 시트 <b>R열에 v</b>를 채우고, 체크포인트 구간을 <b>N열 종료일 오름차순</b>으로 정렬합니다.</span></li>
+          </ul>
+          <div class="bar" style="margin-top:14px; background:#E7F6EF"><i style="width:100%; background:linear-gradient(90deg,#8FD8B8,#2E9E77)"></i></div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:7px">
+            <span>완료 30건 · R1907:R1936 v 체크</span><span>남은 0건 · 정렬 31건</span>
+          </div>
+          <div style="margin-top:12px; padding:11px 13px; border-radius:12px; background:var(--mint-soft); font-size:12.5px; color:#2B7A5E; font-weight:600">
+            최근 완료 · 2026-12-01 17:00 · 연장 30건 저장 확인 + R열 v + N열 정렬(1905~1935행 → 12/04·12/05·12/06·12/09·12/10·12/11·12/12)
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="border-top:3px solid var(--grape); grid-column:1/-1">
+        <div class="card-h">
+          <h2><span class="ava" style="--soft:#F1EAFB"><img src="assets/char-grape-sm.webp" alt=""></span>🟣 보라색띠 연장맨 · 캐시업 연장작업</h2>
+          <span class="hint">요청 시 실행 · 12/01 4건 완료</span>
+        </div>
+        <div class="card-b">
+          <ul class="sl">
+            <li><span class="num">1</span><span>시트 <b>캐시업연장건처리</b>에서 상품 링크를 읽고, <b>products/</b> 뒤 <b>상품번호</b>를 확인합니다. (catalog 주소 아님)</span></li>
+            <li><span class="num">2</span><span>캐시업 <b>/ohmyCrud/ad</b>의 <b>메모</b> 검색에 상품번호를 넣어 <b>결과 1건</b>인지 확인하고, 상세 메모 링크·MID가 시트와 같은지 봅니다.</span></li>
+            <li><span class="num">3</span><span><b>🛠️ 수정</b> → <b>실행 종료일시</b>만 시트 일정으로 바꾸고 <b>💾 저장</b> → 목록에서 저장값을 재확인합니다. 다른 항목은 건드리지 않습니다.</span></li>
+            <li><span class="num">4</span><span>결과(상품·변경 전후 종료일)를 표로 보고하고, 특이사항(광고 상태·설정값)은 따로 알립니다.</span></li>
+          </ul>
+          <div class="rules" style="margin-top:12px">
+            <div class="rule"><span class="k" style="background:#F1EAFB; color:#7C4DBE">12/11</span> 점보롤 180m6롤 1겹(645691616) · 핸드워시리필5L(13676409866) · 페이퍼타올(4444383329)</div>
+            <div class="rule"><span class="k" style="background:#F1EAFB; color:#7C4DBE">12/31</span> 골프트로피 순금(6862030858) · 좋은상패닷컴</div>
+            <div class="rule alarm"><span class="k">확인 필요</span> <b>점보롤</b>은 <b>🐓 광고 종료</b>·일 최대 실행 <b>0</b>·우선순위 <b>0</b>·시작 11-21 상태 — 종료일만 연장된 상태라 노출 재개 여부 확인이 필요합니다.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="border-top:3px solid var(--potato)">
         <div class="card-h">
           <h2><span class="ava" style="--soft:#EAF1FD"><img src="assets/char-blue-sm.webp" alt=""></span>🥔 포테이토맨총괄 · 발주시트 신규 / 추가(증량)</h2>
           <span class="hint">직접 처리 2건</span>
         </div>
-        <div class="card-b" style="display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+        <div class="card-b" style="display:grid; gap:10px">
           <div class="rule"><span class="k" style="background:var(--potato-soft); color:var(--potato)">신규</span> 1868 닥터팜 <span style="margin-left:auto; font-weight:800">12/06</span></div>
           <div class="rule"><span class="k" style="background:var(--potato-soft); color:var(--potato)">증량</span> 1869 청송홈골농원 <span style="margin-left:auto; font-weight:800">12/01</span></div>
+          <div class="rule"><span class="k" style="background:var(--potato-soft); color:var(--potato)">확인</span> AD626 위치추적기 v 체크 <span style="margin-left:auto; font-weight:800">대기</span></div>
+        </div>
+      </section>
+
+      <section class="card" style="border-top:3px solid #D5442C">
+        <div class="card-h">
+          <h2><span class="ava" style="--soft:#FBE9E4"><img src="assets/char-red-sm.webp" alt=""></span>🔴 라파엘로커팅맨 · 카드 커팅 & 썸네일</h2>
+          <span class="hint">신규 광고 등록 협업</span>
+        </div>
+        <div class="card-b">
+          <ul class="sl">
+            <li><span class="num">1</span><span>스프린터사부가 고른 <b>키워드 하나</b>로 네이버 <b>모바일 쇼핑</b>에서 해당 상품을 찾습니다.</span></li>
+            <li><span class="num">2</span><span>상품 카드만 <b>모바일 폭 390~423px</b>으로 잘라 캡처합니다. 포인트·배송은 빼고 <b>스토어명이 맨 아래</b> 오게.</span></li>
+            <li><span class="num">3</span><span>카드의 대표 이미지에서 <b>썸네일 이미지 URL</b>을 뽑아 함께 전달합니다.</span></li>
+            <li><span class="num">4</span><span>스프린터사부는 <b>광고내용&amp;방법</b>의 ‘쇼핑몰 :’ 위에 이미지를, <b>정답1</b>(products/ 숫자)·<b>정답2</b>(#REVIEWS)·<b>힌트이미지</b>에 URL을 넣습니다.</span></li>
+          </ul>
         </div>
       </section>
 
       <section class="card" style="border-top:3px solid #B4551F; grid-column:1/-1">
         <div class="card-h">
           <h2><span class="ava" style="--soft:#FBEFE0"><img src="assets/char-splinter-sm.webp" alt=""></span>신-스프린터사부 · 당근 설정 신규 광고 등록</h2>
-          <span class="hint">8건 중 7건 완료 · 남은 1건</span>
+          <span class="hint">9건 등록 · AD열 v 8건 · 626 v 대기</span>
         </div>
         <div class="card-b">
           <ul class="sl">
-            <li><span class="num">1</span><span>시트 <b>당근 설정</b>에서 <b>AD열 = 업로드필요</b>인 행을 위에서부터 확인합니다. (현재 617~623행 완료, <b>624행 남음</b>)</span></li>
+            <li><span class="num">1</span><span>시트 <b>당근 설정</b>에서 <b>AD열 = 업로드필요</b>인 행을 위에서부터 확인합니다. (617~624행 완료, <b>626행 위치추적기</b>는 등록 저장 완료)</span></li>
             <li><span class="num">2</span><span>캐시업 <b>/ohmyCrud/ad</b> 목록 <b>메모 검색</b>에 G열 상품 링크를 넣어 행을 찾습니다. 없으면 <b>경우 2(신규 등록)</b>, 있으면 <b>경우 1(기존 광고 재사용)</b>로 처리합니다.</span></li>
             <li><span class="num">3</span><span>광고상태·우선순위·메모·일 최대 실행·실행 종료일시(<b>U열 날짜 23:59:59</b>)·시작시간·스토어명 7개 항목을 맞추고 저장합니다.</span></li>
             <li><span class="num">4</span><span>기존 키워드가 남아 있으면 <b>전부 지우고</b> W열 40개에서 뽑은 <b>12개를 랜덤 배치</b>합니다. 아래 순서로 골라 12개를 채웁니다.</span></li>
-            <li><span class="num">5</span><span>저장 후 목록에서 다시 확인하고, 시트 <b>AD열에 v</b>를 입력합니다.</span></li>
+            <li><span class="num">5</span><span>라파엘로가 준 <b>상품카드 스크린샷</b>·<b>쇼핑몰명</b>·<b>정답1</b>·<b>정답2</b>·<b>힌트이미지</b>를 넣고 저장 → 목록 재확인 → 시트 <b>AD열 v</b>.</span></li>
           </ul>
           <div class="rules" style="margin-top:12px; padding:11px 13px; border-radius:12px; background:#FFF9F2; border:1px solid #F3E2CC">
             <div style="font-size:11.5px; font-weight:800; color:#8A4A1D; letter-spacing:.2px">W열 키워드 12개 추출 순서</div>
@@ -672,24 +776,9 @@
             <div class="rule friday"><span class="k">부족할 때</span> 12개가 안 차면 제외한 키워드를 <b>3순위 → 2순위 → 1순위</b> 순으로 뒤에 채워 12개를 맞춥니다.</div>
           </div>
           <div class="rules" style="margin-top:10px">
-            <div class="rule"><span class="k" style="background:#FBEFE0; color:#8A4A1D">완료</span> 617 코지웰 선반 · 618 코지웰 행거 · 619 메디테크 · 620 아웃팅21 · 621 빨강리본 · 622 아웃팅21 · 623 닥터팜</div>
-            <div class="rule alarm"><span class="k">남음</span> <b>624 청송홈골농원 사과</b> 추가(증량) 500발주 · 종료 2026-12-05</div>
+            <div class="rule"><span class="k" style="background:#FBEFE0; color:#8A4A1D">완료</span> 617 코지웰 선반 · 618 코지웰 행거 · 619 메디테크 · 620 아웃팅21 · 621 빨강리본 · 622 아웃팅21 · 623 닥터팜 · 624 청송홈골농원</div>
+            <div class="rule alarm"><span class="k">v 대기</span> <b>626 삼성공식파트너 엠디텍 위치추적기</b> · 12/04 마감 · 캐시업 등록 저장 완료 (AD626 v는 총괄 확인 후)</div>
           </div>
-        </div>
-      </section>
-
-      <section class="card" style="border-top:3px solid #D5442C; grid-column:1/-1">
-        <div class="card-h">
-          <h2><span class="ava" style="--soft:#FBE9E4"><img src="assets/char-red-sm.webp" alt=""></span>라파엘로커팅맨 · 모바일 상품카드 커팅 & 썸네일 추출</h2>
-          <span class="hint">네이버 모바일 쇼핑 검색</span>
-        </div>
-        <div class="card-b">
-          <ul class="sl">
-            <li><span class="num">1</span><span>네이버 <b>모바일 쇼핑</b>에서 검색어로 상품 목록을 엽니다.</span></li>
-            <li><span class="num">2</span><span>상품 카드가 화면 폭에 한 장씩 들어오게(<b>모바일 360~430px</b>) 맞춥니다.</span></li>
-            <li><span class="num">3</span><span>카드 영역만 잘라 <b>스크린샷</b>으로 저장합니다.</span></li>
-            <li><span class="num">4</span><span>카드의 대표 이미지에서 <b>썸네일 이미지 URL</b>을 추출해 함께 전달합니다.</span></li>
-          </ul>
         </div>
       </section>
 
@@ -697,11 +786,12 @@
         <div class="card-h"><h2>✅ 오늘의 체크리스트</h2><span class="hint">체크 상태는 이 브라우저에 저장됩니다</span></div>
         <div class="card-b">
           <ul class="sl" id="checklist">
-            <li><input type="checkbox" data-key="n1"><span>1869 청송홈골농원 증량 발주 처리 확인하기 (12/01 마감)</span></li>
-            <li><input type="checkbox" data-key="n5"><span>624 청송홈골농원 사과 증량 광고 등록하고 시트 AD열 v 체크하기</span></li>
-            <li><input type="checkbox" data-key="n2"><span>12/01 마감 마스크 4건(제로가드·어반위즈·퓨어엘) 다음 연장 필요 여부 확인하기</span></li>
+            <li><input type="checkbox" data-key="n1"><span>점보롤(645691616) 광고 종료·일 최대 실행 0·우선순위 0 상태 확인하기 (12/11 연장)</span></li>
+            <li><input type="checkbox" data-key="n5"><span>당근 설정 <b>AD626</b> v 체크하기 (위치추적기 13785925493 · 12/04 마감)</span></li>
+            <li><input type="checkbox" data-key="n2"><span>12/04 마감 위치추적기(1905행) 광고 노출 상태 확인하기</span></li>
             <li><input type="checkbox" data-key="n3"><span>1868 닥터팜 신규 등록 여부 확인하기 (12/06)</span></li>
-            <li><input type="checkbox" data-key="n4"><span>내일 13:00 비즈머니 자동 체크 결과 확인하기</span></li>
+            <li><input type="checkbox" data-key="n4"><span>내일 09:30 비즈머니 자동 체크 결과 확인하기</span></li>
+            <li><input type="checkbox" data-key="n6"><span>12/05 마감 8건(집앤콕·플로우민·닥터하르 등) 다음 연장 필요 여부 확인하기</span></li>
           </ul>
         </div>
       </section>
@@ -709,8 +799,8 @@
   </section>
 
   <div class="foot">
-    캐시업 AI 오피스 · 연장 28건 완료 2026-11-30 17:22 · 비즈머니 1,100,150원은 16:24 확인값 · 신규 광고 7/8 완료(624 남음) 2026-12-01 00:00 (Asia/Seoul)<br>
-    발주시트 ‘로직의힘X당근리워드25년’ 1867~1895행 + 1737~1740행(마스크 4건) · 당근 설정 617~624행 · 기프티쇼 비즈머니 giftishowBiz
+    캐시업 AI 오피스 · 기준 2026-12-01 (Asia/Seoul) · 연장 30건 + 연장작업 4건 완료 · 비즈머니 1,003,110원은 12/01 13:02 확인값 · 신규 광고 9건 등록(AD626 v 대기)<br>
+    발주시트 ‘로직의힘X당근리워드25년’ 체크포인트 1905~1935행(N열 오름차순 정렬) · 캐시업연장건처리 4건 · 당근 설정 617~626행 · 기프티쇼 비즈머니 giftishowBiz
   </div>
 </main>
 
@@ -803,42 +893,46 @@ document.getElementById('logoutBtn').addEventListener('click', () => {
 })();
 
 const ITEMS = [
-  // 총괄 직접 처리 2건 (연장 대상 아님 · 사용자 직접 처리)
-  {row:1869, store:"청송홈골농원", item:"추가(증량)", due:"2026-12-01", status:"own", link:"https://smartstore.naver.com/homgol/products/5811396719"},
-  {row:1868, store:"닥터팜", item:"신규 발주", due:"2026-12-06", status:"own", link:"https://smartstore.naver.com/dr-pharm99/products/13447241817"},
-  // 12/01 종료 4건 (마스크 · 신규 완료)
-  {row:1737, store:"제로가드", item:"마스크", due:"2026-12-01", status:"done", prev:"11-30", link:"https://smartstore.naver.com/acube0/products/6116760805"},
-  {row:1738, store:"어반위즈", item:"새부리형마스크", due:"2026-12-01", status:"done", prev:"11-30", link:"https://smartstore.naver.com/urbanwiz/products/6566488283"},
-  {row:1739, store:"제로가드", item:"새부리형마스크", due:"2026-12-01", status:"done", prev:"11-30", link:"https://smartstore.naver.com/acube0/products/5162303504"},
-  {row:1740, store:"퓨어엘", item:"마스크", due:"2026-12-01", status:"done", prev:"11-30", link:"https://smartstore.naver.com/purel/products/12381650914"},
-  // 12/02 종료 1건
-  {row:1888, store:"브랜드파트너", item:"매트리스", due:"2026-12-02", status:"done", prev:"11-30", link:"https://smartstore.naver.com/etcshopping09/products/12356257432"},
-  // 12/10 종료 11건
-  {row:1871, store:"건파파0201", item:"드라이매트", due:"2026-12-10", status:"done", prev:"11-30", link:"https://smartstore.naver.com/khpp21/products/13176291322"},
-  {row:1872, store:"세렌디피티초이스", item:"세탁망", due:"2026-12-10", status:"done", prev:"11-30", link:"https://smartstore.naver.com/serendipitycorp/products/9605446254"},
-  {row:1873, store:"세렌디피티초이스", item:"인덕션보호매트", due:"2026-12-10", status:"done", prev:"11-30", link:"https://smartstore.naver.com/serendipitycorp/products/12082996825"},
-  {row:1874, store:"세렌디피티초이스", item:"얼음트레이", due:"2026-12-10", status:"done", prev:"11-30", link:"https://smartstore.naver.com/serendipitycorp/products/9252289807"},
-  {row:1875, store:"건파파0201", item:"인덕션매트", due:"2026-12-10", status:"done", prev:"11-30", link:"https://smartstore.naver.com/khpp21/products/12774301339"},
-  {row:1889, store:"메디테크 공식몰", item:"손목보호대", due:"2026-12-10", status:"done", prev:"11-30", link:"https://smartstore.naver.com/meditech/products/13109770800"},
-  {row:1890, store:"메디컬랩", item:"목견인기", due:"2026-12-10", status:"done", prev:"11-30", link:"https://smartstore.naver.com/medical-lab/products/9660047509"},
-  {row:1891, store:"메디컬랩", item:"자세교정밴드", due:"2026-12-10", status:"done", prev:"11-30", link:"https://smartstore.naver.com/medical-lab/products/12711004587"},
-  {row:1892, store:"바로핏공식몰", item:"천국의계단", due:"2026-12-10", status:"done", prev:"", link:"https://smartstore.naver.com/barofit_official/products/11816873952"},
-  {row:1893, store:"바로핏공식몰", item:"AB슬라이드", due:"2026-12-10", status:"done", prev:"11-30", link:"https://smartstore.naver.com/barofit_official/products/11357587419"},
-  {row:1894, store:"뉴네이처코리아", item:"멀티비타민", due:"2026-12-10", status:"done", prev:"11-30", link:"https://smartstore.naver.com/j_labstore/products/5443994755"},
-  // 12/14 종료 9건
-  {row:1876, store:"세렌디피티초이스", item:"냉동밥용기", due:"2026-12-14", status:"done", prev:"12-04", link:"https://smartstore.naver.com/serendipitycorp/products/11429057034"},
-  {row:1877, store:"건파파0201", item:"전자레인지용기", due:"2026-12-14", status:"done", prev:"12-04", link:"https://smartstore.naver.com/khpp21/products/13724971797"},
-  {row:1878, store:"건파파0201", item:"수저", due:"2026-12-14", status:"done", prev:"12-04", link:"https://smartstore.naver.com/khpp21/products/13724973601"},
-  {row:1879, store:"건파파0201", item:"발매트", due:"2026-12-14", status:"done", prev:"12-04", link:"https://smartstore.naver.com/khpp21/products/12736682599"},
-  {row:1880, store:"세렌디피티초이스", item:"식탁테이블매트", due:"2026-12-14", status:"done", prev:"12-04", link:"https://smartstore.naver.com/serendipitycorp/products/9195016069"},
-  {row:1881, store:"건파파0201", item:"식탁매트", due:"2026-12-14", status:"done", prev:"12-04", link:"https://smartstore.naver.com/khpp21/products/12774566953"},
-  {row:1882, store:"세렌디피티초이스", item:"발매트", due:"2026-12-14", status:"done", prev:"12-04", link:"https://smartstore.naver.com/serendipitycorp/products/13000915683"},
-  {row:1883, store:"건파파0201", item:"세탁망", due:"2026-12-14", status:"done", prev:"12-04", link:"https://smartstore.naver.com/khpp21/products/13813991528"},
-  {row:1884, store:"세렌디피티초이스", item:"식기건조대", due:"2026-12-14", status:"done", prev:"12-04", link:"https://smartstore.naver.com/serendipitycorp/products/10633038248"},
-  // 12/15 종료 3건
-  {row:1885, store:"세렌디피티초이스", item:"테이블매트", due:"2026-12-15", status:"done", prev:"12-05", link:"https://smartstore.naver.com/serendipitycorp/products/9194983608"},
-  {row:1886, store:"세렌디피티초이스", item:"세탁망", due:"2026-12-15", status:"done", prev:"12-05", link:"https://smartstore.naver.com/serendipitycorp/products/13821467720"},
-  {row:1887, store:"건파파0201", item:"도시락통", due:"2026-12-15", status:"done", prev:"12-05", link:"https://smartstore.naver.com/khpp21/products/12774171835"}
+  // 🟣 보라색띠 연장맨 · 캐시업 연장작업 4건 (2026-12-01 · 캐시업연장건처리 시트 products/ 링크)
+  {row:"연장", store:"경인킴벌리 (점보롤화장지)", item:"점보롤 180m6롤 1겹 (645691616)", due:"2026-12-11", status:"done", who:"grape"},
+  {row:"연장", store:"경인킴벌리 (핸드워시리필5L)", item:"핸드워시리필5L (13676409866)", due:"2026-12-11", status:"done", who:"grape"},
+  {row:"연장", store:"경인킴벌리 (핸드타올업소용)", item:"페이퍼타올 (4444383329)", due:"2026-12-11", status:"done", who:"grape"},
+  {row:"연장", store:"좋은상패닷컴 (골프트로피)", item:"골프트로피 순금 (6862030858)", due:"2026-12-31", status:"done", who:"grape"},
+  // 🥔 총괄 직접 처리 2건 (연장 대상 아님 · 사용자 직접 처리)
+  {row:1869, store:"청송홈골농원", item:"추가(증량)", due:"2026-12-01", status:"own", who:"potato", link:"https://smartstore.naver.com/homgol/products/5811396719"},
+  {row:1868, store:"닥터팜", item:"신규 발주", due:"2026-12-06", status:"own", who:"potato", link:"https://smartstore.naver.com/dr-pharm99/products/13447241817"},
+  // 🥕 당근맨 · 발주시트 체크포인트시작~끝 30건 연장 + 🐭 신-스프린터사부 626 위치추적기 (N열 오름차순 정렬 후 행)
+  {row:1905, store:"삼성공식파트너 엠디텍", item:"스마트태그3 UWB EI-T5900B", due:"2026-12-04", status:"wait", who:"splinter", link:"https://smartstore.naver.com/mdti/products/13785925493"},
+  {row:1906, store:"집앤콕", item:"경추베개 거북목 메밀", due:"2026-12-05", status:"done", who:"carrot", prev:"", link:"https://brand.naver.com/zipncok/products/6090827795"},
+  {row:1907, store:"집앤콕", item:"전기찜질기 전자파차단 허리", due:"2026-12-05", status:"done", who:"carrot", prev:"", link:"https://brand.naver.com/zipncok/products/10835994226"},
+  {row:1908, store:"집앤콕(스토어변경)", item:"경추베개 거북목 30x60", due:"2026-12-05", status:"done", who:"carrot", prev:"", link:"https://brand.naver.com/zipncok/products/11924131019"},
+  {row:1909, store:"플로우민", item:"경추베개 30x50 비교", due:"2026-12-05", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/flowmin/products/13674901787"},
+  {row:1910, store:"닥터하르", item:"무선 4구 닥터하르", due:"2026-12-05", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/m2mm2m/products/10380112478"},
+  {row:1911, store:"랩온랩", item:"맥스 400 1개", due:"2026-12-05", status:"done", who:"carrot", prev:"", link:"https://brand.naver.com/labonlab/products/13812056475"},
+  {row:1912, store:"멜로우네이쳐", item:"멜라토닌 멜라굿밤 대용량", due:"2026-12-05", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/chagain/products/13040730582"},
+  {row:1913, store:"지엔랩", item:"물걸레청소기 지엔베르그 무선", due:"2026-12-05", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/gnlap/products/13208928337"},
+  {row:1914, store:"랩온랩", item:"버닝핏 랩온랩 미국산", due:"2026-12-06", status:"done", who:"carrot", prev:"", link:"https://brand.naver.com/labonlab/products/13592139869"},
+  {row:1915, store:"한일의료기 공식인증몰", item:"탄소매트 북극곰 1", due:"2026-12-09", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/hanil-mat/products/12477577185"},
+  {row:1916, store:"한일의료기몰", item:"고급전기요 북극곰 67.5x180cm", due:"2026-12-09", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/hanil-mat/products/4996454331"},
+  {row:1917, store:"제로가드", item:"마스크 제로가드 화이트", due:"2026-12-10", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/acube0/products/6116760805"},
+  {row:1918, store:"어반위즈", item:"KF94 새부리형마스크 일회용", due:"2026-12-10", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/urbanwiz/products/6566488283"},
+  {row:1919, store:"제로가드", item:"KF94 제로가드 1매", due:"2026-12-10", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/acube0/products/5162303504"},
+  {row:1920, store:"퓨어엘", item:"100매 새부리형마스크 KF94", due:"2026-12-10", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/purel/products/12381650914"},
+  {row:1921, store:"프레시라벨", item:"5A 0.5m", due:"2026-12-11", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/arthomme/products/12854655948"},
+  {row:1922, store:"멀티스토어119", item:"거치대 간섭없는 미니멀", due:"2026-12-11", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/ms_119/products/12806486175"},
+  {row:1923, store:"MM러브123", item:"거치대 네오디뮴", due:"2026-12-11", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/mglover/products/12310809235"},
+  {row:1924, store:"멀티스토어119", item:"아이폰 자성 오래쓰는", due:"2026-12-11", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/ms_119/products/12431538025"},
+  {row:1925, store:"멀티스토어119", item:"노이즈캔슬링 귀편한", due:"2026-12-11", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/ms_119/products/12806356732"},
+  {row:1926, store:"MM러브123", item:"맥세이프 기내 로랜텍", due:"2026-12-11", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/mglover/products/12310813391"},
+  {row:1927, store:"멀티스토어119", item:"갤럭시S25울트라 변색없는 초강력", due:"2026-12-11", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/ms_119/products/11501911066"},
+  {row:1928, store:"미도리치", item:"리프루미 10매", due:"2026-12-11", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/midorich/products/12800922909"},
+  {row:1929, store:"미도리치", item:"리프루미 500ml", due:"2026-12-11", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/midorich/products/12800847736"},
+  {row:1930, store:"Rrt Logis", item:"강화유리 걱정없는", due:"2026-12-11", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/rrtlogis/products/12840490313"},
+  {row:1931, store:"MM러브123", item:"3IN1 25W PD", due:"2026-12-11", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/mglover/products/13756191027"},
+  {row:1932, store:"MM러브123", item:"거치대 무선 울트라", due:"2026-12-11", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/mglover/products/13756207154"},
+  {row:1933, store:"멀티스토어119", item:"로네아 카페모카 100개입", due:"2026-12-11", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/ms_119/products/13021157692"},
+  {row:1934, store:"프레시라벨", item:"듀얼 0.5m", due:"2026-12-11", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/arthomme/products/12854654818"},
+  {row:1935, store:"신일기업", item:"박스테이프 택배", due:"2026-12-12", status:"done", who:"carrot", prev:"", link:"https://smartstore.naver.com/siniltape/products/2009178766"},
 ];
 
 /* ── 탭 ───────────────────────────────── */
@@ -856,7 +950,7 @@ function selectTab(name){
 if (location.hash === '#board') selectTab('board');
 if (location.hash === '#schedule') selectTab('schedule');
 
-/* ── 카운트다운 (다음 13:00 KST) ───────── */
+/* ── 카운트다운 (다음 09:30 KST) ───────── */
 function kstNow(){
   const d = new Date();
   return new Date(d.getTime() + d.getTimezoneOffset() * 60000 + 9 * 3600000);
@@ -864,7 +958,7 @@ function kstNow(){
 function nextCheck(){
   const k = kstNow();
   const t = new Date(k);
-  t.setHours(13, 0, 0, 0);
+  t.setHours(9, 30, 0, 0);
   if (t <= k) t.setDate(t.getDate() + 1);
   return t;
 }
@@ -879,7 +973,7 @@ function tick(){
   if (el) el.textContent = pad(h) + ':' + pad(m) + ':' + pad(s);
   const kpi = document.getElementById('kpi-next');
   const wd = ['일','월','화','수','목','금','토'][t.getDay()];
-  if (kpi) kpi.innerHTML = (t.getMonth() + 1) + '/' + pad(t.getDate()) + ' <small>' + wd + ' 13:00</small>';
+  if (kpi) kpi.innerHTML = (t.getMonth() + 1) + '/' + pad(t.getDate()) + ' <small>' + wd + ' 09:30</small>';
 }
 tick(); setInterval(tick, 1000);
 
@@ -893,15 +987,17 @@ function dueLabel(d){
   return m + '/' + dd;
 }
 function daysLeft(d){
-  const base = new Date('2026-11-30T16:24:00+09:00');
+  const base = new Date('2026-12-01T19:25:00+09:00');
   return Math.round((new Date(d + 'T23:59:59+09:00') - base) / 86400000);
 }
+const AVA = {carrot:'assets/char-carrot-sm.webp', coin:'assets/char-purple-sm.webp', grape:'assets/char-grape-sm.webp', splinter:'assets/char-splinter-sm.webp', red:'assets/char-red-sm.webp', potato:'assets/char-blue-sm.webp'};
+const RANK = {wait:0, own:0, todo:0, done:1};
 function render(){
   const q = (qEl.value || '').trim().toLowerCase();
   const list = ITEMS
     .filter(it => filter === 'all' ? true : it.status === filter)
     .filter(it => !q || (it.store + ' ' + it.item + ' ' + it.row).toLowerCase().includes(q))
-    .sort((a, b) => (a.status === 'done') - (b.status === 'done') || a.due.localeCompare(b.due) || a.row - b.row);
+    .sort((a, b) => (RANK[a.status] || 0) - (RANK[b.status] || 0) || a.due.localeCompare(b.due) || String(a.row).localeCompare(String(b.row)));
 
   if (!list.length){
     boardEl.innerHTML = '<div class="card" style="padding:26px; text-align:center; color:#B7A489; font-size:13px">해당하는 항목이 없습니다.</div>';
@@ -909,21 +1005,27 @@ function render(){
   }
   boardEl.innerHTML = list.map(it => {
     const dl = daysLeft(it.due);
-    const cls = it.status === 'done' ? 'done' : it.status === 'own' ? 'own' : '';
+    const cls = it.status === 'done' ? 'done' : it.status === 'own' ? 'own' : it.status === 'wait' ? 'wait' : '';
     const tag = it.status === 'done'
       ? '<span class="tag done">✓ 완료</span>'
       : it.status === 'own'
         ? '<span class="tag own">총괄</span>'
-        : '<span class="tag todo">연장 대기</span>';
+        : it.status === 'wait'
+          ? '<span class="tag wait">AD v 대기</span>'
+          : '<span class="tag todo">연장 대기</span>';
     const sub = it.status === 'done' && it.prev ? '<span class="prev">이전 ' + it.prev + '</span>' : '';
     const hot = it.status === 'todo' && dl <= 3 ? ' style="border-color:#F8D5C6; background:#FFF9F5"' : '';
-    return '<a class="row ' + cls + '" href="' + it.link + '" target="_blank" rel="noopener" title="스마트스토어에서 열기"' + hot + '>'
-      + '<span class="no">' + it.row + '</span>'
-      + '<span class="store">' + it.store + '</span>'
+    const ava = it.who && AVA[it.who] ? '<img class="wava" src="' + AVA[it.who] + '" alt="">' : '';
+    const inner = '<span class="no">' + it.row + '</span>'
+      + '<span class="store">' + ava + it.store + '</span>'
       + '<span class="item">' + it.item + '<span class="m-store">' + it.store + '</span></span>'
       + '<span class="due">' + dueLabel(it.due) + sub + '</span>'
-      + '<span class="st">' + tag + '</span>'
-      + '</a>';
+      + '<span class="st">' + tag + '</span>';
+    const open = it.link
+      ? '<a class="row ' + cls + '" href="' + it.link + '" target="_blank" rel="noopener" title="스마트스토어에서 열기"' + hot + '>'
+      : '<div class="row ' + cls + '"' + hot + '>';
+    const close = it.link ? '</a>' : '</div>';
+    return open + inner + close;
   }).join('');
 }
 document.querySelectorAll('.fbtn').forEach(b => b.addEventListener('click', () => {

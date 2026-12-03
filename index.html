@@ -138,7 +138,7 @@
            background:rgba(14,22,15,.74); border:1px solid rgba(255,214,102,.35); box-shadow:0 2px 8px rgba(0,0,0,.35);
            backdrop-filter:blur(3px); pointer-events:none; transition:.18s}
   .hq-actor:hover .hq-name,.hq-actor:focus-visible .hq-name{background:#F2793D; border-color:#F2793D; color:#fff}
-  .hq-tip{position:absolute; left:50%; bottom:calc(100% + 8.5%); transform:translateX(-50%) translateY(4px); white-space:nowrap;
+  .hq-tip{position:absolute; left:50%; bottom:calc(100% + 26px); transform:translateX(-50%) translateY(4px); white-space:nowrap;
           padding:5px 9px; border-radius:10px; font-size:clamp(8.5px,.96vw,11.5px); font-weight:800; color:#2C2318;
           background:#FFFDF6; border:1px solid #EBD6AF; box-shadow:0 6px 14px rgba(0,0,0,.35);
           opacity:0; pointer-events:none; animation:hqTip 12s ease-in-out infinite; animation-delay:var(--d)}
@@ -325,7 +325,10 @@
   .vault-x{width:34px; height:34px; flex:none; border-radius:11px; border:1px solid rgba(255,214,102,.25);
            background:rgba(255,255,255,.04); color:#E9E3CF; font-size:15px}
   .vault-x:hover{background:rgba(255,214,102,.16)}
-  .vault-body{padding:16px 20px 18px; overflow:auto; display:grid; gap:12px; scrollbar-width:thin}
+  .vault-body{padding:16px 20px 18px; overflow:auto; display:grid; gap:12px; scrollbar-width:thin; scrollbar-color:rgba(255,214,102,.35) transparent}
+  .vault-body::-webkit-scrollbar{width:9px}
+  .vault-body::-webkit-scrollbar-thumb{background:rgba(255,214,102,.28); border-radius:9px}
+  .vault-body::-webkit-scrollbar-track{background:transparent}
   .vault-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
   .vault-state{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; color:#A9BFA4;
     padding:5px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.10); background:rgba(255,255,255,.03)}
@@ -362,8 +365,12 @@
   .vc-head{display:flex; align-items:center; gap:8px; padding:8px 10px; background:rgba(255,255,255,.04); border-bottom:1px solid rgba(255,255,255,.08)}
   .vc-head b{font-size:11.5px; color:#FFD98A; flex:none}
   .vc-head span{font-size:10px; color:#8FA98C; line-height:1.4; flex:1}
-  .vault-code pre{margin:0; max-height:270px; overflow:auto; padding:11px 12px; scrollbar-width:thin;
+  .vault-code pre{margin:0; max-height:270px; overflow:auto; padding:11px 12px; scrollbar-width:thin; scrollbar-color:rgba(255,214,102,.35) transparent;
+
     font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10.8px; line-height:1.55; color:#C8E3C2; white-space:pre}
+  .vault-code pre::-webkit-scrollbar{width:9px; height:9px}
+  .vault-code pre::-webkit-scrollbar-thumb{background:rgba(255,214,102,.3); border-radius:9px}
+  .vault-code pre::-webkit-scrollbar-track{background:rgba(255,255,255,.03)}
   .vault-drop{display:grid; place-items:center; gap:4px; padding:18px 14px; border-radius:14px; cursor:pointer; text-align:center;
     border:1.5px dashed rgba(255,214,102,.35); background:rgba(255,214,102,.045); transition:.18s}
   .vault-drop b{font-size:13px; color:#F2F7EE}
@@ -609,7 +616,7 @@
         <span class="hq-name">✂️ 라파엘로커팅맨</span>
       </button>
       <button class="hq-actor" type="button" data-member="grape"
-              style="--x:48.0%;--y:82.0%;--w:7.8%;--sway:8px;--d:-2.7s" aria-label="보라색띠 연장맨 — 담당자 카드로 이동">
+              style="--x:36.5%;--y:83.5%;--w:7.8%;--sway:8px;--d:-2.7s" aria-label="보라색띠 연장맨 — 담당자 카드로 이동">
         <span class="hq-body"><img src="assets/char-grape-lg.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="hq-name">🟣 보라색띠 연장맨</span>
       </button>
@@ -619,7 +626,7 @@
         <span class="hq-hatch-ring r2" aria-hidden="true"></span>
         <span class="hq-hatch-label">🕳️ 지하본부 입장 <b>파일함</b></span>
       </button>
-    </div>
+    </div><!--SCENE_END-->
       </div>
       <div class="scene-legend">
         <span class="chip"><span class="ava xs" style="--soft:#FFF0E5"><img src="assets/char-carrot-sm.webp" alt=""></span><span class="swatch" style="background:var(--carrot)"></span>주황 띠 · 당근맨 (연장 담당)</span>
@@ -1105,6 +1112,7 @@
         </div>
         <div class="vc-actions">
           <button class="v-btn gold" type="button" id="vaultSave">저장하고 연결 테스트</button>
+          <button class="v-btn ghost" type="button" id="vaultClear">연결 해제</button>
           <button class="v-btn ghost" type="button" id="vaultCodeToggle" aria-expanded="false" aria-controls="vaultCode">📜 연결 코드 보기</button>
           <span class="vc-hint">연결 정보는 이 브라우저(localStorage)에만 저장됩니다.</span>
         </div>
@@ -1520,6 +1528,7 @@ document.querySelectorAll('.hq-actor').forEach(btn => {
   const urlEl = $('vaultUrl');
   const secretEl = $('vaultSecret');
   const saveBtn = $('vaultSave');
+  const clearBtn = $('vaultClear');
   const codeToggle = $('vaultCodeToggle');
   const codeEl = $('vaultCode');
   const codePre = $('vaultCodePre');
@@ -1837,6 +1846,15 @@ document.querySelectorAll('.hq-actor').forEach(btn => {
     if (open) setTimeout(() => urlEl.focus(), 60);
   });
   saveBtn.addEventListener('click', connectTest);
+  clearBtn.addEventListener('click', () => {
+    cfg = { url: '', secret: '' };
+    try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    urlEl.value = ''; secretEl.value = '';
+    connected = false; files = [];
+    setState('off', '연결 전');
+    renderFiles();
+    toast('저장된 연결 정보를 지웠습니다.', 'ok');
+  });
   refreshBtn.addEventListener('click', () => refreshList(false));
 
   // 연결 코드

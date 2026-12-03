@@ -32,7 +32,7 @@ ACTORS = [
     ("coin", "char-purple-lg.webp", "머니체크맨", "💰", 516 / 560, 62.0, 43.5, 11.1, "5px", "-2.2s", "비즈머니 853,070원"),
     ("splinter", "char-splinter-lg.webp", "신-스프린터사부", "🐭", 478 / 560, 67.0, 77.0, 10.2, "9px", "-3.1s", "신규 15건 등록"),
     ("red", "char-red-lg.webp", "라파엘로커팅맨", "✂️", 511 / 560, 74.5, 50.5, 11.0, "6px", "-0.2s", None),
-    ("grape", "char-grape-lg.webp", "보라색띠 연장맨", "🟣", 362 / 560, 48.0, 82.0, 7.8, "8px", "-2.7s", None),
+    ("grape", "char-grape-lg.webp", "보라색띠 연장맨", "🟣", 362 / 560, 36.5, 83.5, 7.8, "8px", "-2.7s", None),
 ]
 
 # 무대 위 중앙 원형 해치 (배경 그림의 맨홀 위치)
@@ -76,7 +76,7 @@ def inject(path):
         html = f.read()
     start_tag, end_tag = "<!--SCENE_START-->", "<!--SCENE_END-->"
     i, j = html.index(start_tag), html.index(end_tag)
-    new = html[: i + len(start_tag)] + build() + html[j + len(end_tag):]
+    new = html[: i + len(start_tag)] + build() + end_tag + html[j + len(end_tag):]
     with open(path, "w", encoding="utf-8") as f:
         f.write(new)
     print(f"injected {len(build())} chars into {path}")

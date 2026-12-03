@@ -1,6 +1,6 @@
 # 🏢 캐시업 AI 오피스
 
-`index.html` + `assets/`(캐릭터 이미지) 로 동작하는 캐시업 운영 대시보드입니다. 외부 라이브러리·폰트 없이 열리며, 오피스 그림은 페이지 안에 인라인 SVG로 들어 있습니다.
+`index.html` + `assets/`(캐릭터 이미지·하수구 본부 배경) 로 동작하는 캐시업 운영 대시보드입니다. 외부 라이브러리·폰트 없이 열리며, 메인 화면은 **🐢 캐시업 닌자거북이 본부**(`assets/sewer-hq.webp` 배경 위에 6명 캐릭터를 퍼센트 좌표로 배치하고 CSS 애니메이션)입니다.
 
 - 저장소: https://github.com/primiermkt11/cashup-ai-office (public · `main`)
 - 라이브 페이지(GitHub Pages): https://primiermkt11.github.io/cashup-ai-office/
@@ -22,7 +22,7 @@
 - ⚠️ 이 게이트는 **화면 잠금**입니다. public 저장소이므로 소스를 열면 페이지 구조는 볼 수 있고, 해시도 공개됩니다. 정말 감춰야 하는 자료는 저장소에 두지 말고 별도 서버 인증을 쓰는 것이 안전합니다.
 
 ## 구성
-- **로비**: 비즈머니 잔액(853,070원 · 12/03 09:39) · 오늘연장필요 보라색 표시(12/03 15행 · Google 502로 재시도 대기) · 당근맨 연장(30/30 · R열 v · N열 정렬) · 연장맨 연장작업(4/4) · 신규 광고 15건 등록(AD열 v 15건) · 다음 자동 체크(매일 09:30) · 총괄 처리 건 KPI + 3D 피규어 오피스(🥕 주황 띠 당근맨 / 💰 보라 띠 머니체크맨 / 🥔 파란 띠 포테이토맨총괄 / 🐭 쥐 사부 신-스프린터사부 / 🔴 빨간 띠 라파엘로커팅맨 / 🟣 보라 띠 보라색띠 연장맨) + 멤버 카드 + 당근 설정 626 · 628~641행 등록 현황 + 마감 캘린더
+- **로비**: 비즈머니 잔액(853,070원 · 12/03 09:39) · 오늘연장필요 보라색 표시(12/03 15행 · Google 502로 재시도 대기) · 당근맨 연장(30/30 · R열 v · N열 정렬) · 연장맨 연장작업(4/4) · 신규 광고 15건 등록(AD열 v 15건) · 다음 자동 체크(매일 09:30) · 총괄 처리 건 KPI + **🐢 캐시업 닌자거북이 본부**(하수구 본부 배경 위 6명 — 🥕 당근맨 / 💰 머니체크맨 / 🥔 포테이토맨총괄 / 🐭 신-스프린터사부 / ✂️ 라파엘로커팅맨 / 🟣 보라색띠 연장맨, 숨쉬기·순찰·말풍선 애니메이션, 캐릭터 클릭 시 담당자 카드로 이동) + **🕳️ 지하본부 파일함**(중앙 해치 클릭) + 멤버 카드 + 당근 설정 626 · 628~641행 등록 현황 + 마감 캘린더
 - **작업 보드**: 55건 전체/완료 38/AD v 대기 0/총괄 2/남은 15 필터, 검색, 각 행에서 스마트스토어 상품으로 바로 이동, 담당자 얼굴 표시, 비즈머니 체크 로그, 연장 처리 현황
 - **자동 스케줄**: 머니체크맨(매일 09:30 · 매일 보고 · 20만원 이하 강조 · 금요일/공휴일 전날 충전 점검), 발주시트 보라색 표시(평일 09:00 · B열 `연장완료` 행 제외), 당근맨 연장 처리 절차(지정 시 실행), 보라색띠 연장맨 캐시업 연장작업 절차, 총괄 직접 처리, 신-스프린터사부 신규 광고 등록 절차(+라파엘로 협업), 라파엘로커팅맨 카드 커팅·썸네일 추출 절차, 캐시업 AI 오피스 자동 업데이트(매일 10:00 · 페이지 표시만 갱신), 오늘의 체크리스트
 
@@ -38,6 +38,19 @@
 | 라파엘로커팅맨 (빨간 띠) | `assets/char-red-lg.webp` | `assets/char-red-sm.webp` |
 | 보라색띠 연장맨 (보라 띠) | `assets/char-grape-lg.webp` | `assets/char-grape-sm.webp` |
 
+## 🕳️ 지하본부 파일함 (구글 드라이브 연동)
+- 본부 화면 **중앙 원형 해치** 또는 카드 오른쪽 **🕳️ 지하본부 입장 (파일함)** 버튼을 누르면 모달이 열립니다.
+- 파일은 구글 드라이브 폴더 **`캐시업 지하본부 파일함`** 에 저장됩니다.
+  - 폴더: https://drive.google.com/drive/folders/1WvD6m-vGRbt_j_Ywyxo-1noIl1n9TLv0
+- 저장소는 페이지가 직접 Drive API를 부르지 않고, 구글 계정 주인으로 실행되는 **Apps Script 웹 앱**을 `fetch` 로 호출합니다.
+  - `GET  {webAppUrl}?action=list&secret=…` → `{ ok, files:[{id,name,mimeType,size,updatedAt,webViewLink}] }`
+  - `GET  {webAppUrl}?action=download&secret=…&fileId=…` → `{ ok, name, mimeType, dataBase64 }`
+  - `POST {webAppUrl}` · `Content-Type: text/plain;charset=utf-8` · `{action:'upload'|'delete', secret, …}`
+  - Apps Script 는 `OPTIONS`(CORS preflight)를 처리하지 못하므로 POST 도 `text/plain` 으로 JSON 문자열을 보냅니다.
+- 모달의 **⚙️ 연결 설정**에 웹 앱 URL과 비밀키(기본 예시 `rappered`)를 넣고 **저장하고 연결 테스트**를 누르면 `localStorage` 에만 저장됩니다. **📜 연결 코드 보기**에서 폴더 ID가 박힌 `Code.gs` 전문을 복사해 `script.google.com` 에 붙여넣고 **웹 앱(실행: 나 · 액세스: 모든 사용자)** 으로 배포하면 됩니다.
+- 연결 전에도 **📂 구글 드라이브 폴더 열기** 버튼으로 폴더를 바로 열 수 있습니다.
+- 업로드 파일 1개당 25MB까지(Apps Script 요청 한도 고려), 삭제는 드라이브 휴지통으로 이동합니다.
+
 ## 데이터
 - 기준: 2026-12-03 10:00 (Asia/Seoul)
 - 오늘연장필요 보라색 표시: 2026-12-03 09:04 · 발주시트 15행(1776~1778·1780~1791 · 1,647,000원, 1779 선우캐노피는 `환불종료`로 제외) — **Google Sheets 연결 오류(502)로 서식 쓰기 실패 → 보라색 미표시·재시도 대기**. B열 `연장완료`·`종료`·`환불종료` 행은 제외
@@ -49,17 +62,13 @@
 - 총괄 직접 처리: 1876 청송홈골농원 추가(증량) 12/05, 1877 닥터팜 신규 12/06 — 발주시트 R `1873~1880`이 `업로드필요`로 남아 있어 당근 설정 AD v와 표시 차이 확인 필요
 
 ## 다시 그리기 (선택)
-`build_scene.py`가 오피스 SVG를 만들어 `index.html`의 `<!--SCENE_START--> ~ <!--SCENE_END-->` 사이에 넣는 구조입니다. 캐릭터 위치나 소품을 바꾸려면 이 파일을 고친 뒤 SVG를 다시 넣으면 됩니다. (페이지 자체는 이미 완성된 SVG를 담고 있어 이 파일 없이도 동작합니다.)
+`build_scene.py`가 하수구 본부 무대 마크업을 만들어 `index.html`의 `<!--SCENE_START--> ~ <!--SCENE_END-->` 사이에 넣는 구조입니다. 배경(`assets/sewer-hq.webp`) 위 캐릭터의 좌표·크기·말풍선은 이 파일의 `ACTORS` 표에서 바꾸고, 아래처럼 다시 주입합니다.
 
 ```
-cd cashup-ai-office && python3 - <<'PY'
-import re, build_scene
-svg = build_scene.build()
-html = open('index.html', encoding='utf-8').read()
-open('index.html','w',encoding='utf-8').write(
-    re.sub(r'(<!--SCENE_START-->).*?(<!--SCENE_END-->)', lambda m: m.group(1)+svg+m.group(2), html, flags=re.S))
-PY
+cd cashup-ai-office && python3 build_scene.py --inject index.html
 ```
+
+배경을 바꾸려면 1402×1122 원본을 폭 1200px·WEBP quality 88로 변환해 `assets/sewer-hq.webp` 로 저장합니다(현재 1200×960, 152KB). 씬 애니메이션·해치·모달 스타일은 `index.html` 의 `.hq-*` / `.vault-*` CSS에 있습니다.
 
 ## 스크린샷
 검증용 캡처는 저장소에 올리지 않고 `screenshots/` 폴더에만 둡니다.

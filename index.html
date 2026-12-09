@@ -506,7 +506,7 @@
   </div>
   <div class="top-actions">
     <span class="pill live"><span class="dot"></span>자동 운영 중</span>
-    <span class="pill">📅 2026-12-08 10:00 기준 · 비즈머니 1,396,770원 · 오늘 마감 12행 보라색 완료</span>
+    <span class="pill">📅 2026-12-09 10:00 기준 · 비즈머니 1,371,130원 · 오늘 마감 4행 보라색 완료</span>
     <button class="btn" onclick="location.reload()">🔄 새로고침</button>
     <button class="btn" id="logoutBtn" title="로그아웃">🔒 로그아웃</button>
   </div>
@@ -516,19 +516,21 @@
 
   <div class="ticker">
     <span>⏰ 다음 자동 체크까지 <b id="countdown">--:--:--</b> <span class="sep">·</span> 매일 08:30 · 💰 머니체크맨</span>
-    <span>💰 머니체크맨 <b>1,396,770원</b> <span class="sep">·</span> 12/08 08:35 · 전일 1,474,120원 → −77,350원 · 화요일 여유</span>
-    <span>🐭 오늘연장필요 보라색 <b>12/08 12행 24칸 완료</b> <span class="sep">·</span> 미리 연장 3 · 연장 9 → 다음 12/09(수) 08:00 (보이는 5행)</span>
-    <span>🥕 당근맨 연장 <b>12/07 연장 10건 완료</b> <span class="sep">·</span> 발주시트 R2016:R2025 v · 빈 행 삭제·N열 정렬 · 오늘 12/08 12행 지정 대기</span>
-    <span>🟣 연장맨 연장작업 <b>4/4 완료</b> <span class="sep">·</span> 12/04~08 새 요청 없음</span>
-    <span>🐭 신규 광고 <b>11건 등록</b> <span class="sep">·</span> 643~647·649 + 651~655(12/07) · 당근 설정 AD 업로드필요 0건</span>
+    <span>💰 머니체크맨 <b>1,371,130원</b> <span class="sep">·</span> 12/09 08:32 · 전일 1,396,770원 → −25,640원 · 수요일 여유</span>
+    <span>🐭 오늘연장필요 보라색 <b>12/09 4행 8칸 완료</b> <span class="sep">·</span> 발주시트 4행 모두 연장 → 다음 12/10(목) 08:00 (보이는 17행)</span>
+    <span>🥕 당근맨 연장 <b>12/08 18건 중 17건 완료</b> <span class="sep">·</span> 발주시트 R2026:R2036·R2038:R2043 v · N열 정렬 · 오늘 12/09 마감 보이는 4행 지정 대기</span>
+    <span>🗂️ 완료행 정리 <b>12/09 첫 자동 실행</b> <span class="sep">·</span> 18행 9구간 → 발주시트 1914~1931행 숨김 · 1932행부터 표시</span>
+    <span>🐭 미키마우스 <b>본부 합류</b> <span class="sep">·</span> 마시 테라 발주용 시트 신규 등록 전담 (에이프릴기자 키워드 후)</span>
+    <span>🟣 연장맨 연장작업 <b>4/4 완료</b> <span class="sep">·</span> 12/09 새 요청 없음</span>
+    <span>🐭 신규 광고 <b>11건 등록</b> <span class="sep">·</span> 643~647·649 + 651~655(12/07) · 당근 설정 AD 업로드필요 0건 · 657~660 등록 보류</span>
     <span>❤️ 상품찜 <b>1건 가동</b> <span class="sep">·</span> 마시2115 티와이3 230명(일 30) · MID 91229193737</span>
     <span>📰 에이프릴기자 <b>원부 키워드 9개</b> <span class="sep">·</span> 르젠 4 · 콤비기프트 5 · 영문·숫자 단어 제외</span>
-    <span>⏰ 스케줄 <b>보라 08:00 · 머니 08:30 · 오피스 10:00</b> <span class="sep">·</span> 📦 롯3형제 금 17:00 · 📊 주말 대조 토 10:30</span>
+    <span>⏰ 스케줄 <b>정리 06:50 · 보라 08:00 · 머니 08:30 · 오피스 10:00</b> <span class="sep">·</span> 📦 롯3형제 금 17:00 · 📊 주말 대조 토 10:30</span>
   </div>
 
   <nav class="tabs" role="tablist" aria-label="화면 전환">
-    <button class="tab" role="tab" id="tab-lobby" aria-controls="panel-lobby" aria-selected="true" data-panel="lobby">🏢 로비 <span class="count">7</span></button>
-    <button class="tab" role="tab" id="tab-board" aria-controls="panel-board" aria-selected="false" data-panel="board">🗂 작업 보드 <span class="count" id="tab-board-count">84</span></button>
+    <button class="tab" role="tab" id="tab-lobby" aria-controls="panel-lobby" aria-selected="true" data-panel="lobby">🏢 로비 <span class="count">8</span></button>
+    <button class="tab" role="tab" id="tab-board" aria-controls="panel-board" aria-selected="false" data-panel="board">🗂 작업 보드 <span class="count" id="tab-board-count">86</span></button>
     <button class="tab" role="tab" id="tab-schedule" aria-controls="panel-schedule" aria-selected="false" data-panel="schedule">⏰ 자동 스케줄</button>
   </nav>
 
@@ -538,22 +540,22 @@
     <div class="kpis">
       <article class="card kpi" style="--accent:var(--coin); --soft:var(--coin-soft)">
         <div class="k-top">💰 기프티쇼 비즈머니</div>
-        <div class="k-val">1,396,770<small>원</small></div>
-        <div class="k-sub"><span class="badge ok">충전 여유</span> 화요일 · 20만원 기준 +1,196,770원, 120만원 기준으로도 +196,770원 · 12/08 08:35 (12/07 대비 −77,350원)</div>
+        <div class="k-val">1,371,130<small>원</small></div>
+        <div class="k-sub"><span class="badge ok">충전 여유</span> 수요일 · 20만원 기준 +1,171,130원 · 12/09 08:32 (12/08 대비 −25,640원)</div>
         <div class="bar coin" style="background:#FCF2E2"><i style="width:100%; background:linear-gradient(90deg,#F7CE7A,#E0A93B)"></i></div>
       </article>
 
       <article class="card kpi" style="--accent:var(--carrot); --soft:var(--carrot-soft)">
         <div class="k-top">🥕 당근맨 연장 (발주시트)</div>
-        <div class="k-val">12<small>건 지정 대기</small></div>
-        <div class="k-sub"><span class="badge warn">오늘 연장 대기</span> 12/07 연장 <b>10건 완료</b>(R2016:R2025 v·정렬) · 12/08 마감 12행(연장 9·미리 연장 3) 전부 R v · <b>보라색 24칸 완료</b></div>
+        <div class="k-val">4<small>건 지정 대기</small></div>
+        <div class="k-sub"><span class="badge warn">오늘 연장 대기</span> 12/08 <b>18건 중 17건 완료</b>(R2026:R2036·R2038:R2043 v·N열 정렬) · 12/09 마감 보이는 4행 전부 R v · <b>보라색 8칸 완료</b></div>
         <div class="bar" style="background:#E7F6EF"><i style="width:9%; background:linear-gradient(90deg,#8FD8B8,#2E9E77)"></i></div>
       </article>
 
       <article class="card kpi" style="--accent:#D5442C; --soft:#FBE9E4">
         <div class="k-top">🐭 신규 광고 등록</div>
         <div class="k-val">11<small>건 등록</small></div>
-        <div class="k-sub"><span class="badge ok">AD열 v 11건</span> 643~647·649 + <b>651~655(12/07)</b> · 당근 설정 12/08 업로드필요 0 · 656행 이후 신규 없음</div>
+        <div class="k-sub"><span class="badge ok">AD열 v 11건</span> 643~647·649 + <b>651~655(12/07)</b> · 당근 설정 업로드필요 0 · <b>657~660 4건 등록 보류</b></div>
         <div class="bar" style="background:#FBF1DC"><i style="width:100%; background:linear-gradient(90deg,#F7CE7A,#E0A93B)"></i></div>
       </article>
 
@@ -573,12 +575,12 @@
       <article class="card kpi" style="--accent:var(--potato); --soft:var(--potato-soft)">
         <div class="k-top">🥔 총괄 직접 처리 · 남은 신규</div>
         <div class="k-val">8<small>건</small></div>
-        <div class="k-sub">발주시트 남은 신규 — 12/10 1 · 12/11 1 · 12/12 3 · 12/13 2 · 12/17 1 (+12/18 예시) — R v 7 · <b>업로드필요 1</b></div>
+        <div class="k-sub">발주시트 남은 신규 — 12/10 1 · 12/11 1 · 12/12 3 · 12/13 2 · 12/17 1 (+12/18 예시) — R v 7 · <b>업로드필요 5행(숨김)</b></div>
       </article>
 
       <article class="card kpi" style="--accent:var(--coin)">
         <div class="k-top">⏰ 다음 자동 체크</div>
-        <div class="k-val" id="kpi-next">12/09 <small>수 08:30</small></div>
+        <div class="k-val" id="kpi-next">12/10 <small>목 08:30</small></div>
         <div class="k-sub"><span class="badge ok">매일 08:30</span> 20만원 이하 시 강조 알람</div>
       </article>
     </div>
@@ -604,19 +606,19 @@
       <button class="hq-actor" type="button" data-member="carrot"
               style="--x:18.0%;--y:65.5%;--w:9.4%;--sway:7px;--d:-0.6s" aria-label="당근맨 — 담당자 카드로 이동">
         <span class="hq-body"><img src="assets/char-carrot-lg.webp" alt="" loading="lazy" decoding="async"></span>
-        <span class="hq-tip">12/08 연장 9행 대기</span>
+        <span class="hq-tip">12/09 연장 4행 대기</span>
         <span class="hq-name">🥕 당근맨</span>
       </button>
       <button class="hq-actor" type="button" data-member="coin"
               style="--x:62.0%;--y:43.5%;--w:11.1%;--sway:5px;--d:-2.2s" aria-label="머니체크맨 — 담당자 카드로 이동">
         <span class="hq-body"><img src="assets/char-purple-lg.webp" alt="" loading="lazy" decoding="async"></span>
-        <span class="hq-tip">비즈머니 1,396,770원</span>
+        <span class="hq-tip">비즈머니 1,371,130원</span>
         <span class="hq-name">💰 머니체크맨</span>
       </button>
       <button class="hq-actor" type="button" data-member="splinter"
               style="--x:67.0%;--y:77.0%;--w:10.2%;--sway:9px;--d:-3.1s" aria-label="신-스프린터사부 — 담당자 카드로 이동">
         <span class="hq-body"><img src="assets/char-splinter-lg.webp" alt="" loading="lazy" decoding="async"></span>
-        <span class="hq-tip">12/08 보라색 12행 완료</span>
+        <span class="hq-tip">12/09 보라색 4행 완료</span>
         <span class="hq-name">🐭 신-스프린터사부</span>
       </button>
       <button class="hq-actor" type="button" data-member="red"
@@ -635,6 +637,12 @@
         <span class="hq-tip">키워드 9개 발굴</span>
         <span class="hq-name">📰 에이프릴기자</span>
       </button>
+      <button class="hq-actor" type="button" data-member="mickey"
+              style="--x:88.0%;--y:82.0%;--w:8.2%;--sway:6px;--d:-0.9s" aria-label="미키마우스 — 담당자 카드로 이동">
+        <span class="hq-body"><img src="assets/char-mickey-lg.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="hq-tip">마시 테라 신규 대기</span>
+        <span class="hq-name">🐭 미키마우스</span>
+      </button>
       <button class="hq-hatch" id="hatchBtn" type="button" aria-haspopup="dialog" aria-controls="vaultModal"
               aria-label="지하본부 입장 — 비밀 파일함 열기" title="지하본부 입장 (파일함)">
         <span class="hq-hatch-ring" aria-hidden="true"></span>
@@ -651,6 +659,7 @@
         <span class="chip"><span class="ava xs" style="--soft:#FBE9E4"><img src="assets/char-red-sm.webp" alt=""></span><span class="swatch" style="background:#D5442C"></span>빨간 띠 · 라파엘로커팅맨 (모바일 카드 커팅)</span>
         <span class="chip"><span class="ava xs" style="--soft:#F1EAFB"><img src="assets/char-grape-sm.webp" alt=""></span><span class="swatch" style="background:var(--grape)"></span>보라 띠 · 보라색띠 연장맨 (캐시업 연장작업)</span>
         <span class="chip"><span class="ava xs" style="--soft:#FDF3DF"><img src="assets/char-april-sm.webp" alt=""></span><span class="swatch" style="background:var(--gold)"></span>노란 점프수트 · 에이프릴기자 (원부 키워드 발굴)</span>
+        <span class="chip"><span class="ava xs" style="--soft:#FDEBE9"><img src="assets/char-mickey-sm.webp" alt=""></span><span class="swatch" style="background:#2B2B2B"></span>검정 털 · 미키마우스 (마시 테라 신규 등록)</span>
       </div>
     </section>
 
@@ -664,11 +673,11 @@
           </div>
         </div>
         <p>발주시트 <b>로직의힘X당근리워드26년</b> 체크포인트 구간의 ‘연장’ 광고 실행 종료일시를 관리합니다.</p>
-        <p style="margin-top:8px; font-size:12px; color:var(--muted); line-height:1.6"><b>12/07 · 발주시트 2016~2025행 연장 10건</b> 실행 종료일시 저장·재확인 + <b>R2016:R2025 v</b> → 빈 2015행 삭제 · <b>N열 오름차순 정렬</b>(12/09×1 · 12/10×4 · 12/11×1 · 12/13×4 · 12/17×5).<br>오늘(12/08) 마감 <b>12행</b>은 미리 연장 3 · 연장 9 — 12행 전부 R v, B·K <b>24칸 보라색</b> 표시 완료. <b>12행은 총괄 지정 대기</b> · 다음 대상은 <b>12/09 마감 보이는 5행</b>(숨김 환불 1956 제외)입니다.</p>
+        <p style="margin-top:8px; font-size:12px; color:var(--muted); line-height:1.6"><b>12/08 오후 · 발주시트 2026~2043행 18건 중 17건</b> 실행 종료일시 저장·재확인 + <b>R2026:R2036·R2038:R2043 v</b> · <b>N열 오름차순 정렬</b>(12/12×8 · 12/13×1 · 12/18×3 · 12/19×1 · 12/20×5).<br><b>집앤콕(스토어변경)</b> 베개(<b>89468641707</b>)는 캐시업 메모에 MID 0건이라 총괄이 직접 처리했습니다. <b>앞으로는 상품 링크로 메모에 1건 나오면 그 광고로 연장 처리</b>하는 새 규칙(총괄 12/08 확정).<br>12/09 마감 <b>보이는 4행</b>(1933·1955·1956·2014)은 전부 R v · B·K 8칸 보라색 완료 → <b>연장 지정 대기</b>. 다음 대상은 <b>12/10 마감 보이는 17행</b>입니다.</p>
         <div class="m-meta">
-          <span class="badge ok">12/07 연장 10건 완료</span>
-          <span class="badge ok">12/08 보라색 12행 완료</span>
-          <span class="badge warn">12/08 연장 12행 대기</span>
+          <span class="badge ok">12/08 17건 연장 완료</span>
+          <span class="badge ok">12/09 보라색 4행 완료</span>
+          <span class="badge warn">12/09 연장 4행 대기</span>
         </div>
       </article>
 
@@ -681,9 +690,9 @@
           </div>
         </div>
         <p>캐시업 기프티쇼 비즈머니(<b>giftishowBiz</b>) 잔액을 <b>매일 오전 08:30</b>에 자동으로 확인하고 매일 알림으로 보고합니다.</p>
-        <p style="margin-top:8px; font-size:12px; color:var(--muted); line-height:1.6">12/08 08:35 · ‘잔액 가져오기’ 갱신 후 <b>1,396,770원</b> 확인(마지막수정시간 08:35:35). 12/07 1,474,120원 대비 <b>−77,350원</b>. 화요일이고 12/09도 영업일이라 휴일 기준 대상 아님 — 20만원 기준 <b>+1,196,770원</b>, 하루 30만원 기준 약 <b>4.6일치 여유 → 오늘 충전 불필요</b>.</p>
+        <p style="margin-top:8px; font-size:12px; color:var(--muted); line-height:1.6">12/09 08:32 · ‘잔액 가져오기’ 갱신 후 <b>1,371,130원</b> 확인(마지막수정시간 08:32:18). 12/08 1,396,770원 대비 <b>−25,640원</b>. 수요일이고 12/10도 영업일이라 휴일 기준 대상 아님 — 20만원 기준 <b>+1,171,130원</b>, 하루 30만원 기준 약 <b>4.5일치 여유 → 오늘 충전 불필요</b>.</p>
         <div class="m-meta">
-          <span class="badge ok">1,396,770원 · 여유</span>
+          <span class="badge ok">1,371,130원 · 여유</span>
           <span class="badge ok">매일 08:30</span>
         </div>
       </article>
@@ -699,8 +708,8 @@
         <p>발주시트의 <b>신규 · 추가(증량)</b> 건을 직접 처리하고, 여섯 담당자의 진행을 총괄합니다.</p>
         <div class="m-meta">
           <span class="badge" style="background:var(--potato-soft); color:var(--potato)">발주시트 남은 신규 8건 (12/10 1 · 12/11 1 · 12/12 3 · 12/13 2 · 12/17 1)</span>
-          <span class="badge" style="background:var(--potato-soft); color:var(--potato)">발주시트 R 1880 메디테크 업로드필요 1행 (3일째)</span>
-          <span class="badge" style="background:var(--potato-soft); color:var(--potato)">12/07 마감 17행 연장완료 12 · 종료 5</span>
+          <span class="badge" style="background:var(--potato-soft); color:var(--potato)">발주시트 R 업로드필요 5행(전부 숨김) · 코지웰 2건 업로드완료</span>
+          <span class="badge" style="background:var(--potato-soft); color:var(--potato)">12/08 연장 18건 중 1건(89468641707) 직접 처리</span>
         </div>
       </article>
 
@@ -714,10 +723,10 @@
         </div>
         <p><b>당근 설정</b> 시트의 <b>AD열 = 업로드필요</b> 행을 찾아 캐시업에 신규·기존 광고로 등록하고 <b>v</b> 체크합니다.</p>
         <p style="margin-top:8px; font-size:12px; color:var(--muted); line-height:1.6">키워드는 <b>W열 40개</b>에서 12개 — 일반·짧은 키워드부터 채우고, <b>스토어명</b>·<b>최저가/순위/비교</b>·<b>너무 긴</b> 키워드는 후순위로 미룹니다.</p>
-        <p style="margin-top:8px; font-size:12px; color:#8A4A1D; line-height:1.6"><b>12/07 · 당근 설정 651~655행 5건 등록</b> — 651 메디컬랩 목견인기(<b>신규</b> · 일 100 · 12/11) · 652 닥터웰스 무지외반증교정기(<b>재사용 갱신</b> · 일 50 · 12/17) · 653 베개 날다 베개(<b>옛 광고 재사용</b> · 일 50 · 12/13) · 654 메디테크 손목보호대(<b>연장(증량)</b> · 일 100 · 12/17) · 655 슈프제 침구청소기(<b>연장(감소)</b> · 일 50 · 12/13) → <b>AD651:AD655 v</b> · 발주시트 <b>R2021</b>·<b>R2017</b> v.<br><b>라파엘로와 협업</b> · 라파엘로가 키워드로 네이버 모바일 쇼핑에서 상품카드를 찾아 <b>스크린샷</b>과 <b>대표 썸네일 URL</b>을 주면, <b>광고내용&amp;방법</b>의 ‘쇼핑몰 :’ 글자 위에 이미지를 넣고 <b>정답1</b>(products/ 뒤 숫자)·<b>정답2</b>(#REVIEW)·<b>힌트이미지</b>에 넣습니다.<br><b>12/05 00:43</b> · 당근 설정 <b>649행 르젠</b> 첫 <b>원부(가격비교)</b> 신규 등록 — 광고상태 <b>🐤 정상</b> · 일 최대 <b>30</b> · 키워드 <b>6개</b> · <b>AD649 v</b> · 원부 카드 412×153 캡처. 문서 <code>6b12dc4b0c16412424b625ee</code>.<br><b>12/05 14:56</b> · <b>알림받기(구 스토어찜)</b> 테스트 등록(마시2114 티와이) → <b>6초 뒤 즉시 광고 종료</b> · 문서 <code>6b13a6aa2b40ef62d682b697</code> · 일 30/총 230 · 종료 12/31 · 등록 절차 검증 완료.<br><b>12/04</b> · <b>❤️ 상품찜(외부)</b> 첫 등록 — 마시2115 티와이3 230명(일 30) 가동 중. 정상 643~647 5건 + 649 르젠 + 651~655 5건 = <b>AD v 11건</b>.</p>
+        <p style="margin-top:8px; font-size:12px; color:#8A4A1D; line-height:1.6"><b>12/09 · 당근 설정 657~660 4건 등록 보류</b> — 657 Rrt Logis 거치대 1,000발주 · 658 무선충전기 1,000 · 659 보조배터리 400 · 660 멀티스토어119 차량용 거치대 500 (전부 시작 12/09 · 마감 12/11, AD 공란). <b>총괄 지시로 등록은 멈춤</b>.<br><b>12/07 · 651~655행 5건 등록</b> — 651 메디컬랩(<b>신규</b>) · 652 닥터웰스(재사용) · 653 베개 날다(재사용) · 654 메디테크(연장(증량)) · 655 슈프제(연장(감소)) → <b>AD651:AD655 v</b> · 발주시트 <b>R2021</b>·<b>R2017</b> v.<br><b>라파엘로와 협업</b> · 라파엘로가 키워드로 네이버 모바일 쇼핑에서 상품카드를 찾아 <b>스크린샷</b>과 <b>대표 썸네일 URL</b>을 주면, <b>광고내용&amp;방법</b>의 ‘쇼핑몰 :’ 글자 위에 이미지를 넣고 <b>정답1</b>(products/ 뒤 숫자)·<b>정답2</b>(#REVIEW)·<b>힌트이미지</b>에 넣습니다.<br><b>12/05 00:43</b> · 당근 설정 <b>649행 르젠</b> 첫 <b>원부(가격비교)</b> 신규 등록 — 광고상태 <b>🐤 정상</b> · 일 최대 <b>30</b> · 키워드 <b>6개</b> · <b>AD649 v</b> · 원부 카드 412×153 캡처. 문서 <code>6b12dc4b0c16412424b625ee</code>.<br><b>12/05 14:56</b> · <b>알림받기(구 스토어찜)</b> 테스트 등록(마시2114 티와이) → <b>6초 뒤 즉시 광고 종료</b> · 문서 <code>6b13a6aa2b40ef62d682b697</code> · 일 30/총 230 · 종료 12/31 · 등록 절차 검증 완료.<br><b>12/04</b> · <b>❤️ 상품찜(외부)</b> 첫 등록 — 마시2115 티와이3 230명(일 30) 가동 중. 정상 643~647 5건 + 649 르젠 + 651~655 5건 = <b>AD v 11건</b>.</p>
         <div class="m-meta">
           <span class="badge ok">11건 등록 · AD v</span>
-          <span class="badge ok">12/07 651~655</span>
+          <span class="badge warn">657~660 등록 보류</span>
           <span class="badge ok">상품찜 1건</span>
         </div>
       </article>
@@ -748,7 +757,7 @@
           </div>
         </div>
         <p><b>캐시업연장건처리</b> 시트의 상품 링크(<b>products/</b> 뒤 상품번호)를 캐시업 <b>메모</b>로 검색해 <b>실행 종료일시</b>만 시트 일정에 맞춰 연장합니다.</p>
-        <p style="margin-top:8px; font-size:12px; color:var(--muted); line-height:1.6">12/01 · 4건 완료 — 점보롤(<b>645691616</b>) · 핸드워시리필5L(<b>13676409866</b>) · 페이퍼타올(<b>4444383329</b>) → <b>12/11</b>, 골프트로피 순금(<b>6862030858</b>) → <b>12/31</b>. 12/02 · <b>1939 바로핏 연장(감소)</b> 캐시업 저장 완료.<br>12/04~12/08 · 새 요청 없음 · 신규 요청 대기.</p>
+        <p style="margin-top:8px; font-size:12px; color:var(--muted); line-height:1.6">12/01 · 4건 완료 — 점보롤(<b>645691616</b>) · 핸드워시리필5L(<b>13676409866</b>) · 페이퍼타올(<b>4444383329</b>) → <b>12/11</b>, 골프트로피 순금(<b>6862030858</b>) → <b>12/31</b>. 12/02 · <b>1939 바로핏 연장(감소)</b> 캐시업 저장 완료.<br>12/09 · 새 연장 요청 없음 · <b>캐시업연장건처리</b> 탭은 12/08 17:44에 <b>8행</b>(종료 4 MM러브123 · 신규 4 Rrt Logis/멀티스토어119)으로 교체됨 — 신규 등록 4건과 짝을 이루는 구조입니다.</p>
         <div class="m-meta">
           <span class="badge ok">4/4 완료</span>
           <span class="badge" style="background:var(--grape-soft); color:var(--grape)">12/11 3건 · 12/31 1건</span>
@@ -764,11 +773,27 @@
           </div>
         </div>
         <p><b>작업키워드2</b>(시트의 메인 키워드)를 <b>반드시</b> 넣고, <b>products</b> 주소의 상품명에서 한글 단어 1~3개를 붙여 네이버 쇼핑에서 <b>10위권</b>에 드는 검색어를 찾아냅니다. <b>catalog</b> 주소가 있으면 그 <b>원부(가격비교) 순위</b>를 먼저 봅니다.</p>
-        <p style="margin-top:8px; font-size:12px; color:var(--muted); line-height:1.6"><b>12/05 첫 출동</b> · 르젠 원부 키워드 <b>4개</b> — 의료용 가열식가습기 <b>1위</b> · 퓨어미스트 가열식가습기 <b>1위</b> · 르젠 가열식가습기 <b>4위</b> · 316 스테인리스 가열식가습기 <b>10위</b> → 649행 광고 키워드 6개에 반영.<br>이어 <b>콤비기프트 금속패</b>(MID 58767156224) <b>5개</b> — 원형 금속패 1위 · 금속패 감사패 1위 · 원형 금속패 감사패 1위 · 금속패 각인 4위 · 콤비기프트 금속패 7위.<br>규칙 · 상품당 <b>5분</b>·<b>5~10개</b>, 못 채우면 도움 요청 · <b>영문·숫자가 들어간 단어는 조합에서 제외</b>하고 한글 단어만.</p>
+        <p style="margin-top:8px; font-size:12px; color:var(--muted); line-height:1.6"><b>12/05 첫 출동</b> · 르젠 원부 키워드 <b>4개</b> — 의료용 가열식가습기 <b>1위</b> · 퓨어미스트 가열식가습기 <b>1위</b> · 르젠 가열식가습기 <b>4위</b> · 316 스테인리스 가열식가습기 <b>10위</b> → 649행 광고 키워드 6개에 반영.<br>이어 <b>콤비기프트 금속패</b>(MID 58767156224) <b>5개</b> — 원형 금속패 1위 · 금속패 감사패 1위 · 원형 금속패 감사패 1위 · 금속패 각인 4위 · 콤비기프트 금속패 7위.<br><b>12/09부터</b> <b>마시 테라 발주용(미키마우스)</b> 탭 역시 <b>F열 메인키워드</b>+<b>G열 링크</b>(원부 I열 우선)로 같은 방식 발굴해 <b>E열 작업키워드1</b>을 채우고, 그 뒤 🐭 미키마우스가 신규 등록합니다.<br>규칙 · 상품당 <b>5분</b>·<b>5~10개</b>, 못 채우면 도움 요청 · <b>영문·숫자가 들어간 단어는 조합에서 제외</b>하고 한글 단어만.</p>
         <div class="m-meta">
           <span class="badge ok">키워드 9개</span>
           <span class="badge ok">원부 우선</span>
-          <span class="badge" style="background:#FDF3DF; color:#8A5A2B">3D 피규어 지하본부 보관</span>
+          <span class="badge" style="background:#FDF3DF; color:#8A5A2B">미키마우스 탭도 담당</span>
+        </div>
+      </article>
+      <article class="card member" id="member-mickey" style="--accent:#D5442C; --soft:#FDEBE9">
+        <div class="m-head">
+          <div class="avatar"><img src="assets/char-mickey-sm.webp" alt="미키마우스"></div>
+          <div>
+            <h3>미키마우스</h3>
+            <div class="role">🐭 검정 털 · 빨간 자켓 · 마시 테라 발주용 신규 등록 (12/09 합류)</div>
+          </div>
+        </div>
+        <p><b>마시 테라 발주용(미키마우스)</b> 시트에 새 행이 올라오면, <b>📰 에이프릴기자</b>가 <b>F열 메인키워드</b>와 <b>G열 단일 링크</b>(원부 <b>I열</b> 우선)로 <b>E열 작업키워드1</b>을 먼저 찾고, 그다음 미키마우스가 캐시업에 신규 등록합니다.</p>
+        <p style="margin-top:8px; font-size:12px; color:var(--muted); line-height:1.6">등록 기준 · <b>V열 메모</b>(<code>마시_…</code>) · <b>U열 종료일</b> · <b>W열 키워드</b> · <b>AD열 <code>v</code></b> 체크. 현재 3행 <b>르젠</b> 예시만 있고(AD <code>v</code>) <b>4행 이후 새 행 없음</b> — 신규 요청을 기다립니다.<br>신-스프린터사부가 <b>당근 설정</b> 탭을 맡는 것과 달리, 미키마우스는 <b>마시 테라 발주용</b> 탭만 봅니다.</p>
+        <div class="m-meta">
+          <span class="badge ok">12/09 본부 합류</span>
+          <span class="badge" style="background:#FDEBE9; color:#B4322A">마시 테라 발주용</span>
+          <span class="badge" style="background:#FDEBE9; color:#B4322A">신규 대기 0건</span>
         </div>
       </article>
     </div>
@@ -776,12 +801,12 @@
     <section class="card" style="margin-bottom:18px" id="adStatus">
       <div class="card-h">
         <h2><span class="ava" style="--soft:#FBEFE0"><img src="assets/char-splinter-sm.webp" alt=""></span>신-스프린터사부 · 신규 광고 등록 현황</h2>
-        <span class="hint">발주시트 643~655행 · 당근 설정 AD v 11건 · 12/08 656행 이후 신규 없음</span>
+        <span class="hint">당근 설정 643~660행 · AD v 11건 · 657~660 4건 등록 보류 · 마시 테라(미키마우스) 3행</span>
       </div>
       <div class="card-b">
         <div class="bar" style="background:#FBF1DC"><i style="width:100%; background:linear-gradient(90deg,#F7CE7A,#E0A93B)"></i></div>
         <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin:7px 0 14px">
-          <span>12/03 5건 + 12/05 1건 + 12/07 5건 · AD열 v 11건</span><span>AD 업로드필요 0건 · R 617~624 참고</span>
+          <span>12/03 5건 + 12/05 1건 + 12/07 5건 · AD열 v 11건</span><span>AD 업로드필요 0건 · 657~660 대기 · R 617~624 참고</span>
         </div>
         <div class="adgrid">
           <div class="adrow"><span class="rno">643</span><span class="nm">청송홈골농원 · 사과</span><span class="st">수정 · 12/05</span></div>
@@ -797,7 +822,10 @@
           <div class="adrow"><span class="rno">655</span><span class="nm">슈프제 · 침구청소기</span><span class="st">연장(감소) · 12/13</span></div>
         </div>
         <div style="margin-top:10px; padding:11px 13px; border-radius:12px; background:#F8FAF9; border:1px solid #E6EFE9; font-size:12.5px; color:#3A7A5E; font-weight:600; line-height:1.7">
-          <b>12/08 10:00 확인</b> · <code>당근 설정</code> 마지막 데이터 행은 <b>655 슈프제</b>(AD열 v)이고 <b>656행 이후 신규 없음</b>, <b>AD열 <code>업로드필요</code> 0건</b>. 12/07 651~655 5건이 새로 올라와 처리했고, 키워드·카드·종료일시는 위 표대로입니다. R열 <code>업로드필요</code>가 <b>617~624 8행</b>(11/30 신규 · 코지웰 2 · 메디테크 · 아웃팅21 2 · 빨강리본 · 닥터팜 · 청송홈골농원)에 남아 있으나 AD열은 모두 v — 시트 정리용 참고 사항입니다.
+          <b>12/09 10:00 확인</b> · <code>당근 설정</code> 마지막 데이터 행은 <b>660 멀티스토어119</b>이고, <b>657~660 4건</b>(Rrt Logis 3 · 멀티스토어119 1 · 시작 12/09 · 마감 12/11)이 <b>AD 공란으로 대기</b> 중입니다. <b>총괄 지시로 등록은 보류</b>. <b>AD열 <code>업로드필요</code> 0건</b>이고, 12/07 651~655 5건은 위 표대로 등록했습니다. R열 <code>업로드필요</code>는 <b>발주시트 5행</b>(1869 청송홈골농원 · 1872·1874 아웃팅21 · 1873 빨강리본 · 1875 닥터팜 — 전부 숨김)이 남았고, 코지웰 1870·1871 2건은 12/09에 <b>업로드완료</b>로 바꿨습니다.
+        </div>
+        <div style="margin-top:10px; padding:11px 13px; border-radius:12px; background:#F8FAF9; border:1px solid #E6EFE9; font-size:12.5px; color:#3A7A5E; font-weight:600; line-height:1.7">
+          <b>🐭 미키마우스 · 마시 테라 발주용</b> · <code>마시 테라 발주용(미키마우스)</code> 탭(<code>gid=1184073180</code>) 3행 <b>르젠</b> 예시만 있고 4행 이후 새 행 없음. 새 행이 올라오면 <b>에이프릴기자</b>가 F열 메인키워드 + G열 링크(원부 I열 우선)로 E열 작업키워드1을 찾고, <b>미키마우스</b>가 V열 메모(<code>마시_…</code>)·U열 종료일·W열 키워드 기준으로 신규 등록하고 <b>AD열 v</b>를 적습니다.
         </div>
         <div style="margin-top:12px; padding:11px 13px; border-radius:12px; background:#FFF6EC; font-size:12.5px; color:#8A5A2B; font-weight:600; line-height:1.6">
           <b>12/05 00:43 완료</b> · 649 르젠(<b>7406607504</b>) <b>경우 2 신규 등록</b> — 광고상태 <b>🐤 정상</b>(오늘 시작 건) · 카테고리 퀴즈/퀴즈 브라우저 · 우선순위 <b>96</b> · 일 최대 실행 <b>30</b>(메모 <code>0+0+30+150(1NEXT)+100(50:TH)</code>) · 실행 종료 <b>2026-12-05 23:59:59</b> · 정답1 <b>7406607504</b> / 정답2 <b>#REVIEW</b> · 키워드 <b>6개</b> · URL랜덤데이터 3항목. <b>AD649 v</b> 재조회 확인.
@@ -860,46 +888,38 @@
     <section class="card" style="margin-bottom:18px" id="vaultStatus">
       <div class="card-h">
         <h2>🕳️ 지하본부 파일함 · 구글 드라이브 연동</h2>
-        <span class="hint">Apps Script <code>/exec</code> 연결 완료 · 최근 추가 12/05 CSV 143건 · 12/08 새 파일 없음</span>
+        <span class="hint">Apps Script <code>/exec</code> 연결 완료 · 12/08 미키마우스 3D 2장 + 롯3형제 3개 · 12/09 새 파일 없음</span>
       </div>
       <div class="card-b">
         <div class="rules" style="margin-top:0">
           <div class="rule"><span class="k" style="background:#E7F6EF; color:#3A7A5E">연결</span><span>드라이브 폴더 <b>캐시업 지하본부 파일함</b> + Apps Script 웹앱 <code>/exec</code>를 <b>모든 사용자</b> 액세스로 배포 → 목록·업로드·다운로드·삭제 왕복 테스트 통과. 모달 <b>⚙️ 연결 설정</b>에 URL·비밀키를 넣으면 바로 사용.</span></div>
           <div class="rule"><span class="k" style="background:#F1EAFB; color:#7C4DBE">첫 대조</span><span><b>롯3형제 vs 캐시업</b> 전수 대조(캐시업 115개 광고 · 넥스트 193 · 라이튼 42 · 쎄다 53행) — 미등록 실행 <b>라이튼 3건</b>(주식회사 도장마트), 초과 실행 <b>코랙코리아 선반 1건</b>(7NEXT+1TH → 넥스트 8), 미달 3건(멀티스토어119 · 뉴트리케이 알부민 · 에어렉스 제빙기).</span></div>
-          <div class="rule"><span class="k" style="background:#FDF3DF; color:#8A5A2B">보관</span><span><b>12/05 22:17 추가</b> · <a href="https://drive.google.com/file/d/19IDilJWlWtf6BA8v3iLHr71voHSoOTsj/view" target="_blank" rel="noopener" style="color:#8A5A2B"><code>cashup_quiz_practice_1205.csv</code></a>(77,671B · 퀴즈 광고 143건 = 정상 5 · 종료 138) · <code>april-reporter-3d.png</code> · 12/04 엑셀 4개(<code>slot12041657.xlsx</code> 넥스트 · <code>lightn12041657.xlsx</code> 라이튼 · <code>20261204_엑셀 쎄다 다운로드_terracemktl.xlsx</code> 쎄다 · <code>26261204 당근광고라이브체크.xlsx</code>)</span></div>
+          <div class="rule"><span class="k" style="background:#FDF3DF; color:#8A5A2B">보관</span><span><b>12/08 추가</b> · <a href="https://drive.google.com/file/d/1d-4QyFK6b-dVx69HQ6Kl81lC2w4Wo24_/view" target="_blank" rel="noopener" style="color:#8A5A2B"><code>mickey-black-red-3d.png</code></a>·<a href="https://drive.google.com/file/d/1_luKwj40rWxIbchqWBytg6LQNpR0l_7l/view" target="_blank" rel="noopener" style="color:#8A5A2B"><code>mickey-mouse-3d.png</code></a>(미키마우스 3D) · 롯3형제 목록(<code>쎄다</code> 51행 · <code>lightn12081643</code> 36행 · <code>slot12081644</code> 4행). <b>12/05</b> · <code>cashup_quiz_practice_1205.csv</code>(77,671B · 퀴즈 광고 143건 = 정상 5 · 종료 138) · <code>april-reporter-3d.png</code> · 12/04 엑셀 4개</span></div>
         </div>
       </div>
     </section>
 
     <section class="card" style="margin-bottom:18px" id="todayPurple">
       <div class="card-h">
-        <h2><span class="ava" style="--soft:#FBEFE0"><img src="assets/char-splinter-sm.webp" alt=""></span>🐭 오늘연장필요 보라색 표시 · 12/08(화)</h2>
-        <span class="hint">발주시트 12/08 마감 12행 24칸 완료 · 일반 평일 기준 · 다음 12/09(수) 08:00</span>
+        <h2><span class="ava" style="--soft:#FBEFE0"><img src="assets/char-splinter-sm.webp" alt=""></span>🐭 오늘연장필요 보라색 표시 · 12/09(수)</h2>
+        <span class="hint">발주시트 12/09 마감 4행 8칸 완료 · 일반 평일 기준 · 다음 12/10(목) 08:00 (보이는 17행)</span>
       </div>
       <div class="card-b">
         <div class="adgrid">
-          <div class="adrow" style="grid-column:1/-1; background:#F7F1FF; border-color:#E6DAFB; font-weight:800; color:#5B45A8">발주시트 12/08 (화) 마감 12행 = 미리 연장 3 · 연장 9 · 2,700발주 — B·K 24칸 #9900FF 적용</div>
-          <div class="adrow"><span class="rno">1804</span><span class="nm">세렌디피티초이스</span><span class="st">미리 연장 200</span></div>
-          <div class="adrow"><span class="rno">1805</span><span class="nm">세렌디피티초이스</span><span class="st">미리 연장 400</span></div>
-          <div class="adrow"><span class="rno">1806</span><span class="nm">건파파0201</span><span class="st">미리 연장 300</span></div>
-          <div class="adrow"><span class="rno">1983</span><span class="nm">집앤콕</span><span class="st">연장 200</span></div>
-          <div class="adrow"><span class="rno">1984</span><span class="nm">집앤콕</span><span class="st">연장 200</span></div>
-          <div class="adrow"><span class="rno">1985</span><span class="nm">집앤콕(스토어변경)</span><span class="st">연장 200</span></div>
-          <div class="adrow"><span class="rno">1986</span><span class="nm">플로우민</span><span class="st">연장 200</span></div>
-          <div class="adrow"><span class="rno">1987</span><span class="nm">닥터하르</span><span class="st">연장 200</span></div>
-          <div class="adrow"><span class="rno">1988</span><span class="nm">랩온랩</span><span class="st">연장 200</span></div>
-          <div class="adrow"><span class="rno">1989</span><span class="nm">멜로우네이쳐</span><span class="st">연장 200</span></div>
-          <div class="adrow"><span class="rno">1990</span><span class="nm">지엔랩</span><span class="st">연장 200</span></div>
-          <div class="adrow"><span class="rno">1991</span><span class="nm">랩온랩</span><span class="st">연장 200</span></div>
+          <div class="adrow" style="grid-column:1/-1; background:#F7F1FF; border-color:#E6DAFB; font-weight:800; color:#5B45A8">발주시트 12/09 (수) 마감 4행 — 전부 연장 · B·K 8칸 #9900FF 적용</div>
+          <div class="adrow"><span class="rno">1933</span><span class="nm">고고현수막 · 2855985607</span><span class="st">연장</span></div>
+          <div class="adrow"><span class="rno">1955</span><span class="nm">한일의료기 공식인증몰 · 12477577185</span><span class="st">연장</span></div>
+          <div class="adrow"><span class="rno">1956</span><span class="nm">한일의료기몰 · 4996454331</span><span class="st">연장</span></div>
+          <div class="adrow"><span class="rno">2014</span><span class="nm">브랜드파트너 · 12356257432</span><span class="st">연장</span></div>
         </div>
         <div style="margin-top:12px; padding:11px 13px; border-radius:12px; background:#FFF6EC; font-size:12.5px; color:#8A5A2B; font-weight:600; line-height:1.7">
-          <b>오늘(12/08) 발주시트 마감 12행 = 2,700발주</b> · 12행 모두 K열 <code>오늘연장필요!</code> · B열이 <code>미리 연장</code> 3행(1804~1806) · <code>연장</code> 9행(1983~1991)이고 <b>R열은 전부 v</b>입니다. 숨긴 행 1,880개 중 <code>오늘연장필요!</code>는 <b>0건</b>이라 제외된 대상이 없고, 보이는 <code>N일 남음</code> 109행은 12/9 이후 마감이라 대상이 아닙니다. 보이는 행 중 남은 R <code>업로드필요</code>는 <b>발주시트 1880행 메디테크 공식몰</b>(신규 200발주 · 12/10 마감) 1건입니다.
+          <b>오늘(12/09) 발주시트 마감 4행</b> · 네 행 모두 K열 <code>오늘연장필요!</code> · B열 <code>연장</code>이고 <b>R열은 전부 v</b>입니다. 06:50 완료행 정리 뒤 숨김 구간은 <b>6~1931행 한 덩어리</b>이고, 숨긴 1,926행 중 <code>오늘연장필요!</code>는 <b>0건</b>이라 제외된 대상이 없습니다. 오늘 마감인 숨김 행 2개는 이미 처리된 건입니다 — <b>발주시트 1806행 건파파0201</b>(<code>연장완료</code>) · <b>1904행 21세기</b>(<code>환불</code>). 내일(12/10) 마감은 <b>22행</b>(보이는 17행)입니다.
         </div>
         <div style="margin-top:8px; padding:11px 13px; border-radius:12px; background:var(--mint-soft); font-size:12.5px; color:#2B7A5E; font-weight:600; line-height:1.7">
-          <b>12/08 완료</b> · 숨기지 않은 행 중 K열 <code>오늘연장필요!</code>이고 B열이 <code>연장완료</code>·<code>종료</code>·<code>환불종료</code>가 아닌 <b>12행</b>을 확정해 <b>B·K열 24칸</b>을 <b>#9900FF</b> 배경 + 흰 글자로 칠했습니다. 재export 검증 — 대상 12/12행 서식 일치, 값·수식·숨김 변화 <b>0건</b>, 대상 외 B·K 서식 변화 0건. 읽기 쿼터 429가 반복돼 K열은 <code>sheets format</code>, B <code>1983:1991</code>은 재시도, B <code>1804:1806</code>은 읽기가 필요 없는 <code>sheets batch-request</code>(repeatCell · 서식 필드만)로 마쳤습니다. 다음 실행은 <b>12/09(수) 08:00</b> — 그날 마감은 보이는 <b>5행</b>(숨김 1956 환불 제외)입니다.
+          <b>12/09 완료</b> · 숨기지 않은 행 중 K열 <code>오늘연장필요!</code>이고 B열이 <code>연장완료</code>·<code>종료</code>·<code>환불종료</code>가 아닌 <b>4행</b>을 확정해 <b>B·K열 8칸</b>을 <b>#9900FF</b> 배경 + 흰 글자로 칠했습니다. <code>sheets batch-request</code>(repeatCell) 1회 성공 — 서식 필드만 지정해 굵기 등 다른 서식은 그대로 뒀습니다. 재export 검증 — 대상 8칸 색 일치, 값·수식·숨김 변화 <b>0건</b>. 다음 실행은 <b>12/10(목) 08:00</b> — 그날 마감은 보이는 <b>17행</b>입니다.
         </div>
         <div style="margin-top:8px; padding:11px 13px; border-radius:12px; background:#FFF9F2; border:1px solid #F3E2CC; font-size:12.5px; color:#8A4A1D; font-weight:600; line-height:1.7">
-          <b>연장 실행은 자동이 아닙니다</b> · 캐시업 연장·신규 광고는 자동 실행하지 않고 <b>총괄이 직접 지정할 때만</b> 진행합니다. 12/08 마감 연장 <b>12행</b>(연장 9 + 미리 연장 3)은 <b>지정 대기</b>입니다. <b>미리 연장 행도 보라색 대상에 포함</b>하기로 확정(12/08 총괄 확인)했고, <b>B열 <code>연장완료</code>·<code>종료</code>·<code>환불종료</code> 행과 숨긴 행은 제외</b> 규칙은 그대로입니다.
+          <b>연장 실행은 자동이 아닙니다</b> · 캐시업 연장·신규 광고는 자동 실행하지 않고 <b>총괄이 직접 지정할 때만</b> 진행합니다. 12/09 마감 연장 <b>4행</b>(1933 고고현수막 · 1955 한일의료기 공식인증몰 · 1956 한일의료기몰 · 2014 브랜드파트너)은 <b>지정 대기</b>입니다. <b>미리 연장 행도 보라색 대상에 포함</b>하는 규칙과, <b>B열 <code>연장완료</code>·<code>종료</code>·<code>환불종료</code> 행 및 숨긴 행 제외</b> 규칙은 그대로입니다.
         </div>
       </div>
     </section>
@@ -907,14 +927,14 @@
     <section class="card">
       <div class="card-h">
         <h2>📅 마감 캘린더</h2>
-        <span class="hint">12/08 12(보라색 완료) · 12/09 5 · 12/10 20 · 12/13 21 · 연장맨 4건·총괄 신규 8건 별도</span>
+        <span class="hint">12/08 12(연장완료·숨김) · 12/09 4(보라색 완료) · 12/10 22 · 12/13 21 · 연장맨 4건·총괄 신규 8건 별도</span>
       </div>
       <div class="card-b">
         <div class="timeline">
           <div class="tl"><div class="d">12/07 월</div><div class="n">17</div><div class="t">연장완료 12 · 종료 5<br>보라색 34칸 완료 · 연장 10건 완료</div></div>
-          <div class="tl hot"><div class="d">12/08 화</div><div class="n">12</div><div class="t">미리 연장 3 · 연장 9<br>보라색 24칸 완료 · 지정 대기</div></div>
-          <div class="tl"><div class="d">12/09 수</div><div class="n">5</div><div class="t">한일의료기 2 · 고고현수막<br>건파파0201 · 브랜드파트너</div></div>
-          <div class="tl"><div class="d">12/10 목</div><div class="n">20</div><div class="t">세렌디피티 3 · 메디테크 2 · 메디컬랩 2<br>바로핏 2 · 제로가드 2 · 크리스마스 4 등</div></div>
+          <div class="tl"><div class="d">12/08 화</div><div class="n">12</div><div class="t">미리 연장 3 · 연장 9<br>전부 연장완료 · 12/09 06:50 정리로 숨김</div></div>
+          <div class="tl hot"><div class="d">12/09 수</div><div class="n">4</div><div class="t">고고현수막 · 한일의료기 2 · 브랜드파트너<br>보라색 8칸 완료 · 연장 4행 대기</div></div>
+          <div class="tl"><div class="d">12/10 목</div><div class="n">22</div><div class="t">메디테크 2 · 메디컬랩 2 · 바로핏 2 · 제로가드 2<br>빨강리본 2 · 아웃팅21 2 등 (보이는 17행)</div></div>
           <div class="tl"><div class="d">12/11 금</div><div class="n">17</div><div class="t">멀티스토어119 5 · MM러브123 4<br>프레시라벨 2 · 메디컬랩 신규 1 (+연장맨 3 별도)</div></div>
           <div class="tl"><div class="d">12/12 토</div><div class="n">6</div><div class="t">신규 3(바로핏공식몰·바른의료기·메디컬랩)<br>신일기업 · 목초농장 · 산들찬</div></div>
           <div class="tl"><div class="d">12/13 일</div><div class="n">21</div><div class="t">12/03 연장 15건(1961~1975) · 신규 2<br>· 슈프제 연장(감소) · 신일가전 2 · 환불 1</div></div>
@@ -922,8 +942,8 @@
           <div class="tl"><div class="d">12/15 화</div><div class="n">12</div><div class="t">뉴트리케이 6 · 세렌디피티 2<br>건파파0201 · 메디컬랩 · 바른의료기 · 청송홈골농원</div></div>
           <div class="tl"><div class="d">12/16 수</div><div class="n">2</div><div class="t">신일기업 · 비타노바</div></div>
           <div class="tl"><div class="d">12/17 목</div><div class="n">5</div><div class="t">닥터웰스 신규 · 메디테크 연장(증량)<br>신일테이프 · 바로핏공식몰 · 바로핏</div></div>
-          <div class="tl"><div class="d">🟣 연장맨</div><div class="n">4</div><div class="t">12/11 3건 · 12/31 1건<br>12/04~08 새 요청 없음</div></div>
-          <div class="tl"><div class="d">🥔 총괄</div><div class="n">8</div><div class="t">발주시트 남은 신규 8건<br>R 1880 업로드필요 1행</div></div>
+          <div class="tl"><div class="d">🟣 연장맨</div><div class="n">4</div><div class="t">12/11 3건 · 12/31 1건<br>12/04~09 새 요청 없음</div></div>
+          <div class="tl"><div class="d">🥔 총괄</div><div class="n">8</div><div class="t">발주시트 남은 신규 8건<br>업로드필요 5행(숨김)</div></div>
         </div>
       </div>
     </section>
@@ -932,11 +952,11 @@
   <!-- ══════════ 작업 보드 ══════════ -->
   <section id="panel-board" role="tabpanel" aria-labelledby="tab-board" hidden>
     <div class="filters">
-      <button class="fbtn" data-filter="all" aria-pressed="true">전체 <b>84</b></button>
-      <button class="fbtn" data-filter="done" aria-pressed="false">완료 <b>70</b></button>
-      <button class="fbtn" data-filter="wait" aria-pressed="false">AD v 대기 <b>0</b></button>
+      <button class="fbtn" data-filter="all" aria-pressed="true">전체 <b>86</b></button>
+      <button class="fbtn" data-filter="done" aria-pressed="false">완료 <b>76</b></button>
+      <button class="fbtn" data-filter="wait" aria-pressed="false">AD v 대기 <b>4</b></button>
       <button class="fbtn" data-filter="own" aria-pressed="false">총괄 <b>2</b></button>
-      <button class="fbtn" data-filter="todo" aria-pressed="false">남은 <b>12</b></button>
+      <button class="fbtn" data-filter="todo" aria-pressed="false">남은 <b>4</b></button>
       <label class="search">🔎 <input id="q" type="search" placeholder="스토어 · 상품 · 행 검색" aria-label="스토어 또는 상품 검색"></label>
     </div>
 
@@ -947,6 +967,11 @@
         <div class="card-h"><h2>💰 비즈머니 체크 로그</h2><span class="hint">기프티쇼 비즈머니 · 매일 08:30 · 안전 기준 20만원 (금요일·휴일 전날은 (휴일+2)×30만원)</span></div>
         <div class="card-b">
           <div class="log">
+            <div class="log-item">
+              <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-purple-sm.webp" alt=""></span>
+              <span class="when">12-09 08:32</span>
+              <span class="what"><b>1,371,130원</b> · 20만원 기준 <b>+1,171,130원</b> <span class="badge ok">여유</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:32:18) · 수요일 · 12/08 1,396,770원 대비 <b>−25,640원</b> · 하루 30만원 기준 약 4.5일치 · 오늘 충전 불필요</span></span>
+            </div>
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-purple-sm.webp" alt=""></span>
               <span class="when">12-08 08:35</span>
@@ -989,7 +1014,7 @@
             </div>
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-purple-sm.webp" alt=""></span>
-              <span class="when">12-09 08:30</span>
+              <span class="when">12-10 08:30</span>
               <span class="what"><b>자동 체크 예정</b> · 💰 머니체크맨 (매일 08:30)<br><span style="color:var(--muted); font-size:11.5px">잔액 가져오기 → 남은 금액·마지막수정시간 → 매일 알림 보고</span></span>
             </div>
           </div>
@@ -997,9 +1022,11 @@
       </section>
 
       <section class="card">
-        <div class="card-h"><h2><span class="ava" style="--soft:#FFF0E5"><img src="assets/char-carrot-sm.webp" alt=""></span>✅ 연장 처리 현황</h2><span class="hint">12/08 마감 12행 보라색 완료 · 연장 12행 지정 대기 · 12/07 연장 10건 완료</span></div>
+        <div class="card-h"><h2><span class="ava" style="--soft:#FFF0E5"><img src="assets/char-carrot-sm.webp" alt=""></span>✅ 연장 처리 현황</h2><span class="hint">12/08 18건 중 17건 완료 · 12/09 보라색 4행 완료 · 연장 4행 지정 대기</span></div>
         <div class="card-b" style="display:grid; gap:9px">
-          <div class="rule"><span class="k" style="background:#F1EAFB; color:#7C4DBE">12/08</span> 발주시트 마감 <b>12행</b> — 미리 연장 3 · 연장 9 · 2,700발주 · B·K <b>24칸</b> 색칠 완료(전부 R v) <span style="margin-left:auto; font-weight:800; white-space:nowrap; color:#8A4A1D">연장 12행 지정 대기</span></div>
+          <div class="rule"><span class="k" style="background:#F1EAFB; color:#7C4DBE">12/09</span> 발주시트 마감 <b>4행</b> — 1933·1955·1956·2014 · 전부 연장 · R v · B·K <b>8칸</b> 색칠 완료 <span style="margin-left:auto; font-weight:800; white-space:nowrap; color:#8A4A1D">연장 4행 지정 대기</span></div>
+          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/08</span> 발주시트 <b>18건 중 17건</b> 연장(2026~2043) → R<b>2026:R2036</b>·R<b>2038:R2043</b> v · <b>N열 정렬</b> · 89468641707 1건 총괄 직접 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/08</span> 마감 <b>12행</b> 전부 연장완료 — 12/09 06:50 완료행 정리로 <b>1914~1931행 숨김</b> <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
           <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/07</span> 발주시트 마감 <b>17행</b> 마감 — 연장완료 12 · 종료 5 · 보라색 34칸 완료 · 당근맨 <b>연장 10건</b>(2016~2025) R v·빈 행 삭제·N열 정렬 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
           <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/06</span> 마감 <b>5행</b> 전부 <code>연장완료</code> · 1879 닥터팜 R 업로드필요 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
           <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/04</span> 체크포인트 <b>1977~2006행 30건</b> 연장 → R열 v 30칸 · N열 오름차순 정렬 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
@@ -1009,7 +1036,7 @@
           <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/11</span> 연장맨 3건(점보롤·핸드워시·페이퍼타올) <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
           <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/31</span> 좋은상패닷컴 골프트로피 1건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
           <div class="rule"><span class="k" style="background:#F1EAFB; color:#7C4DBE">정렬</span> 마감 후 체크포인트 구간 <b>N열 오름차순 + 빈 행 삭제</b> (12/03 확정) <span style="margin-left:auto; font-weight:800; white-space:nowrap">규칙 적용</span></div>
-          <div class="rule"><span class="k" style="background:#FDF3DF; color:#8A5A2B">R 대기</span> <b>발주시트 1880행 메디테크 공식몰</b> 신규 업로드필요 1행(12/10 · 3일째) · 숨김 1874·1875 코지웰 업로드필요(12/10) · <b>2008 에어렉스</b> R <b>v</b> 확인(12/14) <span style="margin-left:auto; font-weight:800; white-space:nowrap; color:#8A4A1D">총괄</span></div>
+          <div class="rule"><span class="k" style="background:#FDF3DF; color:#8A5A2B">R 대기</span> <b>발주시트 5행 업로드필요</b>(1869·1872·1873·1874·1875 · 전부 숨김 · 연장완료/환불) · 코지웰 1870·1871은 <b>업로드완료</b>로 변경 · <b>2008 에어렉스</b> R <b>v</b> 확인(12/14) <span style="margin-left:auto; font-weight:800; white-space:nowrap; color:#8A4A1D">총괄</span></div>
         </div>
       </section>
     </div>
@@ -1035,7 +1062,7 @@
             <div class="rule friday"><span class="k">충전 점검</span><span><b>금요일</b> 또는 <b>공휴일·연휴 전날</b> → <b>안전 기준 = (휴일 일수 + 2일) × 30만원</b>으로 계산해 부족분을 알립니다. (주말 앞둔 금요일 = 4일치 <b>120만원</b>)</span></div>
           </div>
           <div style="margin-top:12px; padding:11px 13px; border-radius:12px; background:#FFF3E0; font-size:12.5px; color:#C0761B; font-weight:600">
-            최근 확인 · 2026-12-08 08:35 · <b>1,396,770원</b> (화요일 · 20만원 기준 +1,196,770원, 120만원 기준으로도 +196,770원 여유 · 충전 불필요 · 12/07 1,474,120원 대비 −77,350원) · 다음 실행 12/09 08:30
+            최근 확인 · 2026-12-09 08:32 · <b>1,371,130원</b> (수요일 · 20만원 기준 +1,171,130원 여유 · 충전 불필요 · 12/08 1,396,770원 대비 −25,640원) · 다음 실행 12/10 08:30
           </div>
         </div>
       </section>
@@ -1043,7 +1070,7 @@
       <section class="card" style="border-top:3px solid #B4551F">
         <div class="card-h">
           <h2><span class="ava" style="--soft:#FBEFE0"><img src="assets/char-splinter-sm.webp" alt=""></span>🐭 발주시트 보라색 표시 (휴일 제외 평일)</h2>
-          <span class="hint">평일 08:00 · 12/01 등록 · 12/08 12행 완료 · 다음 12/09(수)</span>
+          <span class="hint">평일 08:00 · 12/01 등록 · 12/09 4행 완료 · 다음 12/10(목)</span>
         </div>
         <div class="card-b">
           <ul class="sl">
@@ -1052,11 +1079,32 @@
             <li><span class="num">3</span><span>대상 행의 <b>B열·K열</b>만 J1 보라색(<b>#9900FF</b>) 배경 + 흰색 글자로 칠하고, 칠한 행 수를 알립니다.</span></li>
           </ul>
           <div style="margin-top:12px; padding:11px 13px; border-radius:12px; background:var(--mint-soft); font-size:12.5px; color:#2B7A5E; font-weight:600">
-            최근 실행 · 2026-12-08 08:04~08:23 · <b>12행</b>(발주시트 12/08 마감 · 미리 연장 3 · 연장 9 · 2,700발주) B·K열 <b>24칸</b> <code>#9900FF</code> 적용 완료 · 값·수식·숨김 변화 0건 / 12/05(토)·12/06(일)는 <b>휴일이라 미실행</b> → 다음 실행 12/09(수) 08:00 (보이는 5행 예정)
+            최근 실행 · 2026-12-09 08:01~08:05 · <b>4행</b>(발주시트 12/09 마감 · 1933 고고현수막 · 1955 한일의료기 공식인증몰 · 1956 한일의료기몰 · 2014 브랜드파트너) B·K열 <b>8칸</b> <code>#9900FF</code> 적용 완료 · 값·수식·숨김 변화 0건 / 12/08(화) <b>12행 24칸</b> 완료 → 다음 실행 12/10(목) 08:00 (보이는 17행 예정)
           </div>
           <div class="rules" style="margin-top:10px">
-            <div class="rule silent"><span class="k">12/08 확정</span><span><b>미리 연장</b> 행도 보라색 대상에 <b>포함</b>합니다(총괄 확인). 12/08 대상 3행(1804~1806)도 칠했습니다.</span></div>
+            <div class="rule silent"><span class="k">미리 연장</span><span><b>미리 연장</b> 행도 보라색 대상에 포함합니다(12/08 총괄 확인). 대상은 항상 보이는 행만입니다.</span></div>
             <div class="rule silent"><span class="k">왜 건너뛰나요</span><span>K열 수식이 ‘마감일 = 오늘’을 ‘연장완료’보다 먼저 검사해, 미리 연장한 건도 <code>오늘연장필요!</code>로 보입니다 → 실제 처리할 행만 칠하기 위해 제외합니다.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="border-top:3px solid #6B6B6B">
+        <div class="card-h">
+          <h2><span class="ava" style="--soft:#EFEFEF"><img src="assets/char-blue-sm.webp" alt=""></span>🗂️ 발주시트 완료행 정리</h2>
+          <span class="hint">매일 06:50 · 12/08 등록 · 12/09 첫 자동 실행</span>
+        </div>
+        <div class="card-b">
+          <ul class="sl">
+            <li><span class="num">1</span><span>먼저 <b>발주시트</b>를 xlsx로 <b>백업</b>해 비교 기준을 만듭니다.</span></li>
+            <li><span class="num">2</span><span>지금 <b>보이는 첫 검은 선</b> 위로, 숨김 상태인 행과 B열이 <b>연장완료·종료·환불</b>인 행을 모아 옮깁니다.</span></li>
+            <li><span class="num">3</span><span>체크포인트 합계는 <b>이동 전 숫자로 고정</b>하고, 사이 내용 없이 붙은 검은 바는 아래쪽을 숨깁니다.</span></li>
+            <li><span class="num">4</span><span>다시 export해 <b>A~CJ 전체 값 multiset 동일</b>·보이는 행에 완료 상태 <b>0건</b>을 검증합니다.</span></li>
+          </ul>
+          <div style="margin-top:12px; padding:11px 13px; border-radius:12px; background:var(--mint-soft); font-size:12.5px; color:#2B7A5E; font-weight:600; line-height:1.7">
+            첫 실행 · 2026-12-09 06:51~06:59 · <b>18행 9구간</b>(1946·1949·1954~1955 종료 4 · 1984~1992 연장완료 9 · 2045~2051 종료 4 · 숨김 바 1) → <b>발주시트 1914~1931행 상단 숨김</b> · 숨김 구간 <b>6~1931행</b> 한 덩어리 · <b>1932행부터 표시</b>. 값 손실·중복 <b>0건</b>(비어있지 않은 셀 36,975개 multiset 일치), 보이는 연장완료·종료·환불 <b>0행</b>.
+          </div>
+          <div class="rules" style="margin-top:10px">
+            <div class="rule silent"><span class="k">주의</span><span>환불·연장완료 행과 함께 숨겨지면서 <b>R열 <code>업로드필요</code> 5행</b>(1869·1872~1875)이 화면에서 안 보입니다. 코지웰 1870·1871은 12/09에 <b>업로드완료</b>로 정리했습니다.</span></div>
           </div>
         </div>
       </section>
@@ -1064,24 +1112,25 @@
       <section class="card" style="border-top:3px solid var(--carrot); grid-column:1/-1">
         <div class="card-h">
           <h2><span class="ava" style="--soft:#FFF0E5"><img src="assets/char-carrot-sm.webp" alt=""></span>🥕 당근맨 · 체크포인트 구간 연장 처리</h2>
-          <span class="hint">지정 시 실행 · 12/07 연장 10건 완료 · 12/08 12행 지정 대기</span>
+          <span class="hint">지정 시 실행 · 12/08 18건 중 17건 완료 · 12/09 4행 지정 대기</span>
         </div>
         <div class="card-b">
           <ul class="sl">
-            <li><span class="num">1</span><span>발주시트 <b>로직의힘X당근리워드26년</b>의 체크포인트 구간(현재 <b>2007~2009행</b>)에서 연장 대상 행을 확인합니다. (12/04 마감 뒤 1977~2006 구간은 정리·정렬 완료)</span></li>
+            <li><span class="num">1</span><span>발주시트 <b>로직의힘X당근리워드26년</b>의 체크포인트 바 사이에서 연장 대상 행을 확인합니다. (12/08 <code>2026~2043</code> 18건은 연장·R v·N열 정렬 완료)</span></li>
             <li><span class="num">2</span><span>목록 <b>메모 검색창</b>에 상품번호를 입력하고 <b>🔍 조회</b>로 행을 찾습니다.</span></li>
             <li><span class="num">3</span><span><b>🛠️ 수정</b> → 실행 종료일시를 목표일 <b>23:59:59</b>로 지정 → <b>저장</b> → 목록에서 변경값 재확인.</span></li>
             <li><span class="num">4</span><span>끝나면 시트 <b>R열에 v</b>를 채우고, 체크포인트 구간을 <b>N열(마감날짜) 종료일 오름차순</b>으로 정렬한 뒤 <b>연장·신규 사이 빈 행은 삭제</b>합니다.</span></li>
           </ul>
           <div class="bar" style="margin-top:14px; background:#E7F6EF"><i style="width:100%; background:linear-gradient(90deg,#8FD8B8,#2E9E77)"></i></div>
           <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:7px">
-            <span>12/07 완료 10건 · 발주시트 R2016:R2025 v · 빈 행 삭제·N열 정렬</span><span>12/08 마감 12행 전부 R v · 지정 대기</span>
+            <span>12/08 완료 17건 · R2026:R2036·R2038:R2043 v · N열 정렬</span><span>12/09 마감 4행 전부 R v · 지정 대기</span>
           </div>
           <div style="margin-top:12px; padding:11px 13px; border-radius:12px; background:var(--mint-soft); font-size:12.5px; color:#2B7A5E; font-weight:600">
-            최근 완료 · 2026-12-07 · 발주시트 <b>2016~2025행 10건</b> 실행 종료일시 연장 저장·재확인(12/09 1 · 12/10 4 · 12/11 1 · 12/13 4 · 12/17 5) → <b>R2016:R2025 v</b> 10칸 · 빈 <b>2015행 삭제</b> → <b>N열 오름차순 정렬</b>(구간 15행 A~AE 값 손실·중복 0건). · 12/08 10:00 기준 12/08 마감 12행 전부 R v (B·K 보라색 24칸 적용)
+            최근 완료 · 2026-12-08 · 발주시트 <b>2026~2043행 18건 중 17건</b> 실행 종료일시 연장 저장·재확인(12/12 8 · 12/13 1 · 12/18 3 · 12/19 1 · 12/20 5) → <b>R2026:R2036 · R2038:R2043 v</b> 17칸 · <b>N열 오름차순 정렬</b>. · 12/09 10:00 기준 12/09 마감 보이는 4행 전부 R v (B·K 보라색 8칸 적용)
           </div>
           <div class="rules" style="margin-top:10px">
-            <div class="rule alarm"><span class="k">실행 방식</span><span><b>자동 실행 없음</b> — 캐시업 연장은 <b>총괄이 지정한 건만</b> 그때 처리합니다. 다음 대상은 <b>발주시트 12/08 마감 12행</b>(연장 9 · 미리 연장 3 · 2,700발주)입니다.</span></div>
+            <div class="rule alarm"><span class="k">실행 방식</span><span><b>자동 실행 없음</b> — 캐시업 연장은 <b>총괄이 지정한 건만</b> 그때 처리합니다. 다음 대상은 <b>발주시트 12/09 마감 4행</b>(1933 고고현수막 · 1955 한일의료기 공식인증몰 · 1956 한일의료기몰 · 2014 브랜드파트너)입니다.</span></div>
+            <div class="rule"><span class="k" style="background:#F1EAFB; color:#7C4DBE">상품 링크 규칙</span><span>MID(상품번호)로 메모 검색이 <b>0건</b>일 때는 <b>G열 상품 링크</b>로 검색해 메모에 <b>1건</b> 나오면 <b>그 광고로 연장 처리</b>합니다. (12/08 총괄 지시 · 집앤콕(스토어변경) 89468641707 건)</span></div>
             <div class="rule"><span class="k" style="background:#F1EAFB; color:#7C4DBE">새 규칙</span><span>연장 업무가 끝나면 그 구간을 <b>N열(마감날짜) 오름차순</b>으로 정리하고, <b>연장과 신규 사이에 생긴 빈 행은 삭제</b>해 마무리합니다. (12/03 확정 · 수식이 자기 행만 참조해 정렬해도 안전)</span></div>
           </div>
         </div>
@@ -1090,7 +1139,7 @@
       <section class="card" style="border-top:3px solid var(--grape); grid-column:1/-1">
         <div class="card-h">
           <h2><span class="ava" style="--soft:#F1EAFB"><img src="assets/char-grape-sm.webp" alt=""></span>🟣 보라색띠 연장맨 · 캐시업 연장작업</h2>
-          <span class="hint">요청 시 실행 · 4건 완료 · 12/04~08 새 요청 없음</span>
+          <span class="hint">요청 시 실행 · 4건 완료 · 12/09 새 요청 없음 · 캐시업연장건처리 8행 교체</span>
         </div>
         <div class="card-b">
           <ul class="sl">
@@ -1111,14 +1160,15 @@
       <section class="card" style="border-top:3px solid var(--potato)">
         <div class="card-h">
           <h2><span class="ava" style="--soft:#EAF1FD"><img src="assets/char-blue-sm.webp" alt=""></span>🥔 포테이토맨총괄 · 발주시트 신규 / 추가(증량)</h2>
-          <span class="hint">발주시트 남은 신규 8건 · R v 7 · 업로드필요 1</span>
+          <span class="hint">발주시트 남은 신규 8건 · 업로드필요 5행(숨김) · 코지웰 2건 업로드완료</span>
         </div>
         <div class="card-b" style="display:grid; gap:10px">
           <div class="rule"><span class="k" style="background:var(--potato-soft); color:var(--potato)">완료</span> 12/07 마감 신일가전 파트너스 2 · 베개 날다 · 일렉프라자 · 하율이네약방 → <b>연장완료 3 · 종료 2</b> <span style="margin-left:auto; font-weight:800">5건</span></div>
           <div class="rule"><span class="k" style="background:var(--potato-soft); color:var(--potato)">신규</span> 12/10 메디테크 공식몰 <span style="margin-left:auto; font-weight:800">1건</span></div>
           <div class="rule"><span class="k" style="background:var(--potato-soft); color:var(--potato)">신규</span> 12/11 메디컬랩(651) / 12/12 바로핏공식몰 · 바른의료기 · 메디컬랩 <span style="margin-left:auto; font-weight:800">4건</span></div>
           <div class="rule"><span class="k" style="background:var(--potato-soft); color:var(--potato)">신규</span> 12/13 리빙앤퍼니쳐(1957) · 베개 날다(653) / 12/17 닥터웰스(652) <span style="margin-left:auto; font-weight:800">3건</span></div>
-          <div class="rule"><span class="k" style="background:var(--potato-soft); color:var(--potato)">확인</span> R열 <b>업로드필요</b> — <b>발주시트 1880 메디테크</b>(신규 200발주 · 12/10 · 3일째) + 숨김 1874·1875 코지웰(12/10) / <b>2008 에어렉스</b> R <b>v</b> 확인 <span style="margin-left:auto; font-weight:800">대기</span></div>
+          <div class="rule"><span class="k" style="background:var(--potato-soft); color:var(--potato)">완료</span> 12/09 코지웰 2건(<b>1870·1871</b> · 12/10 마감) R <b>업로드필요 → 업로드완료</b> · 값 변화 2칸만 <span style="margin-left:auto; font-weight:800">완료</span></div>
+          <div class="rule"><span class="k" style="background:var(--potato-soft); color:var(--potato)">확인</span> R열 <b>업로드필요</b> 5행(1869·1872·1873·1874·1875 — 전부 숨김) / <b>2008 에어렉스</b> R <b>v</b> 확인 <span style="margin-left:auto; font-weight:800">참고</span></div>
           <div class="rule"><span class="k" style="background:var(--potato-soft); color:var(--potato)">완료</span> 12/04 <b>2008 에어렉스</b> 연장 — 총괄 직접 처리 · 12/07 R열 <b>v</b> 확인 <span style="margin-left:auto; font-weight:800">완료</span></div>
         </div>
       </section>
@@ -1166,11 +1216,11 @@
       <section class="card" style="border-top:3px solid #B4551F; grid-column:1/-1">
         <div class="card-h">
           <h2><span class="ava" style="--soft:#FBEFE0"><img src="assets/char-splinter-sm.webp" alt=""></span>신-스프린터사부 · 당근 설정 신규 광고 등록</h2>
-          <span class="hint">11건 등록 · AD열 v 11건 · AD 잔여 0 · R 617~624 참고</span>
+          <span class="hint">11건 등록 · AD v 11건 · 657~660 4건 등록 보류 · R 617~624 참고</span>
         </div>
         <div class="card-b">
           <ul class="sl">
-            <li><span class="num">1</span><span>시트 <b>당근 설정</b>에서 <b>AD열 = 업로드필요</b>인 행을 위에서부터 확인합니다. (649까지 등록 완료 · AD 업로드필요 0건 · R열 617~624 8행은 정리 참고)</span></li>
+            <li><span class="num">1</span><span>시트 <b>당근 설정</b>에서 <b>AD열 = 업로드필요</b>인 행을 위에서부터 확인합니다. (AD 업로드필요 0건 · 657~660 4건은 총괄 지시로 등록 보류)</span></li>
             <li><span class="num">2</span><span>캐시업 <b>/ohmyCrud/ad</b> 목록 <b>메모 검색</b>에 G열 상품 링크를 넣어 행을 찾습니다. 없으면 <b>경우 2(신규 등록)</b>, 있으면 <b>경우 1(기존 광고 재사용)</b>로 처리합니다.</span></li>
             <li><span class="num">3</span><span>광고상태·우선순위·메모·일 최대 실행·실행 종료일시(<b>U열 날짜 23:59:59</b>)·시작시간·스토어명 7개 항목을 맞추고 저장합니다.</span></li>
             <li><span class="num">4</span><span>기존 키워드가 남아 있으면 <b>전부 지우고</b> W열 40개에서 뽑은 <b>12개를 랜덤 배치</b>합니다. 아래 순서로 골라 12개를 채웁니다.</span></li>
@@ -1193,10 +1243,28 @@
         </div>
       </section>
 
+      <section class="card" style="border-top:3px solid #D5442C; grid-column:1/-1">
+        <div class="card-h">
+          <h2><span class="ava" style="--soft:#FDEBE9"><img src="assets/char-mickey-sm.webp" alt=""></span>🐭 미키마우스 · 마시 테라 발주용 신규 등록</h2>
+          <span class="hint">12/09 합류 · 마시 테라 발주용(gid 1184073180) · 3행 르젠 예시만 · 신규 대기 0건</span>
+        </div>
+        <div class="card-b">
+          <ul class="sl">
+            <li><span class="num">1</span><span><b>마시 테라 발주용(미키마우스)</b> 시트에 새 행이 올라오면 <b>F열 메인키워드</b>와 <b>G열 단일 링크</b>(원부 <b>I열</b>이 있으면 우선)를 확인합니다.</span></li>
+            <li><span class="num">2</span><span><b>📰 에이프릴기자</b>가 같은 규칙(메인 키워드 포함 · 원부 10위권 · 5~10개)으로 <b>E열 작업키워드1</b>을 먼저 채웁니다.</span></li>
+            <li><span class="num">3</span><span>키워드가 채워지면 <b>V열 메모</b>(<code>마시_…</code>) · <b>U열 종료일</b> · <b>W열 키워드</b> 기준으로 캐시업에 <b>신규 등록</b>하고 목록에서 저장값을 재확인합니다.</span></li>
+            <li><span class="num">4</span><span>등록을 마치면 시트 <b>AD열에 v</b>를 적습니다. <b>신규 광고 자동 등록은 하지 않고</b> 총괄이 지정할 때만 진행합니다.</span></li>
+          </ul>
+          <div style="margin-top:12px; padding:11px 13px; border-radius:12px; background:#F8FAF9; border:1px solid #E6EFE9; font-size:12.5px; color:#3A7A5E; font-weight:600; line-height:1.7">
+            <b>12/09 본부 합류</b> · 12/08 20:24 총괄 승인 → 검정 털·크림 얼굴·빨간 자켓 3D 피규어로 본부 씬에 합류. 신-스프린터사부가 <b>당근 설정</b> 탭을 맡는 것과 달리 미키마우스는 <b>마시 테라 발주용</b> 탭만 봅니다.
+          </div>
+        </div>
+      </section>
+
       <section class="card" style="border-top:3px solid #D5442C">
         <div class="card-h">
           <h2>📦 롯3형제 업로드 알림</h2>
-          <span class="hint">매주 금 17:00 · 12/06 신규 등록 · 다음 12/11 17:00</span>
+          <span class="hint">매주 금 17:00 · 12/08 16:46 3개 업로드됨 · 다음 12/11 17:00</span>
         </div>
         <div class="card-b">
           <ul class="sl">
@@ -1205,6 +1273,7 @@
           </ul>
           <div class="rules" style="margin-top:12px">
             <div class="rule friday"><span class="k">다음 실행</span><span>2026-12-11(금) 17:00 · 빠진 파일이 있으면 이름까지 짚어 안내</span></div>
+            <div class="rule silent"><span class="k">12/08</span><span>지하본부에 <b>쎄다(51행) · lightn12081643(36행) · slot12081644(4행)</b> 3개가 6초 간격으로 올라왔습니다. 총괄 지시로 <b>대조는 보류</b> 중 — 다시 업로드할 예정이라 기다립니다.</span></div>
           </div>
         </div>
       </section>
@@ -1228,17 +1297,17 @@
       <section class="card" style="border-top:3px solid var(--grape); grid-column:1/-1">
         <div class="card-h">
           <h2>🏢 캐시업 AI 오피스 자동 업데이트</h2>
-          <span class="hint">매일 10:00 · 12/01 등록 · 12/08 반영</span>
+          <span class="hint">매일 10:00 · 12/01 등록 · 12/09 반영</span>
         </div>
         <div class="card-b">
           <ul class="sl">
-            <li><span class="num">1</span><span><b>08:00</b> 보라색 표시 · <b>08:30</b> 머니체크맨 실행 직후, <b>매일 10:00</b>에 발주시트·당근 설정 시트와 최근 실행 결과를 다시 읽습니다.</span></li>
+            <li><span class="num">1</span><span><b>06:50</b> 완료행 정리 · <b>08:00</b> 보라색 표시 · <b>08:30</b> 머니체크맨 실행 직후, <b>매일 10:00</b>에 발주시트·당근 설정 시트와 최근 실행 결과를 다시 읽습니다.</span></li>
             <li><span class="num">2</span><span>기준일시·비즈머니 잔액·보라색 표시 행·신규 광고 현황·스케줄 규칙이 실제로 달라졌을 때만 이 페이지를 갱신하고, 달라진 내용이 없으면 조용히 마칩니다.</span></li>
             <li><span class="num">3</span><span>로그인 게이트(SHA-256)와 3D 오피스·멤버·작업 보드·스케줄 카드 구성은 그대로 유지하고, 커밋·푸시 후 GitHub Pages 빌드와 HTTP 200을 확인합니다.</span></li>
           </ul>
           <div class="rules" style="margin-top:12px">
             <div class="rule alarm"><span class="k">운영 원칙</span><span>이 자동 업데이트는 <b>페이지 표시만</b> 갱신합니다. <b>캐시업 광고 연장·신규 등록은 자동으로 실행하지 않고, 총괄이 직접 지정할 때만</b> 진행합니다.</span></div>
-            <div class="rule"><span class="k" style="background:#F1EAFB; color:#7C4DBE">최근 실행</span><span>2026-12-08 10:00 · 비즈머니 1,396,770원(화요일 여유) · 발주시트 12/08 마감 12행 보라색 24칸 완료(전부 R v · 연장 12행 지정 대기) · 12/07 연장 10건(2016~2025) R v·빈 행 삭제·N열 정렬 · 발주시트 12/07 마감 17행 연장완료 12·종료 5 · 당근 설정 651~655 AD v(업로드필요 0) · 1880 메디테크 업로드필요 3일째</span></div>
+            <div class="rule"><span class="k" style="background:#F1EAFB; color:#7C4DBE">최근 실행</span><span>2026-12-09 10:00 · 비즈머니 1,371,130원(수요일 여유) · 발주시트 12/09 마감 4행 보라색 8칸 완료(전부 R v · 연장 4행 지정 대기) · 12/08 18건 중 17건 연장(R v·N열 정렬) · 06:50 완료행 정리 첫 자동 실행 18행 9구간→1914~1931 숨김 · 코지웰 1870·1871 업로드완료 · 당근 설정 657~660 4건 등록 보류(AD 업로드필요 0) · 🐭 미키마우스 본부 합류</span></div>
           </div>
         </div>
       </section>
@@ -1247,17 +1316,17 @@
         <div class="card-h"><h2>✅ 오늘의 체크리스트</h2><span class="hint">체크 상태는 이 브라우저에 저장됩니다</span></div>
         <div class="card-b">
           <ul class="sl" id="checklist">
-            <li><input type="checkbox" data-key="n1"><span><b>발주시트 1880행 메디테크 공식몰</b> R열 `업로드필요` 업로드하기 (신규 · 12/10 마감 · 3일째)</span></li>
-            <li><input type="checkbox" data-key="n2"><span>발주시트 12/08 마감 <b>12행</b>(2,700발주) 중 <b>연장 12건</b> 지정할지 정하기</span></li>
-            <li><input type="checkbox" data-key="n3"><span>12/08(화) <b>보라색 12행 24칸</b> 결과 확인하기</span></li>
-            <li><input type="checkbox" data-key="n4"><span>12/08(화) 08:30 <b>비즈머니</b> 확인하기 (1,396,770원 → 여유 · 전일 −77,350원)</span></li>
-            <li><input type="checkbox" data-key="n5"><span>12/07 <b>당근맨 연장 10건</b>(2016~2025) 결과 확인하기 — R v·빈 행 삭제·N열 정렬</span></li>
-            <li><input type="checkbox" data-key="n6"><span>12/07 <b>651~655</b> AD v · 발주시트 R2021·R2017 v 확인 (654 키워드 1번 확률 15는 규칙 밖)</span></li>
-            <li><input type="checkbox" data-key="n7"><span><b>스케줄 변경</b> 확인 — 보라색 08:00 · 머니체크맨 08:30 (12/07 1시간 앞당김)</span></li>
-            <li><input type="checkbox" data-key="n8"><span>12/09(수) 보라색 대상 <b>보이는 5행</b>(1807·1866·1915·1916·2010 · 숨김 1956 제외) 확인하기</span></li>
-            <li><input type="checkbox" data-key="n9"><span>콤비기프트 금속패(58767156224) 10위권 <b>5개 키워드</b>로 등록할지 정하기</span></li>
-            <li><input type="checkbox" data-key="n10"><span>12/11(금) 17:00 <b>롯3형제 업로드 알림</b> · 12/12(토) 10:30 <b>주말 대조 리포트</b> 확인하기</span></li>
-            <li><input type="checkbox" data-key="n11"><span>지하본부 대조 결과 후속 조치 정하기 — 라이튼 3건 · 코랙코리아 1건 초과 · 미달 3건</span></li>
+            <li><input type="checkbox" data-key="n1"><span>발주시트 12/09 마감 <b>4행</b>(고고현수막 · 한일의료기 공식인증몰 · 한일의료기몰 · 브랜드파트너) <b>연장 지정</b>할지 정하기</span></li>
+            <li><input type="checkbox" data-key="n2"><span>12/09(수) <b>보라색 4행 8칸</b> 결과 확인하기</span></li>
+            <li><input type="checkbox" data-key="n3"><span>12/09(수) 08:32 <b>비즈머니</b> 확인하기 (1,371,130원 → 여유 · 전일 −25,640원)</span></li>
+            <li><input type="checkbox" data-key="n4"><span>당근 설정 <b>657~660 4건</b>(Rrt Logis 3 · 멀티스토어119 1) 등록할지 정하기 — 지금은 보류</span></li>
+            <li><input type="checkbox" data-key="n5"><span><b>06:50 완료행 정리</b> 결과 확인 — 18행 9구간 → 발주시트 <b>1914~1931행 숨김</b> · 1932행부터 표시</span></li>
+            <li><input type="checkbox" data-key="n6"><span>숨김 구간 <b>코지웰 1870·1871</b> R <b>업로드완료</b> 반영 확인</span></li>
+            <li><input type="checkbox" data-key="n7"><span>🐭 <b>미키마우스</b> 본부 합류 · 마시 테라 발주용(3행 르젠 예시) 흐름 확인</span></li>
+            <li><input type="checkbox" data-key="n8"><span>발주시트 R <b>업로드필요 5행</b>(1869·1872~1875 · 숨김) 어떻게 정리할지 정하기</span></li>
+            <li><input type="checkbox" data-key="n9"><span><b>캐시업연장건처리</b> 8행 교체(종료 4 MM러브123 · 신규 4) 확인 — 12/11 마감</span></li>
+            <li><input type="checkbox" data-key="n10"><span><b>롯3형제</b> 다시 업로드 후 대조 리포트 진행 여부 정하기 (12/08 3개분은 보류)</span></li>
+            <li><input type="checkbox" data-key="n11"><span>12/11(금) 17:00 <b>롯3형제 업로드 알림</b> · 12/12(토) 10:30 <b>주말 대조 리포트</b> 확인하기</span></li>
           </ul>
         </div>
       </section>
@@ -1265,10 +1334,10 @@
   </section>
 
   <div class="foot">
-    캐시업 AI 오피스 · 기준 2026-12-08 10:00 (Asia/Seoul) · 발주시트 12/08 마감 12행 보라색 24칸 완료(2,700발주 · 미리 연장 3·연장 9 · 전부 R v · 연장 12행 지정 대기) · 비즈머니 1,396,770원은 12/08 08:35 확인값(20만원 기준 +1,196,770원, 하루 30만원 기준 약 4.6일치 여유) · 다음 12/09 마감 보이는 5행 · 신규 광고 11건(643~647·649·651~655) · 상품찜 1건 + 알림받기 테스트 1건<br>
-    발주시트 <a href="https://docs.google.com/spreadsheets/d/1X--UXXd9MxdtL_T6P6kdfegJEx06oIxt-Ck1HkXHLT0/edit" target="_blank" rel="noopener" style="color:#9A6E12; font-weight:700">‘로직의힘X당근리워드26년’ (발주시트)</a> — 12/07 17(연장완료 12·종료 5) · 12/08 12 · 12/09 5 · 12/13 21 · 2008 에어렉스 R v · 1880 메디테크 R 업로드필요 · 캐시업연장건처리 4건 · 당근 설정 643~655행(AD 업로드필요 0) · 기프티쇼 비즈머니 giftishowBiz<br>
-    자동 스케줄: 평일 08:00 보라색 표시 → 매일 08:30 머니체크맨 → 매일 10:00 오피스 업데이트 → 금 17:00 롯3형제 업로드 알림 → 토 10:30 주말 대조 리포트 · 캐시업 연장·신규는 총괄 지정 시에만 실행<br>
-    📰 에이프릴기자(키워드 발굴) · ❤️ 상품찜(외부) · 🔔 알림받기 테스트 · 🕳️ 지하본부 파일함(Apps Script /exec) 연동 완료
+    캐시업 AI 오피스 · 기준 2026-12-09 10:00 (Asia/Seoul) · 발주시트 12/09 마감 4행 보라색 8칸 완료(1933·1955·1956·2014 · 전부 R v · 연장 4행 지정 대기) · 12/08 18건 중 17건 연장(R v·N열 정렬) · 06:50 완료행 정리 18행 9구간 → 1914~1931 숨김 · 비즈머니 1,371,130원은 12/09 08:32 확인값(20만원 기준 +1,171,130원, 하루 30만원 기준 약 4.5일치 여유) · 다음 12/10 마감 보이는 17행 · 신규 광고 11건(643~647·649·651~655) · 657~660 4건 등록 보류 · 상품찜 1건<br>
+    발주시트 <a href="https://docs.google.com/spreadsheets/d/1X--UXXd9MxdtL_T6P6kdfegJEx06oIxt-Ck1HkXHLT0/edit" target="_blank" rel="noopener" style="color:#9A6E12; font-weight:700">‘로직의힘X당근리워드26년’ (발주시트)</a> — 12/08 12 · 12/09 4 · 12/10 22 · 12/13 21 · 2008 에어렉스 R v · R 업로드필요 5행(숨김) · 캐시업연장건처리 8행 · 당근 설정 643~660행(AD 업로드필요 0) · <a href="https://docs.google.com/spreadsheets/d/1b6jZIQ2s3nKskOGfWCR9Xblk87IfhbgYgUpzQvSd4bU/edit?gid=1184073180#gid=1184073180" target="_blank" rel="noopener" style="color:#9A6E12; font-weight:700">마시 테라 발주용(미키마우스)</a> · 기프티쇼 비즈머니 giftishowBiz<br>
+    자동 스케줄: 매일 06:50 완료행 정리 → 평일 08:00 보라색 표시 → 매일 08:30 머니체크맨 → 매일 10:00 오피스 업데이트 → 금 17:00 롯3형제 업로드 알림 → 토 10:30 주말 대조 리포트 · 캐시업 연장·신규는 총괄 지정 시에만 실행<br>
+    🐭 미키마우스(마시 테라 신규 등록) · 📰 에이프릴기자(키워드 발굴) · ❤️ 상품찜(외부) · 🔔 알림받기 테스트 · 🕳️ 지하본부 파일함(Apps Script /exec) 연동 완료
   </div>
 </main>
 
@@ -1603,19 +1672,28 @@ const ITEMS = [
   {row:"12/08", store:"발주시트 12/08 마감 12행", item:"보라색 24칸 · 미리 연장 3 · 연장 9 · 2,700발주 · 전부 R v", due:"2026-12-08", status:"done", who:"splinter"},
   // 💰 12/08 · 비즈머니 1,396,770원 (12/07 대비 −77,350원)
   {row:"12/08", store:"기프티쇼 비즈머니", item:"1,396,770원 확인(08:35:35) · 화요일 여유 · 충전 불필요", due:"2026-12-08", status:"done", who:"coin"},
-  // 🥕 12/08 마감 12행 — 발주시트 연장 지정 대기
-  {row:1804, store:"세렌디피티초이스", item:"미리 연장 · 200발주 (12/08 마감)", due:"2026-12-08", status:"todo", who:"carrot"},
-  {row:1805, store:"세렌디피티초이스", item:"미리 연장 · 400발주 (12/08 마감)", due:"2026-12-08", status:"todo", who:"carrot"},
-  {row:1806, store:"건파파0201", item:"미리 연장 · 300발주 (12/08 마감)", due:"2026-12-08", status:"todo", who:"carrot"},
-  {row:1983, store:"집앤콕", item:"연장 · 200발주 (12/08 마감)", due:"2026-12-08", status:"todo", who:"carrot"},
-  {row:1984, store:"집앤콕", item:"연장 · 200발주 (12/08 마감)", due:"2026-12-08", status:"todo", who:"carrot"},
-  {row:1985, store:"집앤콕(스토어변경)", item:"연장 · 200발주 (12/08 마감)", due:"2026-12-08", status:"todo", who:"carrot"},
-  {row:1986, store:"플로우민", item:"연장 · 200발주 (12/08 마감)", due:"2026-12-08", status:"todo", who:"carrot"},
-  {row:1987, store:"닥터하르", item:"연장 · 200발주 (12/08 마감)", due:"2026-12-08", status:"todo", who:"carrot"},
-  {row:1988, store:"랩온랩", item:"연장 · 200발주 (12/08 마감)", due:"2026-12-08", status:"todo", who:"carrot"},
-  {row:1989, store:"멜로우네이쳐", item:"연장 · 200발주 (12/08 마감)", due:"2026-12-08", status:"todo", who:"carrot"},
-  {row:1990, store:"지엔랩", item:"연장 · 200발주 (12/08 마감)", due:"2026-12-08", status:"todo", who:"carrot"},
-  {row:1991, store:"랩온랩", item:"연장 · 200발주 (12/08 마감)", due:"2026-12-08", status:"todo", who:"carrot"},
+  // 🥕 12/08 마감 12행 — 전부 연장완료 → 12/09 06:50 완료행 정리로 숨김
+  {row:"12/08", store:"발주시트 12/08 마감 12행", item:"연장완료 · 미리 연장 3 · 연장 9 · 2,700발주 → 12/09 06:50 정리로 1914~1931 숨김", due:"2026-12-08", status:"done", who:"carrot"},
+  // 🥕 12/08 오후 · 발주시트 2026~2043 연장 18건 중 17건 + R v + N열 정렬 (1건 총괄 직접)
+  {row:"2026~2043", store:"당근맨 연장 18건", item:"발주시트 17건 연장 · R2026:R2036·R2038:R2043 v · N열 정렬 (12/12→12/20) · 집앤콕(스토어변경) 89468641707은 총괄 직접", due:"2026-12-08", status:"done", who:"carrot", prev:"12/08"},
+  // 🗂 12/09 06:50 · 완료행 정리 첫 자동 실행
+  {row:"06:50", store:"🗂️ 완료행 정리 (첫 자동)", item:"발주시트 18행 9구간 → 1914~1931 숨김 · 1932행부터 표시 · 값 손실 0건", due:"2026-12-09", status:"done", who:"potato"},
+  // 🐭 12/09 · 오늘연장필요 4행 8칸 보라색 표시 완료
+  {row:"12/09", store:"발주시트 12/09 마감 4행", item:"보라색 8칸 · 1933 고고현수막 · 1955 한일의료기 공식인증몰 · 1956 한일의료기몰 · 2014 브랜드파트너", due:"2026-12-09", status:"done", who:"splinter"},
+  // 💰 12/09 · 비즈머니 1,371,130원 (12/08 대비 −25,640원)
+  {row:"12/09", store:"기프티쇼 비즈머니", item:"1,371,130원 확인(08:32:18) · 수요일 여유 · 충전 불필요", due:"2026-12-09", status:"done", who:"coin"},
+  // 🥔 12/09 · 코지웰 2건 업로드완료
+  {row:"1870~1871", store:"코지웰 (숨김 구간)", item:"R 업로드필요 → 업로드완료 · 1870 86221600973 · 1871 86221369355 (12/10 마감)", due:"2026-12-10", status:"done", who:"potato"},
+  // 🐭 12/09 · 당근 설정 657~660 신규 4건 — 등록 보류
+  {row:657, store:"Rrt Logis", item:"거치대 · 신규 1,000발주 · 12/09~12/11 (AD 공란 · 등록 보류)", due:"2026-12-11", status:"wait", who:"splinter"},
+  {row:658, store:"Rrt Logis", item:"무선충전기 · 신규 1,000발주 · 12/09~12/11 (AD 공란 · 등록 보류)", due:"2026-12-11", status:"wait", who:"splinter"},
+  {row:659, store:"Rrt Logis", item:"보조배터리 · 신규 400발주 · 12/09~12/11 (AD 공란 · 등록 보류)", due:"2026-12-11", status:"wait", who:"splinter"},
+  {row:660, store:"멀티스토어119", item:"차량용 핸드폰 거치대 · 신규 500발주 · 12/09~12/11 (AD 공란 · 등록 보류)", due:"2026-12-11", status:"wait", who:"splinter"},
+  // 🥕 12/09 마감 4행 — 발주시트 연장 지정 대기
+  {row:1933, store:"고고현수막", item:"연장 · 2855985607 (12/09 마감)", due:"2026-12-09", status:"todo", who:"carrot"},
+  {row:1955, store:"한일의료기 공식인증몰", item:"연장 · 12477577185 (12/09 마감)", due:"2026-12-09", status:"todo", who:"carrot"},
+  {row:1956, store:"한일의료기몰", item:"연장 · 4996454331 (12/09 마감)", due:"2026-12-09", status:"todo", who:"carrot"},
+  {row:2014, store:"브랜드파트너", item:"연장 · 12356257432 (12/09 마감)", due:"2026-12-09", status:"todo", who:"carrot", link:"https://smartstore.naver.com/etcshopping09/products/12356257432"},
 ];
 
 /* ── 탭 ───────────────────────────────── */
@@ -1670,10 +1748,10 @@ function dueLabel(d){
   return m + '/' + dd;
 }
 function daysLeft(d){
-  const base = new Date('2026-12-08T10:00:00+09:00');
+  const base = new Date('2026-12-09T10:00:00+09:00');
   return Math.round((new Date(d + 'T23:59:59+09:00') - base) / 86400000);
 }
-const AVA = {carrot:'assets/char-carrot-sm.webp', coin:'assets/char-purple-sm.webp', grape:'assets/char-grape-sm.webp', splinter:'assets/char-splinter-sm.webp', red:'assets/char-red-sm.webp', potato:'assets/char-blue-sm.webp', april:'assets/char-april-sm.webp'};
+const AVA = {carrot:'assets/char-carrot-sm.webp', coin:'assets/char-purple-sm.webp', grape:'assets/char-grape-sm.webp', splinter:'assets/char-splinter-sm.webp', red:'assets/char-red-sm.webp', potato:'assets/char-blue-sm.webp', april:'assets/char-april-sm.webp', mickey:'assets/char-mickey-sm.webp'};
 const RANK = {wait:0, own:0, todo:0, done:1};
 function render(){
   const q = (qEl.value || '').trim().toLowerCase();

@@ -32,7 +32,7 @@
 | 캐릭터 | 큰 그림 (오피스) | 얼굴 (아바타) |
 |---|---|---|
 | 당근맨 (주황 띠) | `assets/char-carrot-lg.webp` | `assets/char-carrot-sm.webp` |
-| 머니체크맨 (보라 띠) | `assets/char-purple-lg.webp` | `assets/char-purple-sm.webp` |
+| 머니체크맨 (슈레더 · 은색 갑옷·보라 망토) | `assets/char-shredder-lg.webp` | `assets/char-shredder-sm.webp` |
 | 포테이토맨총괄 (파란 띠) | `assets/char-blue-lg.webp` | `assets/char-blue-sm.webp` |
 | 신-스프린터사부 (쥐) | `assets/char-splinter-lg.webp` | `assets/char-splinter-sm.webp` |
 | 라파엘로커팅맨 (빨간 띠) | `assets/char-red-lg.webp` | `assets/char-red-sm.webp` |

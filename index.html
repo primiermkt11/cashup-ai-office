@@ -443,7 +443,14 @@
     .hq-hatch{width:24%; height:18%}
     .hq-hatch-label{font-size:9.5px; padding:4px 8px; top:calc(100% + 4px); gap:3px}
     .kpi .k-val{font-size:22px}
-    .board-bottom{grid-template-columns:1fr !important}
+    .board-bottom{grid-template-columns:minmax(0,1fr) !important}
+    .board{grid-template-columns:minmax(0,1fr)}
+    .board .row{min-width:0}
+    .row .item{overflow-wrap:anywhere}
+    .sched{min-width:0}
+    .card-b{min-width:0}
+    .rule{flex-wrap:wrap; min-width:0}
+    .rule > span{min-width:0; overflow-wrap:anywhere}
     .top-actions .pill:nth-child(2){display:none}
     .ticker{font-size:12px}
     .row{grid-template-columns:34px minmax(0,1fr) 54px auto; gap:8px; padding:10px 12px}

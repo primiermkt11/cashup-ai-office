@@ -1984,15 +1984,30 @@ document.querySelectorAll('.members .member').forEach(card => {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'm-more';
+  btn.hidden = true;                       // 측정 전에는 숨김
   btn.setAttribute('aria-expanded', 'false');
   btn.innerHTML = '<span>내용 더보기</span><span class="chev">▾</span>';
   box.after(btn);
-  requestAnimationFrame(() => {
-    if (box.scrollHeight <= box.clientHeight + 2) {   // 10줄 이하 카드는 그대로 둔다
+
+  let measured = false;
+  function measure(){
+    if (measured || !box.isConnected) return;
+    if (box.clientHeight <= 0) return;      // 아직 화면에 없음(숨김 패널) → 나중에
+    measured = true;
+    if (box.scrollHeight <= box.clientHeight + 2){   // 10줄 이하 카드는 원래대로
       tail.forEach(p => card.insertBefore(p, box));
       box.remove(); btn.remove();
+    } else {
+      btn.hidden = false;
     }
-  });
+  }
+  if (window.ResizeObserver){
+    const ro = new ResizeObserver(measure);
+    ro.observe(box);
+  }
+  window.addEventListener('resize', measure);
+  setTimeout(measure, 600);
+
   btn.addEventListener('click', () => {
     const open = box.classList.toggle('expanded');
     btn.setAttribute('aria-expanded', String(open));

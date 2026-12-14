@@ -34,24 +34,28 @@
   a{color:inherit}
   button{font:inherit; cursor:pointer}
 
-  /* ── top bar ───────────────────────────── */
+  /* ── top bar (로비 바 · 화면 제일 위) ────── */
   .topbar{
     position:sticky; top:0; z-index:50;
-    display:flex; align-items:center; gap:14px; justify-content:space-between;
-    padding:14px clamp(14px,3vw,32px);
-    background:rgba(255,251,244,.86); backdrop-filter:saturate(140%) blur(12px);
+    padding:8px clamp(12px,3vw,28px);
+    background:rgba(255,251,244,.92); backdrop-filter:saturate(140%) blur(12px);
     border-bottom:1px solid var(--line);
   }
-  .brand{display:flex; align-items:center; gap:12px; min-width:0}
+  .topbar-inner{display:flex; align-items:center; gap:10px; width:100%; max-width:1180px; margin:0 auto}
+  .brand{display:flex; align-items:center; gap:9px; min-width:0; flex:0 0 auto}
   .logo{
-    width:44px; height:44px; flex:0 0 44px; border-radius:14px; display:grid; place-items:center; overflow:hidden;
-    background:linear-gradient(145deg,#FFE2C6,#FFF6EA); border:1px solid #F5D9BC; font-size:23px;
+    width:34px; height:34px; flex:0 0 34px; border-radius:11px; display:grid; place-items:center; overflow:hidden;
+    background:linear-gradient(145deg,#FFE2C6,#FFF6EA); border:1px solid #F5D9BC; font-size:19px;
     box-shadow:0 4px 12px rgba(200,150,90,.14);
   }
   .logo img{width:100%; height:100%; object-fit:cover; object-position:50% 14%; transform:scale(1.18)}
-  .brand h1{font-size:18px; margin:0; letter-spacing:-.02em; white-space:nowrap}
-  .brand p{margin:1px 0 0; font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .top-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+  .brand h1{font-size:15px; margin:0; letter-spacing:-.02em; white-space:nowrap}
+  .brand p{margin:0; font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .topbar .tabs{margin:0; padding:0; border:0; background:none; box-shadow:none; flex:1 1 auto; min-width:0; gap:4px}
+  .topbar .tab{padding:8px 13px; border-radius:10px}
+  .top-actions{display:flex; align-items:center; gap:6px; flex:0 0 auto; margin-left:auto; justify-content:flex-end}
+  .btn.icon{gap:5px}
+  .btn-label{display:inline}
   .pill{
     display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 12px; border-radius:999px;
     font-size:12px; font-weight:600; color:var(--ink2); background:#fff; border:1px solid var(--line);
@@ -68,6 +72,13 @@
   .btn.primary{background:linear-gradient(180deg,#3D8BE0,#2F79CC); color:#fff; border-color:#2F79CC; box-shadow:0 6px 14px rgba(63,123,214,.28)}
 
   .wrap{max-width:1180px; margin:0 auto; padding:18px clamp(12px,3vw,28px) 56px}
+
+  /* ── 오늘의 운영 정보 카드 (지하본부 아래) ── */
+  .info-card{margin-bottom:18px}
+  .info-card .card-b{padding:14px 18px 16px}
+  .info-card .info-sub{margin:0 0 8px; font-size:12px; color:var(--muted); font-weight:600}
+  .info-card .pill{height:auto; padding:5px 12px; white-space:normal; line-height:1.45; text-align:left}
+  .info-card .ticker{margin:0; padding:0; background:none; border:0; justify-content:flex-start; gap:9px 18px}
 
   /* ── ticker ────────────────────────────── */
   .ticker{
@@ -430,17 +441,21 @@
     .vault-foot{padding:9px 15px}
     .vault-file{grid-template-columns:30px minmax(0,1fr)}
     .vf-actions{grid-column:1/-1; justify-content:flex-start}
-    .brand p{display:none}
-    .topbar{padding:10px 14px; gap:8px; flex-wrap:nowrap}
-    .top-actions .pill:first-child{display:none}
-    .btn{white-space:nowrap}
-    .brand h1{font-size:16px}
-    .logo{width:38px; height:38px; flex:0 0 38px; border-radius:12px; font-size:20px}
-    .top-actions{gap:6px; flex-wrap:nowrap}
-    .btn{padding:0 10px; font-size:12px}
-    .tabs{width:100%; gap:4px; padding:4px}
-    .tab{flex:1; justify-content:center; padding:8px 4px; font-size:12px}
+    .topbar{padding:7px 10px}
+    .topbar-inner{gap:6px}
+    .brand{gap:6px}
+    .brand h1{display:none}
+    .logo{width:30px; height:30px; flex:0 0 30px; border-radius:10px; font-size:17px}
+    .topbar .tabs{gap:3px}
+    .topbar .tab{padding:8px 6px; font-size:12px}
+    .tab{flex:1 1 auto; justify-content:center; font-size:12px}
     .tab .count{display:none}
+    .top-actions{gap:4px}
+    .btn{white-space:nowrap; padding:0 10px; font-size:12px; height:32px}
+    .btn.icon{width:30px; padding:0; justify-content:center; font-size:14px}
+    .btn-label{display:none}
+    .info-card .card-b{padding:12px 14px 14px}
+    .info-card .ticker{gap:7px 14px}
     .kpi{padding:12px 15px !important}
     .kpi .k-val{margin:4px 0 2px}
     .kpi .k-top{font-size:12px}
@@ -461,7 +476,6 @@
     .card-b{min-width:0}
     .rule{flex-wrap:wrap; min-width:0}
     .rule > span{min-width:0; overflow-wrap:anywhere}
-    .top-actions .pill:nth-child(2){display:none}
     .ticker{font-size:12px}
     .row{grid-template-columns:34px minmax(0,1fr) 54px auto; gap:8px; padding:10px 12px}
     .search{flex:1 1 100%; margin-left:0; min-width:0}
@@ -514,46 +528,25 @@
 
 <div id="app" hidden>
 
-<header class="topbar">
-  <div class="brand">
-    <div class="logo"><img src="assets/char-carrot-sm.webp" alt="캐시업 AI 오피스"></div>
-    <div>
+<header class="topbar" id="lobbyBar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo"><img src="assets/char-carrot-sm.webp" alt="캐시업 AI 오피스"></div>
       <h1>캐시업 AI 오피스</h1>
-      <p>로직의힘X당근리워드26년 · 발주 연장 &amp; 기프티쇼 비즈머니 데스크</p>
     </div>
-  </div>
-  <div class="top-actions">
-    <span class="pill live"><span class="dot"></span>자동 운영 중</span>
-    <span class="pill">📅 2026-12-14 08:45 기준 · 비즈머니 1,068,760원 · 오늘 마감 7건(1,047,600원)</span>
-    <button class="btn" onclick="location.reload()">🔄 새로고침</button>
-    <button class="btn" id="logoutBtn" title="로그아웃">🔒 로그아웃</button>
+    <nav class="tabs" role="tablist" aria-label="화면 전환">
+      <button class="tab" role="tab" id="tab-lobby" aria-controls="panel-lobby" aria-selected="true" data-panel="lobby">🏢 로비 <span class="count">9</span></button>
+      <button class="tab" role="tab" id="tab-board" aria-controls="panel-board" aria-selected="false" data-panel="board">🗂 작업 보드 <span class="count" id="tab-board-count">110</span></button>
+      <button class="tab" role="tab" id="tab-schedule" aria-controls="panel-schedule" aria-selected="false" data-panel="schedule">⏰ 자동 스케줄</button>
+    </nav>
+    <div class="top-actions">
+      <button class="btn icon" type="button" onclick="location.reload()" title="새로고침" aria-label="새로고침">🔄<span class="btn-label"> 새로고침</span></button>
+      <button class="btn icon" type="button" id="logoutBtn" title="로그아웃" aria-label="로그아웃">🔒<span class="btn-label"> 로그아웃</span></button>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
-
-  <div class="ticker">
-    <span>⏰ 다음 자동 체크까지 <b id="countdown">--:--:--</b> <span class="sep">·</span> 매일 08:30 · 💰 머니체크맨</span>
-    <span>💰 머니체크맨 <b>1,068,760원</b> <span class="sep">·</span> 12/14 08:33 · 전일 1,102,270원 → −33,510원 · 월요일 평일이라 충전 알람 대상 아님</span>
-    <span>🦇 배트맨 <b>12/12 전수 대조 완료</b> <span class="sep">·</span> 261슬롯·87상품 vs 퀴즈 141건 · 손해 위험 0 · 총괄 확인 완료</span>
-    <span>🐭 보라색 <b>12/14 08:10 · 7행 14칸</b> <span class="sep">·</span> 2039·2040·2051·2085~2088 · 합계 1,047,600원 · 다음 12/15(화) 19건</span>
-    <span>🥕 당근맨 <b>오늘 마감 7건</b> <span class="sep">·</span> 보이는 105행 R 105/105 v · 내일 12/15 19건 1,069,200원 · 연장은 총괄 지정 시</span>
-    <span>🗂️ 완료행 정리 <b>12/14 06:58</b> <span class="sep">·</span> 신규 이동 0건 · 숨김 빈 바 4행 합침 → 숨김 6~2033 · topBar 2034</span>
-    <span>🐭 미키마우스 <b>본문 정비 완료</b> <span class="sep">·</span> 마시2117 배너 교체 · 2118 배너·카드 삽입 · 2119 카드 교체 · 2118 이상 광고 유지</span>
-    <span>🟣 연장맨 연장작업 <b>12/11 4건 완료</b> <span class="sep">·</span> 12/12~12/21 · 루꼴라 12/14~12/23 · 새 요청 없음</span>
-    <span>🐭 신규 광고 <b>29건 등록</b> <span class="sep">·</span> 643~675 24건 + <b>677~681(12/11)</b> 5건 · AD v 29건 · 업로드필요 0 · 마지막 681</span>
-    <span>📦 롯4형제 <b>다음 12/18(금) 17:00</b> <span class="sep">·</span> 12/11자 4개 대조 완료 · 다음 대조 12/19(토) 10:30</span>
-    <span>❤️ 찜 광고 <b>2건 가동</b> <span class="sep">·</span> 마시2115 티와이3 · <b>마시2116 론다 스토어찜(총 110)</b> · 둘 다 12/31</span>
-    <span>📰 에이프릴기자 <b>원부 키워드 55개</b> <span class="sep">·</span> 콤비 24 · <b>유기수저 5(12/11)</b> · 맛팜 7 · 마시 6~8행 15</span>
-    <span>🔍 퀴즈 점검 <b>144건 완료</b> <span class="sep">·</span> 광고내용 이미지 <code>52b77eb6…</code> 단일 · 배너 <code>44c2b0fa…</code> 전수 확인 · 선행 문구 2건 제거</span>
-    <span>⏰ 스케줄 <b>정리 06:50 · 보라 08:00(평일) · 머니 08:30 · 오피스 08:45</b> <span class="sep">·</span> 📦 금 17:00 · 📊 토 10:30</span>
-  </div>
-
-  <nav class="tabs" role="tablist" aria-label="화면 전환">
-    <button class="tab" role="tab" id="tab-lobby" aria-controls="panel-lobby" aria-selected="true" data-panel="lobby">🏢 로비 <span class="count">9</span></button>
-    <button class="tab" role="tab" id="tab-board" aria-controls="panel-board" aria-selected="false" data-panel="board">🗂 작업 보드 <span class="count" id="tab-board-count">110</span></button>
-    <button class="tab" role="tab" id="tab-schedule" aria-controls="panel-schedule" aria-selected="false" data-panel="schedule">⏰ 자동 스케줄</button>
-  </nav>
 
   <!-- ══════════ 로비 ══════════ -->
   <section id="panel-lobby" role="tabpanel" aria-labelledby="tab-lobby">
@@ -688,6 +681,36 @@
         <span class="chip"><span class="ava xs" style="--soft:#FDF3DF"><img src="assets/char-april-sm.webp" alt=""></span><span class="swatch" style="background:var(--gold)"></span>노란 점프수트 · 에이프릴기자 (원부 키워드 발굴)</span>
         <span class="chip"><span class="ava xs" style="--soft:#FDEBE9"><img src="assets/char-mickey-sm.webp" alt=""></span><span class="swatch" style="background:#2B2B2B"></span>검정 털 · 미키마우스 (마시 테라 신규 등록 + 찜 전담)</span>
         <span class="chip"><span class="ava xs" style="--soft:#EDEFF4"><img src="assets/char-batman-sm.webp" alt=""></span><span class="swatch" style="background:#2F3646"></span>검정 아머 · 🦇 배트맨 (롯4형제 대조 · 캐시업 광고 추출)</span>
+      </div>
+    </section>
+
+    <!-- ══════════ 오늘의 운영 정보 (기존 상단 헤더·티커 → 지하본부 영역 아래로 이동) ══════════ -->
+    <section class="card info-card" id="topInfo" aria-label="오늘의 운영 정보">
+      <div class="card-h">
+        <h2>📋 오늘의 운영 정보</h2>
+        <div class="scene-h-right">
+          <span class="pill live"><span class="dot"></span>자동 운영 중</span>
+          <span class="pill">📅 2026-12-14 08:45 기준 · 비즈머니 1,068,760원 · 오늘 마감 7건(1,047,600원)</span>
+        </div>
+      </div>
+      <div class="card-b">
+        <p class="info-sub">로직의힘X당근리워드26년 · 발주 연장 &amp; 기프티쇼 비즈머니 데스크</p>
+        <div class="ticker">
+          <span>⏰ 다음 자동 체크까지 <b id="countdown">--:--:--</b> <span class="sep">·</span> 매일 08:30 · 💰 머니체크맨</span>
+          <span>💰 머니체크맨 <b>1,068,760원</b> <span class="sep">·</span> 12/14 08:33 · 전일 1,102,270원 → −33,510원 · 월요일 평일이라 충전 알람 대상 아님</span>
+          <span>🦇 배트맨 <b>12/12 전수 대조 완료</b> <span class="sep">·</span> 261슬롯·87상품 vs 퀴즈 141건 · 손해 위험 0 · 총괄 확인 완료</span>
+          <span>🐭 보라색 <b>12/14 08:10 · 7행 14칸</b> <span class="sep">·</span> 2039·2040·2051·2085~2088 · 합계 1,047,600원 · 다음 12/15(화) 19건</span>
+          <span>🥕 당근맨 <b>오늘 마감 7건</b> <span class="sep">·</span> 보이는 105행 R 105/105 v · 내일 12/15 19건 1,069,200원 · 연장은 총괄 지정 시</span>
+          <span>🗂️ 완료행 정리 <b>12/14 06:58</b> <span class="sep">·</span> 신규 이동 0건 · 숨김 빈 바 4행 합침 → 숨김 6~2033 · topBar 2034</span>
+          <span>🐭 미키마우스 <b>본문 정비 완료</b> <span class="sep">·</span> 마시2117 배너 교체 · 2118 배너·카드 삽입 · 2119 카드 교체 · 2118 이상 광고 유지</span>
+          <span>🟣 연장맨 연장작업 <b>12/11 4건 완료</b> <span class="sep">·</span> 12/12~12/21 · 루꼴라 12/14~12/23 · 새 요청 없음</span>
+          <span>🐭 신규 광고 <b>29건 등록</b> <span class="sep">·</span> 643~675 24건 + <b>677~681(12/11)</b> 5건 · AD v 29건 · 업로드필요 0 · 마지막 681</span>
+          <span>📦 롯4형제 <b>다음 12/18(금) 17:00</b> <span class="sep">·</span> 12/11자 4개 대조 완료 · 다음 대조 12/19(토) 10:30</span>
+          <span>❤️ 찜 광고 <b>2건 가동</b> <span class="sep">·</span> 마시2115 티와이3 · <b>마시2116 론다 스토어찜(총 110)</b> · 둘 다 12/31</span>
+          <span>📰 에이프릴기자 <b>원부 키워드 55개</b> <span class="sep">·</span> 콤비 24 · <b>유기수저 5(12/11)</b> · 맛팜 7 · 마시 6~8행 15</span>
+          <span>🔍 퀴즈 점검 <b>144건 완료</b> <span class="sep">·</span> 광고내용 이미지 <code>52b77eb6…</code> 단일 · 배너 <code>44c2b0fa…</code> 전수 확인 · 선행 문구 2건 제거</span>
+          <span>⏰ 스케줄 <b>정리 06:50 · 보라 08:00(평일) · 머니 08:30 · 오피스 08:45</b> <span class="sep">·</span> 📦 금 17:00 · 📊 토 10:30</span>
+          </div>
       </div>
     </section>
 

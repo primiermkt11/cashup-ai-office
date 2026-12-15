@@ -505,6 +505,20 @@
     .btn.icon{width:28px; height:30px; font-size:13px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
+  /* ── 보고/피드 항목 한 줄씩 표시 (12/16 총괄 요청) ── */
+  .ln{display:block}
+  .kpi.money .k-sub{display:block; line-height:1.75}
+  .kpi.money .k-sub .ln{margin-top:2px}
+  .info-card .ticker{display:block}
+  .info-card .ticker > span{display:block; padding:5px 0; line-height:1.6}
+  .info-card .ticker > span + span{border-top:1px dashed #F1E4D4}
+  .info-card .ticker > span.firstvis{border-top:0}
+  .info-card .ticker > span[hidden]{display:none !important}
+  .rule.wrap{align-items:flex-start}
+  .rule.wrap .k{margin-top:1px}
+  .rule.wrap > span:last-child{line-height:1.75}
+  [data-date][hidden]{display:none !important}
+
 </style>
 </head>
 <body>
@@ -562,10 +576,14 @@
   <section id="panel-lobby" role="tabpanel" aria-labelledby="tab-lobby">
 
     <div class="kpis">
-      <article class="card kpi" style="--accent:var(--coin); --soft:var(--coin-soft)">
+      <article class="card kpi money" style="--accent:var(--coin); --soft:var(--coin-soft)">
         <div class="k-top">💰 기프티쇼 비즈머니</div>
         <div class="k-val">883,930<small>원</small></div>
-        <div class="k-sub"><span class="badge ok">충전 불필요</span> 수요일 · 12/16 08:31 (12/15 대비 <b>−32,370원</b>)<br><span style="color:var(--muted); font-size:11.5px">일반 평일이라 20만원 기준만 확인 · 기준 대비 +683,930원 여유 → 충전 불필요 · 12월 누적 1,176,170원 소진</span></div>
+        <div class="k-sub"><span class="badge ok">충전 불필요</span> 수요일 12/16 08:31
+          <span class="ln">· 12/15 대비 <b>−32,370원</b> (충전 없음)</span>
+          <span class="ln">· 20만원 기준 대비 <b>+683,930원</b> 여유</span>
+          <span class="ln">· 12월 누적 <b>1,176,170원</b> 소진</span>
+        </div>
         <div class="bar coin" style="background:#FCF2E2"><i style="width:80%; background:linear-gradient(90deg,#F7CE7A,#E0A93B)"></i></div>
       </article>
 
@@ -700,27 +718,28 @@
         <h2>📋 오늘의 운영 정보</h2>
         <div class="scene-h-right">
           <span class="pill live"><span class="dot"></span>자동 운영 중</span>
-          <span class="pill">📅 2026-12-15 08:45 기준 · 비즈머니 883,930원(12/16 08:31) · 오늘 마감 16건(880,200원)</span>
+          <span class="pill">📅 2026-12-15 08:45 기준<br>비즈머니 883,930원(12/16 08:31)<br>오늘 마감 16건(880,200원)</span>
         </div>
       </div>
       <div class="card-b">
         <p class="info-sub">로직의힘X당근리워드26년 · 발주 연장 &amp; 기프티쇼 비즈머니 데스크</p>
         <div class="ticker">
           <span>⏰ 다음 자동 체크까지 <b id="countdown">--:--:--</b> <span class="sep">·</span> 매일 08:30 비즈머니(12/14부터 아이언맨 님 비서 이관)</span>
-          <span>💰 머니체크맨 <b>883,930원</b> <span class="sep">·</span> 12/16 08:31 · 전일 916,300원 → −32,370원 · 수요일 평일이라 충전 알람 대상 아님 · 12월 누적 1,176,170원</span>
-          <span>🦇 배트맨 <b>12/12 전수 대조 완료</b> <span class="sep">·</span> 261슬롯·87상품 vs 퀴즈 141건 · 손해 위험 0 · 총괄 확인 완료</span>
-          <span>🐭 보라색 <b>12/15 08:02 · 16행 32칸</b> <span class="sep">·</span> 2041~2047 · 2073 · 2091~2098 · 합계 880,200원 · 다음 12/16(수) 5건</span>
-          <span>🥕 당근맨 <b>오늘 마감 16건</b> <span class="sep">·</span> 보이는 105행 R 105/105 v(10,206,000원) · 내일 12/16 5건 278,100원 · 연장은 총괄 지정 시</span>
-          <span>🌙 12/14 저녁 <b>18건 + 3건 + 찜 1건</b> <span class="sep">·</span> 당근맨 2151~2168 · 스프린터 683~685 · 미키마우스 마시2120 클레브 찜</span>
-          <span>🗂️ 완료행 정리 <b>12/15 06:52</b> <span class="sep">·</span> 완료 16행(연장완료 13·종료 3) → 2050~2065 숨김 · topBar 2066 · 중복 바 2067·2072</span>
-          <span>🐭 미키마우스 <b>본문 정비 완료</b> <span class="sep">·</span> 마시2117 배너 교체 · 2118 배너·카드 삽입 · 2119 카드 교체 · 2118 이상 광고 유지</span>
-          <span>🟣 연장맨 연장작업 <b>12/11 4건 완료</b> <span class="sep">·</span> 12/12~12/21 · 루꼴라 12/14~12/23 · 새 요청 없음</span>
-          <span>🐭 신규 광고 <b>32건 등록</b> <span class="sep">·</span> 643~675 24건 + 677~681 5건 + <b>683~685(12/14)</b> 3건 · 업로드필요 0 · 마지막 685</span>
+          <span data-date="2026-12-16">💰 머니체크맨 <b>883,930원</b> <span class="sep">·</span> 12/16 08:31 · 전일 916,300원 → −32,370원 · 수요일 평일이라 충전 알람 대상 아님 · 12월 누적 1,176,170원</span>
+          <span data-date="2026-12-12">🦇 배트맨 <b>12/12 전수 대조 완료</b> <span class="sep">·</span> 261슬롯·87상품 vs 퀴즈 141건 · 손해 위험 0 · 총괄 확인 완료</span>
+          <span data-date="2026-12-15">🐭 보라색 <b>12/15 08:02 · 16행 32칸</b> <span class="sep">·</span> 2041~2047 · 2073 · 2091~2098 · 합계 880,200원 · 다음 12/16(수) 5건</span>
+          <span data-date="2026-12-15">🥕 당근맨 <b>오늘 마감 16건</b> <span class="sep">·</span> 보이는 105행 R 105/105 v(10,206,000원) · 내일 12/16 5건 278,100원 · 연장은 총괄 지정 시</span>
+          <span data-date="2026-12-14">🌙 12/14 저녁 <b>18건 + 3건 + 찜 1건</b> <span class="sep">·</span> 당근맨 2151~2168 · 스프린터 683~685 · 미키마우스 마시2120 클레브 찜</span>
+          <span data-date="2026-12-15">🗂️ 완료행 정리 <b>12/15 06:52</b> <span class="sep">·</span> 완료 16행(연장완료 13·종료 3) → 2050~2065 숨김 · topBar 2066 · 중복 바 2067·2072</span>
+          <span data-date="2026-12-12">🐭 미키마우스 <b>본문 정비 완료</b> <span class="sep">·</span> 마시2117 배너 교체 · 2118 배너·카드 삽입 · 2119 카드 교체 · 2118 이상 광고 유지</span>
+          <span data-date="2026-12-11">🟣 연장맨 연장작업 <b>12/11 4건 완료</b> <span class="sep">·</span> 12/12~12/21 · 루꼴라 12/14~12/23 · 새 요청 없음</span>
+          <span data-date="2026-12-14">🐭 신규 광고 <b>32건 등록</b> <span class="sep">·</span> 643~675 24건 + 677~681 5건 + <b>683~685(12/14)</b> 3건 · 업로드필요 0 · 마지막 685</span>
           <span>📦 롯4형제 <b>다음 12/18(금) 17:00</b> <span class="sep">·</span> 12/11자 4개 대조 완료 · 다음 대조 12/19(토) 10:30</span>
           <span>❤️ 찜 광고 <b>3건 가동</b> <span class="sep">·</span> 마시2115 티와이3 · 마시2116 론다 스토어찜(총 110) · <b>마시2120 클레브(300명·하루 10)</b></span>
           <span>📰 에이프릴기자 <b>원부 키워드 55개</b> <span class="sep">·</span> 콤비 24 · <b>유기수저 5(12/11)</b> · 맛팜 7 · 마시 6~8행 15</span>
-          <span>🔍 퀴즈 점검 <b>144건 완료</b> <span class="sep">·</span> 광고내용 이미지 <code>52b77eb6…</code> 단일 · 배너 <code>44c2b0fa…</code> 전수 확인 · 선행 문구 2건 제거</span>
+          <span data-date="2026-12-13">🔍 퀴즈 점검 <b>144건 완료</b> <span class="sep">·</span> 광고내용 이미지 <code>52b77eb6…</code> 단일 · 배너 <code>44c2b0fa…</code> 전수 확인 · 선행 문구 2건 제거</span>
           <span>⏰ 스케줄 <b>정리 06:50 · 보라 08:00(평일) · 비즈머니 08:30(아이언맨 비서) · 오피스 08:45</b> <span class="sep">·</span> 📦 금 17:00 · 📊 토 10:30 · ⏰ 평일 17:10 당근·스프린터 확인</span>
+          <span style="display:block; border-top:0; padding-top:6px; margin-top:2px; font-size:11.5px; color:var(--muted)">🕘 이틀이 지난 기록(경과 2일 이상)은 KST 기준으로 자동 숨김 — <code>data-date="YYYY-MM-DD"</code> 값으로 판단합니다(오늘·어제 기록만 표시)</span>
           </div>
       </div>
     </section>
@@ -753,7 +772,15 @@
           </div>
         </div>
         <p>캐시업 기프티쇼 비즈머니(<b>giftishowBiz</b>) 잔액을 <b>매일 오전 08:30</b>에 확인하고 매일 알림으로 보고합니다. <b>12/14부터 이 확인·보고는 아이언맨(@aieonmaen6) 님 비서가 이관받아</b> 수행하고(12/15 08:32 첫 보고), 오피스에 있던 08:30 자동 조회 일과는 <b>12/15 정리</b>했습니다. 잔액·집계는 계속 이 카드에 반영합니다.</p>
-        <p style="margin-top:8px; font-size:12px; color:var(--muted); line-height:1.6">12/16 08:31 · ‘잔액 가져오기’ 갱신 후 <b>883,930원</b> 확인(마지막수정 08:31). 전일 08:31 916,300원 대비 <b>−32,370원</b>(약 24시간 소진)이고 충전은 없었습니다. 수요일 일반 평일이라 <b>20만원 기준</b>만 보면 되고 기준 대비 <b>+683,930원</b> 여유라 <b>충전 불필요</b>입니다. 전일 15.2만원 소진에서 오늘 3.2만원으로 줄었습니다(12/15 08:31 → 12/16 08:31). <b>12월 누적 소진은 1,176,170원</b>(12/01~12/16 08:31 · 잔액 감소 기준 · 충전 없음)입니다. 다음 주 12/25(금) 성탄절은 금~일 3일 연휴라 12/24(목)에 5일치 <b>150만원</b> 기준으로 봅니다.<br><b>12/09 역할 분리</b> · 보라 띠 두 명이 비즈머니·연장작업을 같이 했던 것을 <b>머니체크맨 = 💰 슈레더(악당)</b>으로 정리해 <b>비즈머니만</b> 보고하고, <b>보라색띠 연장맨</b>은 <b>캐시업연장건처리</b> 연장 전담으로 분리했습니다. 슈레더 3D 피규어는 12/09 지하본부에 올렸고 <b>12/10 총괄 승인</b>으로 오피스 캐릭터 이미지를 슈레더로 교체했습니다(<code>char-shredder-lg/sm.webp</code>).</p>
+        <p style="margin-top:8px; font-size:12px; color:var(--muted); line-height:1.6">12/16 08:31 · ‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:31)</p>
+        <p style="margin-top:6px; font-size:12px; color:var(--muted); line-height:1.75">
+          <span class="ln">· 현재 잔액 <b>883,930원</b> (전일 916,300원 대비 <b>−32,370원</b> · 충전 없음)</span>
+          <span class="ln">· 수요일 일반 평일 → 20만원 기준 대비 <b>+683,930원</b> 여유 → <b>충전 불필요</b></span>
+          <span class="ln">· <b>12월 누적 소진 1,176,170원</b> (12/01~12/16 08:31 · 잔액 감소 기준 · 충전 없음)</span>
+          <span class="ln">· 전일 15.2만원 소진 → 오늘 3.2만원 (12/15 08:31 → 12/16 08:31)</span>
+          <span class="ln">· 다음 주 12/25(금) 성탄절 3일 연휴 → 12/24(목)에 5일치 <b>150만원</b> 기준 점검</span>
+        </p>
+        <p style="margin-top:8px; font-size:12px; color:var(--muted); line-height:1.6"><b>12/09 역할 분리</b> · 보라 띠 두 명이 비즈머니·연장작업을 같이 했던 것을 <b>머니체크맨 = 💰 슈레더(악당)</b>으로 정리해 <b>비즈머니만</b> 보고하고, <b>보라색띠 연장맨</b>은 <b>캐시업연장건처리</b> 연장 전담으로 분리했습니다. 슈레더 3D 피규어는 12/09 지하본부에 올렸고 <b>12/10 총괄 승인</b>으로 오피스 캐릭터 이미지를 슈레더로 교체했습니다(<code>char-shredder-lg/sm.webp</code>).</p>
         <div class="m-meta">
           <span class="badge ok">883,930원 · 충전 불필요</span>
           <span class="badge ok">12월 누적 1,176,170원</span>
@@ -1107,93 +1134,98 @@
         <div class="card-h"><h2>💰 비즈머니 체크 로그</h2><span class="hint">기프티쇼 비즈머니 · 매일 08:30 · 안전 기준 20만원 (금요일·휴일 전날은 (휴일+2)×30만원) · 12월 누적 1,176,170원</span></div>
         <div class="card-b">
           <div style="margin-bottom:12px; padding:11px 13px; border-radius:12px; background:#FFF3E0; font-size:12.5px; color:#C0761B; font-weight:600; line-height:1.7">
-            📊 <b>12월 누적 집계</b> · 12/01~12/16 08:31 잔액 감소 기준 <b>1,176,170원</b> 소진(충전 없음) · 현재 잔액 <b>883,930원</b> · 하루 평균 약 <b>7.7만원</b>꼴(15.3일) · 12/25(금) 성탄절 3일 연휴는 12/24(목)에 5일치 <b>150만원</b> 기준으로 점검합니다
+            📊 <b>12월 누적 집계</b><br>
+            <span class="ln">· 기간 12/01~12/16 08:31 (잔액 감소 기준)</span>
+            <span class="ln">· 누적 소진 <b>1,176,170원</b> (충전 없음)</span>
+            <span class="ln">· 현재 잔액 <b>883,930원</b></span>
+            <span class="ln">· 하루 평균 약 <b>7.7만원</b>꼴 (15.3일)</span>
+            <span class="ln">· 12/25(금) 성탄절 3일 연휴 → 12/24(목)에 5일치 <b>150만원</b> 기준으로 점검</span>
           </div>
           <div class="log">
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-shredder-sm.webp" alt=""></span>
               <span class="when">12-16 08:31</span>
-              <span class="what"><b>883,930원</b> · 하루 약 3.2만원 소진 <span class="badge ok">충전 불필요</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:31) · 수요일 일반 평일이라 20만원 기준만 확인(+683,930원 여유) · 12/15 916,300원 대비 <b>−32,370원</b> · 12월 누적 1,176,170원 · 다음 확인 12/17(목) 08:30</span></span>
+              <span class="what"><b>883,930원</b> · 하루 약 3.2만원 소진 <span class="badge ok">충전 불필요</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:31)<br>· 수요일 일반 평일이라 20만원 기준만 확인(+683,930원 여유)<br>· 12/15 916,300원 대비 <b>−32,370원</b><br>· 12월 누적 1,176,170원<br>· 다음 확인 12/17(목) 08:30</span></span>
             </div>
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-shredder-sm.webp" alt=""></span>
               <span class="when">12-15 08:31</span>
-              <span class="what"><b>916,300원</b> · 하루 약 15.2만원 소진 <span class="badge ok">충전 불필요</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:31:48) · 화요일 일반 평일이라 20만원 기준만 확인(+716,300원 여유) · 12/14 1,068,760원 대비 <b>−152,460원</b> · 12월 누적 1,143,800원 · 다음 확인 12/16(수) 08:30</span></span>
+              <span class="what"><b>916,300원</b> · 하루 약 15.2만원 소진 <span class="badge ok">충전 불필요</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:31:48)<br>· 화요일 일반 평일이라 20만원 기준만 확인(+716,300원 여유)<br>· 12/14 1,068,760원 대비 <b>−152,460원</b><br>· 12월 누적 1,143,800원<br>· 다음 확인 12/16(수) 08:30</span></span>
             </div>
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-shredder-sm.webp" alt=""></span>
               <span class="when">12-14 08:33</span>
-              <span class="what"><b>1,068,760원</b> · 하루 약 3.4만원 소진 <span class="badge ok">충전 불필요</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:33:09) · 월요일 일반 평일이라 20만원 기준만 확인 · 12/13 1,102,270원 대비 <b>−33,510원</b> · 다음 확인 12/15(화) 08:30</span></span>
+              <span class="what"><b>1,068,760원</b> · 하루 약 3.4만원 소진 <span class="badge ok">충전 불필요</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:33:09)<br>· 월요일 일반 평일이라 20만원 기준만 확인<br>· 12/13 1,102,270원 대비 <b>−33,510원</b><br>· 다음 확인 12/15(화) 08:30</span></span>
             </div>
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-shredder-sm.webp" alt=""></span>
               <span class="when">12-13 08:35</span>
-              <span class="what"><b>1,102,270원</b> · 하루 약 7.4만원 소진 <span class="badge ok">충전 불필요</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:35:20) · 일요일·내일 평일이라 주말 4일치 기준 대상 아님 · 12/12 1,176,370원 대비 <b>−74,100원</b> · 다음 확인 12/14(월) 08:30</span></span>
+              <span class="what"><b>1,102,270원</b> · 하루 약 7.4만원 소진 <span class="badge ok">충전 불필요</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:35:20)<br>· 일요일·내일 평일이라 주말 4일치 기준 대상 아님<br>· 12/12 1,176,370원 대비 <b>−74,100원</b><br>· 다음 확인 12/14(월) 08:30</span></span>
             </div>
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-shredder-sm.webp" alt=""></span>
               <span class="when">12-12 08:34</span>
-              <span class="what"><b>1,176,370원</b> · 주말 4일치 기준 <b>1,200,000원</b> 대비 <b>−23,630원</b> <span class="badge ok">운영 충분</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:34:05) · 토요일 · 12/11 1,263,570원 대비 <b>−87,200원</b> · 주말 넘겨도 충분 → 충전 불필요</span></span>
+              <span class="what"><b>1,176,370원</b> · 주말 4일치 기준 <b>1,200,000원</b> 대비 <b>−23,630원</b> <span class="badge ok">운영 충분</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:34:05)<br>· 토요일<br>· 12/11 1,263,570원 대비 <b>−87,200원</b><br>· 주말 넘겨도 충분 → 충전 불필요</span></span>
             </div>
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-shredder-sm.webp" alt=""></span>
               <span class="when">12-11 08:35</span>
-              <span class="what"><b>1,263,570원</b> · 주말 4일치 기준 <b>1,200,000원</b> 대비 <b>+63,570원</b> <span class="badge ok">여유</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:35:51) · 금요일 · 12/10 1,335,740원 대비 <b>−72,170원</b> · 토·일 넘겨도 충분 → 오늘 충전 불필요</span></span>
+              <span class="what"><b>1,263,570원</b> · 주말 4일치 기준 <b>1,200,000원</b> 대비 <b>+63,570원</b> <span class="badge ok">여유</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:35:51)<br>· 금요일<br>· 12/10 1,335,740원 대비 <b>−72,170원</b><br>· 토·일 넘겨도 충분 → 오늘 충전 불필요</span></span>
             </div>
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-shredder-sm.webp" alt=""></span>
               <span class="when">12-10 08:35</span>
-              <span class="what"><b>1,335,740원</b> · 20만원 기준 <b>+1,135,740원</b> <span class="badge ok">여유</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:35:55) · 목요일 · 12/09 1,371,130원 대비 <b>−35,390원</b> · 하루 30만원 기준 약 4.5일치 · 오늘 충전 불필요</span></span>
+              <span class="what"><b>1,335,740원</b> · 20만원 기준 <b>+1,135,740원</b> <span class="badge ok">여유</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:35:55)<br>· 목요일<br>· 12/09 1,371,130원 대비 <b>−35,390원</b><br>· 하루 30만원 기준 약 4.5일치<br>· 오늘 충전 불필요</span></span>
             </div>
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-shredder-sm.webp" alt=""></span>
               <span class="when">12-09 08:32</span>
-              <span class="what"><b>1,371,130원</b> · 20만원 기준 <b>+1,171,130원</b> <span class="badge ok">여유</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:32:18) · 수요일 · 12/08 1,396,770원 대비 <b>−25,640원</b> · 하루 30만원 기준 약 4.5일치 · 오늘 충전 불필요</span></span>
+              <span class="what"><b>1,371,130원</b> · 20만원 기준 <b>+1,171,130원</b> <span class="badge ok">여유</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:32:18)<br>· 수요일<br>· 12/08 1,396,770원 대비 <b>−25,640원</b><br>· 하루 30만원 기준 약 4.5일치<br>· 오늘 충전 불필요</span></span>
             </div>
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-shredder-sm.webp" alt=""></span>
               <span class="when">12-08 08:35</span>
-              <span class="what"><b>1,396,770원</b> · 20만원 기준 <b>+1,196,770원</b> <span class="badge ok">여유</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:35:35) · 화요일 · 12/07 1,474,120원 대비 <b>−77,350원</b> · 하루 30만원 기준 약 4.6일치 · 오늘 충전 불필요</span></span>
+              <span class="what"><b>1,396,770원</b> · 20만원 기준 <b>+1,196,770원</b> <span class="badge ok">여유</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 08:35:35)<br>· 화요일<br>· 12/07 1,474,120원 대비 <b>−77,350원</b><br>· 하루 30만원 기준 약 4.6일치<br>· 오늘 충전 불필요</span></span>
             </div>
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-shredder-sm.webp" alt=""></span>
               <span class="when">12-07 09:39</span>
-              <span class="what"><b>1,474,120원</b> · 120만원 기준으로도 <b>+274,120원</b> <span class="badge ok">여유</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 09:39:10) · 월요일 · 12/06 1,576,880원 대비 <b>−102,760원</b> · 오늘 충전 불필요</span></span>
+              <span class="what"><b>1,474,120원</b> · 120만원 기준으로도 <b>+274,120원</b> <span class="badge ok">여유</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인(마지막수정 09:39:10)<br>· 월요일<br>· 12/06 1,576,880원 대비 <b>−102,760원</b><br>· 오늘 충전 불필요</span></span>
             </div>
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-shredder-sm.webp" alt=""></span>
               <span class="when">12-06 09:32</span>
-              <span class="what"><b>1,576,880원</b> · 120만원 기준으로도 <b>+376,880원</b> <span class="badge ok">여유</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인 · 일요일 · 12/05 1,673,520원 대비 <b>−96,640원</b> · 오늘 충전 불필요</span></span>
+              <span class="what"><b>1,576,880원</b> · 120만원 기준으로도 <b>+376,880원</b> <span class="badge ok">여유</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인<br>· 일요일<br>· 12/05 1,673,520원 대비 <b>−96,640원</b><br>· 오늘 충전 불필요</span></span>
             </div>
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-shredder-sm.webp" alt=""></span>
               <span class="when">12-05 09:34</span>
-              <span class="what"><b>1,673,520원</b> · 안전 기준 <b>1,200,000원</b> 대비 <b>+473,520원</b> <span class="badge ok">여유</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인 · 토요일 · 12/04 767,930원 대비 <b>+905,590원 충전</b> 반영 · 주말~월요일 넘겨도 충분 → 충전 불필요</span></span>
+              <span class="what"><b>1,673,520원</b> · 안전 기준 <b>1,200,000원</b> 대비 <b>+473,520원</b> <span class="badge ok">여유</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인<br>· 토요일<br>· 12/04 767,930원 대비 <b>+905,590원 충전</b> 반영<br>· 주말~월요일 넘겨도 충분 → 충전 불필요</span></span>
             </div>
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-shredder-sm.webp" alt=""></span>
               <span class="when">12-04 09:34</span>
-              <span class="what"><b>767,930원</b> · 안전 기준 <b>1,200,000원</b> 대비 <b>−432,070원</b> <span class="badge hot">충전 필요</span><br><span style="color:var(--muted); font-size:11.5px">금요일 · 12/03 853,070원 대비 −85,140원 · 주말(토·일) 앞둔 4일치 120만원 미달 → 밤사이 충전으로 해소</span></span>
+              <span class="what"><b>767,930원</b> · 안전 기준 <b>1,200,000원</b> 대비 <b>−432,070원</b> <span class="badge hot">충전 필요</span><br><span style="color:var(--muted); font-size:11.5px">금요일<br>· 12/03 853,070원 대비 −85,140원<br>· 주말(토·일) 앞둔 4일치 120만원 미달 → 밤사이 충전으로 해소</span></span>
             </div>
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-shredder-sm.webp" alt=""></span>
               <span class="when">12-03 09:39</span>
-              <span class="what"><b>853,070원</b> · 안전 기준 대비 <b>+653,070원</b> <span class="badge ok">정상</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인 · 목요일 · 12/02 09:39 963,550원 대비 −110,480원 · 20만원 초과 → 알람 없이 보고</span></span>
+              <span class="what"><b>853,070원</b> · 안전 기준 대비 <b>+653,070원</b> <span class="badge ok">정상</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인<br>· 목요일<br>· 12/02 09:39 963,550원 대비 −110,480원<br>· 20만원 초과 → 알람 없이 보고</span></span>
             </div>
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-shredder-sm.webp" alt=""></span>
               <span class="when">12-02 09:39</span>
-              <span class="what"><b>963,550원</b> · 안전 기준 대비 <b>+763,550원</b> <span class="badge ok">정상</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인 · 수요일 · 어제 16:39 994,290원 대비 −30,740원 · 20만원 초과 → 알람 없이 보고</span></span>
+              <span class="what"><b>963,550원</b> · 안전 기준 대비 <b>+763,550원</b> <span class="badge ok">정상</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인<br>· 수요일<br>· 어제 16:39 994,290원 대비 −30,740원<br>· 20만원 초과 → 알람 없이 보고</span></span>
             </div>
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-shredder-sm.webp" alt=""></span>
               <span class="when">12-01 13:02</span>
-              <span class="what"><b>1,003,110원</b> · 안전 기준 대비 <b>+803,110원</b> <span class="badge ok">정상</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인 · 화요일 · 20만원 초과 → 강조 알람 없이 보고</span></span>
+              <span class="what"><b>1,003,110원</b> · 안전 기준 대비 <b>+803,110원</b> <span class="badge ok">정상</span><br><span style="color:var(--muted); font-size:11.5px">‘잔액 가져오기’ 갱신 후 확인<br>· 화요일<br>· 20만원 초과 → 강조 알람 없이 보고</span></span>
             </div>
             <div class="log-item">
               <span class="ava md" style="--soft:#F4EFFD"><img src="assets/char-shredder-sm.webp" alt=""></span>
               <span class="when">12-16 08:30</span>
-              <span class="what"><b>자동 체크 예정</b> · 💰 비즈머니 (매일 08:30 · 아이언맨 님 비서)<br><span style="color:var(--muted); font-size:11.5px">잔액 가져오기 → 남은 금액·마지막수정시간 → 매일 알림 보고 · 이어 08:45 오피스 업데이트</span></span>
+              <span class="what"><b>자동 체크 예정</b> · 💰 비즈머니 (매일 08:30 · 아이언맨 님 비서)<br><span style="color:var(--muted); font-size:11.5px">잔액 가져오기 → 남은 금액·마지막수정시간 → 매일 알림 보고<br>· 이어 08:45 오피스 업데이트</span></span>
             </div>
           </div>
         </div>
@@ -1202,24 +1234,24 @@
       <section class="card">
         <div class="card-h"><h2><span class="ava" style="--soft:#FFF0E5"><img src="assets/char-carrot-sm.webp" alt=""></span>✅ 연장 처리 현황</h2><span class="hint">12/14 18건 + 스프린터 3건 완료 · 12/15 06:52 정리 16행 · 보라 16행 32칸 · 오늘 16건 · 내일 5건 · 연장맨 12/11 4건</span></div>
         <div class="card-b" style="display:grid; gap:9px">
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/15</span> 🗂 <b>06:52 완료행 정리</b> 완료 <b>16행</b>(연장완료 13·종료 3 · 4구간) → <b>2050~2065 숨김</b> · topBar <b>2066</b> · 중복 바 2067·2072 숨김 · O2067 54,000 · O2146 6,515,100 고정 · A~CJ 38,628셀 일치 · 당근 설정 <b>5~673 숨김</b>(바 676·682·686) · 🐭 <b>08:02 보라색 16행 32칸</b>(880,200원) · 💰 08:31 비즈머니 <b>916,300원</b>(아이언맨 님 비서 이관 후 첫 보고) · 📋 당근캐시 리워드세팅 4개 탭 대기 0건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/14</span> 🌙 <b>저녁</b> — 🥕 당근맨 <b>2151~2168 18건</b>(N열 정렬·2150 빈 행 삭제) · 🐭 신-스프린터사부 <b>683~685 3건</b>(AD v · R2147:R2149 v) · 🐭 미키마우스 <b>마시2120 클레브 스토어찜</b> 등록·바로 정상(D6 v) · 정상 상품찜 소진 0 <b>16건</b> URL 개선 · ⏰ 평일 17:10 당근·스프린터 확인 알림 등록 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/14</span> 🗂 <b>06:58 완료행 정리</b> 신규 이동 <b>0건</b> · 숨김 빈 검은 바 4행 합침(<b>6~2033</b> · topBar 2034) · 보이는 <b>105행 R 105/105 v</b> · 🐭 <b>08:10 보라색 7행 14칸</b>(2039·2040·2051·2085~2088 · 1,047,600원) · 💰 08:33 비즈머니 <b>1,068,760원</b> · 📋 <b>당근캐시 리워드세팅 4개 탭 미처리 대기 0건</b> · ⏰ 오피스 업데이트 <b>08:45로 변경</b> <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/13</span> 🗂 <b>06:50 완료행 정리</b> 이동 대상 <b>0건</b> · 숨김 6~2029 그대로 · 보이는 <b>105행 R 105/105 v</b> · 💰 08:35 비즈머니 <b>1,102,270원</b> · 🔍 퀴즈 144건 이미지·본문 점검 완료 · 📋 <b>당근캐시 리워드세팅 4개 탭 미처리 대기 0건</b>(당근 설정 AD 0 · 연장건처리 새 요청 0 · 마시 6~8행 v · 찜 D3 v) <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/12</span> 🦇 <b>10:30 롯4형제 전수 대조</b>(261슬롯·87상품 vs 141건 · 손해 위험 0 · 77상품 일치) · 🐭 마시2117~2119 본문·배너 정비 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/11</span> 🥕 발주시트 <b>56건</b> 연장(2085~2145 · R 61/61 v · 빈 2090 삭제 · N열 정렬 · O2146 6,515,100) · 금·토·일 <b>55행</b> 보라색 → 전부 연장완료 → 12/12 숨김 · 🐭 677~681 5건 · 미키마우스 첫 찜(론다 스토어찜) · 🟣 4건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/10</span> 🥕 <b>오후 14건</b> 연장(2072~2085 → 2081~2083 12/11 · 11건 12/20) · R v · 빈 2071 삭제 · N열 정렬 · 🐭 <b>674~675 2건</b> 등록 · 마감 14행은 직접 연장완료 → 06:50 숨김 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/09</span> 당근맨 <b>3건</b> 연장(2066~2068 → 12/11·12/19) · R v · 신-스프린터사부 <b>662~672 11건</b> 재사용 등록 · 빈 2065행 삭제·N열 정렬 · 미키마우스 맞팜 등록 · 연장맨 10건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule wrap"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/15</span>🗂 <b>06:52 완료행 정리</b> 완료 <b>16행</b>(연장완료 13·종료 3 · 4구간) → <b>2050~2065 숨김</b><br>· topBar <b>2066</b><br>· 중복 바 2067·2072 숨김<br>· O2067 54,000<br>· O2146 6,515,100 고정<br>· A~CJ 38,628셀 일치<br>· 당근 설정 <b>5~673 숨김</b>(바 676·682·686)<br>· 🐭 <b>08:02 보라색 16행 32칸</b>(880,200원)<br>· 💰 08:31 비즈머니 <b>916,300원</b>(아이언맨 님 비서 이관 후 첫 보고)<br>· 📋 당근캐시 리워드세팅 4개 탭 대기 0건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule wrap"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/14</span>🌙 <b>저녁</b> — 🥕 당근맨 <b>2151~2168 18건</b>(N열 정렬·2150 빈 행 삭제)<br>· 🐭 신-스프린터사부 <b>683~685 3건</b>(AD v · R2147:R2149 v)<br>· 🐭 미키마우스 <b>마시2120 클레브 스토어찜</b> 등록·바로 정상(D6 v)<br>· 정상 상품찜 소진 0 <b>16건</b> URL 개선<br>· ⏰ 평일 17:10 당근·스프린터 확인 알림 등록 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule wrap"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/14</span>🗂 <b>06:58 완료행 정리</b> 신규 이동 <b>0건</b><br>· 숨김 빈 검은 바 4행 합침(<b>6~2033</b> · topBar 2034)<br>· 보이는 <b>105행 R 105/105 v</b><br>· 🐭 <b>08:10 보라색 7행 14칸</b>(2039·2040·2051·2085~2088 · 1,047,600원)<br>· 💰 08:33 비즈머니 <b>1,068,760원</b><br>· 📋 <b>당근캐시 리워드세팅 4개 탭 미처리 대기 0건</b><br>· ⏰ 오피스 업데이트 <b>08:45로 변경</b> <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule wrap"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/13</span>🗂 <b>06:50 완료행 정리</b> 이동 대상 <b>0건</b><br>· 숨김 6~2029 그대로<br>· 보이는 <b>105행 R 105/105 v</b><br>· 💰 08:35 비즈머니 <b>1,102,270원</b><br>· 🔍 퀴즈 144건 이미지·본문 점검 완료<br>· 📋 <b>당근캐시 리워드세팅 4개 탭 미처리 대기 0건</b>(당근 설정 AD 0 · 연장건처리 새 요청 0 · 마시 6~8행 v · 찜 D3 v) <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule wrap"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/12</span>🦇 <b>10:30 롯4형제 전수 대조</b>(261슬롯·87상품 vs 141건 · 손해 위험 0 · 77상품 일치)<br>· 🐭 마시2117~2119 본문·배너 정비 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule wrap"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/11</span>🥕 발주시트 <b>56건</b> 연장(2085~2145 · R 61/61 v · 빈 2090 삭제 · N열 정렬 · O2146 6,515,100)<br>· 금·토·일 <b>55행</b> 보라색 → 전부 연장완료 → 12/12 숨김<br>· 🐭 677~681 5건<br>· 미키마우스 첫 찜(론다 스토어찜)<br>· 🟣 4건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule wrap"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/10</span>🥕 <b>오후 14건</b> 연장(2072~2085 → 2081~2083 12/11 · 11건 12/20)<br>· R v<br>· 빈 2071 삭제<br>· N열 정렬<br>· 🐭 <b>674~675 2건</b> 등록<br>· 마감 14행은 직접 연장완료 → 06:50 숨김 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule wrap"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/09</span>당근맨 <b>3건</b> 연장(2066~2068 → 12/11·12/19)<br>· R v<br>· 신-스프린터사부 <b>662~672 11건</b> 재사용 등록<br>· 빈 2065행 삭제·N열 정렬<br>· 미키마우스 맞팜 등록<br>· 연장맨 10건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
           <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/09</span> 마감 <b>4행</b>(1933·1955·1956·2014) 전부 연장완료 → <b>12/10 06:50 정리로 숨김</b> <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/08</span> 발주시트 <b>18건 중 17건</b> 연장(2026~2043) → R<b>2026:R2036</b>·R<b>2038:R2043</b> v · <b>N열 정렬</b> · 89468641707 1건 총괄 직접 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule wrap"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/08</span>발주시트 <b>18건 중 17건</b> 연장(2026~2043) → R<b>2026:R2036</b>·R<b>2038:R2043</b> v<br>· <b>N열 정렬</b><br>· 89468641707 1건 총괄 직접 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
           <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/08</span> 마감 <b>12행</b> 전부 연장완료 — 12/09 06:50 완료행 정리로 <b>1914~1931행 숨김</b> <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/07</span> 발주시트 마감 <b>17행</b> 마감 — 연장완료 12 · 종료 5 · 보라색 34칸 완료 · 당근맨 <b>연장 10건</b>(2016~2025) R v·빈 행 삭제·N열 정렬 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/06</span> 마감 <b>5행</b> 전부 <code>연장완료</code> · 1879 닥터팜 R 업로드필요 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/04</span> 체크포인트 <b>1977~2006행 30건</b> 연장 → R열 v 30칸 · N열 오름차순 정렬 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/05</span> 마감 27행(17,600발주) 전부 <code>연장완료</code> · 1876~1878 R 업로드필요 3행 <span style="margin-left:auto; font-weight:800; white-space:nowrap">총괄</span></div>
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/03</span> 체크포인트 <b>1961~1975행 15건</b> → 12/13 연장 · R열 v <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/01</span> 1906~1935행 30건 연장 → R열 v · N열 정렬 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
-          <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/11</span> 연장맨 4건(페이퍼타올 2 · 핸드워시 · 루꼴라) → 12/21·12/23 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule wrap"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/07</span>발주시트 마감 <b>17행</b> 마감 — 연장완료 12<br>· 종료 5<br>· 보라색 34칸 완료<br>· 당근맨 <b>연장 10건</b>(2016~2025) R v·빈 행 삭제·N열 정렬 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule wrap"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/06</span>마감 <b>5행</b> 전부 <code>연장완료</code><br>· 1879 닥터팜 R 업로드필요 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule wrap"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/04</span>체크포인트 <b>1977~2006행 30건</b> 연장 → R열 v 30칸<br>· N열 오름차순 정렬 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule wrap"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/05</span>마감 27행(17,600발주) 전부 <code>연장완료</code><br>· 1876~1878 R 업로드필요 3행 <span style="margin-left:auto; font-weight:800; white-space:nowrap">총괄</span></div>
+          <div class="rule wrap"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/03</span>체크포인트 <b>1961~1975행 15건</b> → 12/13 연장<br>· R열 v <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule wrap"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/01</span>1906~1935행 30건 연장 → R열 v<br>· N열 정렬 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
+          <div class="rule wrap"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/11</span> 연장맨 4건(페이퍼타올 2 · 핸드워시 · 루꼴라) → 12/21·12/23 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
           <div class="rule"><span class="k" style="background:#E7F1EA; color:#3A7A5E">12/31</span> 좋은상패닷컴 골프트로피 1건 <span style="margin-left:auto; font-weight:800; white-space:nowrap">완료</span></div>
           <div class="rule"><span class="k" style="background:#F1EAFB; color:#7C4DBE">정렬</span> 마감 후 체크포인트 구간 <b>N열 오름차순 + 빈 행 삭제</b> (12/03 확정) <span style="margin-left:auto; font-weight:800; white-space:nowrap">규칙 적용</span></div>
           <div class="rule"><span class="k" style="background:#FDF3DF; color:#8A5A2B">R 대기</span> <b>발주시트 5행 업로드필요</b>(1869·1872·1873·1874·1875 · 전부 숨김 · 연장완료/환불) · 코지웰 1870·1871은 <b>업로드완료</b>로 변경 · <b>2008 에어렉스</b> R <b>v</b> 확인(12/14) <span style="margin-left:auto; font-weight:800; white-space:nowrap; color:#8A4A1D">총괄</span></div>
@@ -1248,7 +1280,11 @@
             <div class="rule friday"><span class="k">충전 점검</span><span><b>금요일</b> 또는 <b>공휴일·연휴 전날</b> → <b>안전 기준 = (휴일 일수 + 2일) × 30만원</b>으로 계산해 부족분을 알립니다. (주말 앞둔 금요일 = 4일치 <b>120만원</b>)</span></div>
           </div>
           <div style="margin-top:12px; padding:11px 13px; border-radius:12px; background:#FFF3E0; font-size:12.5px; color:#C0761B; font-weight:600">
-            최근 확인 · 2026-12-16 08:31 · <b>883,930원</b> (수요일 일반 평일 · 20만원 기준 대비 +683,930원 여유 · 12/15 대비 −32,370원 → 충전 불필요 · 12월 누적 1,176,170원) · 다음 실행 12/17(목) 08:30
+            최근 확인 · 2026-12-16 08:31<br>
+            <span class="ln">· <b>883,930원</b> — 수요일 일반 평일</span>
+            <span class="ln">· 20만원 기준 대비 +683,930원 여유 → <b>충전 불필요</b></span>
+            <span class="ln">· 12/15 대비 −32,370원 · 12월 누적 1,176,170원</span>
+            <span class="ln">· 다음 실행 12/17(목) 08:30</span>
           </div>
         </div>
       </section>
@@ -1516,10 +1552,11 @@
             <li><span class="num">1</span><span><b>06:50</b> 완료행 정리 · <b>08:00</b> 보라색 표시 · <b>08:30</b> 비즈머니 보고(12/14부터 아이언맨 님 비서 이관) 직후 <b>매일 08:45</b>에 발주시트·당근 설정 시트와 최근 실행 결과를 다시 읽습니다. (12/14 총괄 지시로 10:00 → 08:45 앞당김)</span></li>
             <li><span class="num">2</span><span>기준일시·비즈머니 잔액·보라색 표시 행·신규 광고 현황·스케줄 규칙이 실제로 달라졌을 때만 이 페이지를 갱신하고, 달라진 내용이 없으면 조용히 마칩니다.</span></li>
             <li><span class="num">3</span><span>로그인 게이트(SHA-256)와 3D 오피스·멤버·작업 보드·스케줄 카드 구성은 그대로 유지하고, 커밋·푸시 후 GitHub Pages 빌드와 HTTP 200을 확인합니다.</span></li>
+            <li><span class="num">4</span><span>‘오늘의 운영 정보’는 각 항목의 <code>data-date="YYYY-MM-DD"</code> 값을 KST 오늘 날짜와 비교해 <b>경과 2일 이상인 기록을 자동 숨김</b>합니다(오늘·어제만 표시). 08:45 업데이트에서도 항목마다 <code>data-date</code>만 넣으면 같은 기준이 적용됩니다.</span></li>
           </ul>
           <div class="rules" style="margin-top:12px">
             <div class="rule alarm"><span class="k">운영 원칙</span><span>이 자동 업데이트는 <b>페이지 표시만</b> 갱신합니다. <b>캐시업 광고 연장·신규 등록은 자동으로 실행하지 않고, 총괄이 직접 지정할 때만</b> 진행합니다.</span></div>
-            <div class="rule"><span class="k" style="background:#F1EAFB; color:#7C4DBE">최근 실행</span><span>2026-12-15 08:45 · 비즈머니 <b>916,300원</b>(12/15 08:31:48 · 화요일 평일 → 20만원 기준 +716,300원 여유 · 아이언맨 님 비서 첫 보고) · 06:52 완료행 정리 <b>완료 16행</b> → 2050~2065 숨김 · topBar 2066 · 중복 바 2067·2072 숨김 · 보라색 <b>16행 32칸</b>(880,200원) · 발주시트 보이는 <b>105행 전부 R v</b>(예시 1행 포함 · 운영 104행 · 합계 10,206,000원) · 오늘 마감 16건/내일 5건 · 당근 설정 <b>5~673 숨김</b>(바 676·682·686) · 당근캐시 리워드세팅 4개 탭 대기 0건 · 스케줄에 <b>평일 17:10 확인</b> 추가·머니체크맨 08:30 일과 정리</span></div>
+            <div class="rule wrap"><span class="k" style="background:#F1EAFB; color:#7C4DBE">최근 실행</span><span>2026-12-15 08:45<br>· 비즈머니 <b>916,300원</b>(12/15 08:31:48 · 화요일 평일 → 20만원 기준 +716,300원 여유 · 아이언맨 님 비서 첫 보고)<br>· 06:52 완료행 정리 <b>완료 16행</b> → 2050~2065 숨김<br>· topBar 2066<br>· 중복 바 2067·2072 숨김<br>· 보라색 <b>16행 32칸</b>(880,200원)<br>· 발주시트 보이는 <b>105행 전부 R v</b>(예시 1행 포함 · 운영 104행 · 합계 10,206,000원)<br>· 오늘 마감 16건/내일 5건<br>· 당근 설정 <b>5~673 숨김</b>(바 676·682·686)<br>· 당근캐시 리워드세팅 4개 탭 대기 0건<br>· 스케줄에 <b>평일 17:10 확인</b> 추가·머니체크맨 08:30 일과 정리</span></div>
           </div>
         </div>
       </section>
@@ -1548,7 +1585,7 @@
   </section>
 
   <div class="foot">
-    캐시업 AI 오피스 · 기준 2026-12-15 08:45 (Asia/Seoul) · 12/15 06:52 완료행 정리 <b>완료 16행</b>(연장완료 13·종료 3) → <b>2050~2065</b> 숨김 · topBar <b>2066</b> · 중복 바 2067·2072 숨김(숨김 2,053행) · 🐭 12/15 08:02 <b>보라색 16행 32칸</b>(2041~2047 · 2073 · 2091~2098 · 880,200원) · 비즈머니 <b>883,930원</b>은 12/16 08:31 확인값(수요일 평일 · 20만원 기준 대비 +683,930원 → 충전 불필요 · 전일 −32,370원 · <b>12월 누적 1,176,170원</b> · 12/14부터 아이언맨 님 비서 이관) · 보이는 <b>105행 R 105/105 v</b>(합계 10,206,000원) · 오늘 마감 <b>16건</b>(880,200원) · 내일 12/16 <b>5건</b>(278,100원) · 🌙 12/14 저녁 당근맨 <b>18건</b>·스프린터 <b>3건</b>·마시2120 찜 등록 · 퀴즈 144건 이미지·본문 점검 완료 · 12/12 롯4형제 전수 대조(손해 위험 0 · 77상품 일치 · 총괄 확인) · 에이프릴기자 = 키워드 <b>55개</b>(콤비 24 · 유기수저 5 · 맛팜 7 · 마시 6~8행 15 · 르젠 4) · 신규 광고 <b>32건</b>(643~675 · 677~681 · 683~685) · 찜 <b>3건</b> · 당근캐시 리워드세팅 4개 탭 대기 0건<br>
+    캐시업 AI 오피스<br>· 기준 2026-12-15 08:45 (Asia/Seoul)<br>· 12/15 06:52 완료행 정리 <b>완료 16행</b>(연장완료 13·종료 3) → <b>2050~2065</b> 숨김<br>· topBar <b>2066</b><br>· 중복 바 2067·2072 숨김(숨김 2,053행)<br>· 🐭 12/15 08:02 <b>보라색 16행 32칸</b>(2041~2047 · 2073 · 2091~2098 · 880,200원)<br>· 비즈머니 <b>883,930원</b>은 12/16 08:31 확인값(수요일 평일 · 20만원 기준 대비 +683,930원 → 충전 불필요 · 전일 −32,370원 · <b>12월 누적 1,176,170원</b> · 12/14부터 아이언맨 님 비서 이관)<br>· 보이는 <b>105행 R 105/105 v</b>(합계 10,206,000원)<br>· 오늘 마감 <b>16건</b>(880,200원)<br>· 내일 12/16 <b>5건</b>(278,100원)<br>· 🌙 12/14 저녁 당근맨 <b>18건</b>·스프린터 <b>3건</b>·마시2120 찜 등록<br>· 퀴즈 144건 이미지·본문 점검 완료<br>· 12/12 롯4형제 전수 대조(손해 위험 0 · 77상품 일치 · 총괄 확인)<br>· 에이프릴기자 = 키워드 <b>55개</b>(콤비 24 · 유기수저 5 · 맛팜 7 · 마시 6~8행 15 · 르젠 4)<br>· 신규 광고 <b>32건</b>(643~675 · 677~681 · 683~685)<br>· 찜 <b>3건</b><br>· 당근캐시 리워드세팅 4개 탭 대기 0건<br>
     발주시트 <a href="https://docs.google.com/spreadsheets/d/1X--UXXd9MxdtL_T6P6kdfegJEx06oIxt-Ck1HkXHLT0/edit" target="_blank" rel="noopener" style="color:#9A6E12; font-weight:700">‘로직의힘X당근리워드26년’ (발주시트)</a> — 보이는 <b>105행 전부 R v</b>(합계 10,206,000원) · 숨김 6~2040 · 2050~2065 · 2067 · 2072(2,053행) · 12/15 16(880,200) · 12/16 5(278,100) · 12/17 7(1,171,800) · 12/18~30 77(7,875,900) · R 업로드필요 5행(숨김) · 캐시업연장건처리 4건(12/21 · 루꼴라 12/23) · 당근 설정 674~685행(AD 업로드필요 0 · 5~673 숨김) · <a href="https://docs.google.com/spreadsheets/d/1b6jZIQ2s3nKskOGfWCR9Xblk87IfhbgYgUpzQvSd4bU/edit?gid=1184073180#gid=1184073180" target="_blank" rel="noopener" style="color:#9A6E12; font-weight:700">마시 테라 발주용(미키마우스)</a> · 기프티쇼 비즈머니 giftishowBiz<br>
     자동 스케줄: 매일 06:50 완료행 정리 → 평일 08:00 보라색 표시 → 매일 08:30 비즈머니 보고(12/14부터 아이언맨 님 비서 · 오피스 자체 일과는 12/15 정리) → 매일 08:45 오피스 업데이트 → 평일 17:10 당근맨·스프린터 호출 확인(12/14 등록) → 금 17:00 롯4형제 업로드 알림 → 토 10:30 주말 대조 리포트 · 캐시업 연장·신규는 총괄 지정 시에만 실행<br>
     🦇 배트맨(롯4형제 대조) · 🐭 미키마우스(마시 테라 신규 등록 + 찜 전담) · 📰 에이프릴기자(키워드 발굴) · 💰 머니체크맨 = 슈레더(악당) · ❤️ 찜 광고 3건 · 🕳️ 지하본부 파일함(Apps Script /exec) 연동 완료 · 순위 표기는 <b>실제순위(광고제외)</b>
@@ -2655,6 +2692,37 @@ document.querySelectorAll('.members .member').forEach(card => {
   loadCfg();
   renderFiles();
   if (cfg.url) setState('off', '연결 대기 · 해치를 열면 확인');
+})();
+
+/* ── 오늘의 운영 정보 · 이틀 지난 기록 자동 숨김 (12/16 총괄 지시) ──────
+   KST(UTC+9) 기준 오늘·어제 기록만 남기고, 경과 2일 이상인 항목은 숨깁니다.
+   숨길 항목에 data-date="YYYY-MM-DD" 를 넣으면 되고, 보관 일수는 data-keep-days="3" 로 조정합니다.
+   (윤훈기님 측 08:45 오피스 업데이트도 같은 data-date 기준을 쓰면 서로 충돌하지 않습니다.) */
+(function initFreshness(){
+  const DAY = 86400000;
+  function kstTodayStart(){
+    const k = new Date(Date.now() + 9 * 3600 * 1000);
+    return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+  }
+  function apply(){
+    const today = kstTodayStart();
+    document.querySelectorAll('[data-date]').forEach(el => {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((el.getAttribute('data-date') || '').trim());
+      if (!m) return;
+      const d = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+      const keep = Number(el.dataset.keepDays || 2);
+      el.hidden = (today - d) >= keep * DAY;
+    });
+  }
+  function markFirst(){
+    document.querySelectorAll('.info-card .ticker').forEach(box => {
+      const kids = Array.from(box.children);
+      const first = kids.find(k => !k.hidden) || null;
+      kids.forEach(k => k.classList.toggle('firstvis', k === first));
+    });
+  }
+  apply(); markFirst();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { apply(); markFirst(); } });
 })();
 </script>
 </body>
